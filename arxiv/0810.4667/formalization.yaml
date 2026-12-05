@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-0810.4667"
+  description: "Lean 4 formalization of \"On total dominating sets in graphs\" (arXiv:0810.4667)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On total dominating sets in graphs"
+    authors:
+      - "Maryam Atapour"
+      - "Nasrin Soltankhah"
+    id: "https://arxiv.org/abs/0810.4667"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-PDDC"
+    license_url: "https://creativecommons.org/licenses/publicdomain/"
+    author_endorsement: "not-contacted"
+    year: 2008
+    url: "https://arxiv.org/abs/0810.4667"
+    source_category: "arxiv"
+    arxiv: "0810.4667"
+    arxiv_version: "v1"
+    submitted_date: "2008-10-26"
+
+classification:
+  arxiv:
+    - "math.CO"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md (Formalization Notes): connectedness made explicit in Section 1 rigidity consequences, [Nontrivial V] added in Theorem 2.1 and Corollary 3.1 to exclude K_1, and Theorem 2.3 proved without requiring connectedness."
+
+review:
+  status: "agent-reviewed"

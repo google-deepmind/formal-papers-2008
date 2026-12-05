@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-0804.4305"
+  description: "Lean 4 formalization of \"An Algorigtm for Singular Value Decomposition of Matrices in Blocks\" (arXiv:0804.4305)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "An Algorigtm for Singular Value Decomposition of Matrices in Blocks"
+    authors:
+      - "Alvaro Francisco Huertas-Rosero"
+    id: "https://arxiv.org/abs/0804.4305"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2008
+    url: "https://arxiv.org/abs/0804.4305"
+    source_category: "arxiv"
+    arxiv: "0804.4305"
+    arxiv_version: "v2"
+    submitted_date: "2008-06-07"
+    updated_date: "2026-06-03"
+    venue: "DCS Technical Report Series, TR-2008-269"
+    note: "source_tarball_sha256=059dd2afc274bf282dd1864f9dc220c40f1450d881ecd670e9c24470a702edb8"
+
+classification:
+  arxiv:
+    - "math.NA"
+    - "cs.IR"
+    - "cs.NA"
+    - "math.AC"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

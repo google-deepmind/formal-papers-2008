@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Papers.arxiv-0807.2619"
+  description: "Lean 4 formalization of \"Escherlike quasiperiodic heterostructures\" (arxiv:0807.2619)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Escherlike quasiperiodic heterostructures"
+    authors:
+      - "A. G. Barriuso"
+      - "J. J. Monzon"
+      - "L. L. Sanchez-Soto"
+      - "A. F. Costa"
+    id: "arxiv:0807.2619"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2008
+    url: "https://arxiv.org/abs/0807.2619"
+    source_category: "arxiv"
+    arxiv: "0807.2619"
+    arxiv_version: "v1"
+    submitted_date: "2008-07-16"
+    updated_date: "2008-07-16"
+
+classification:
+  arxiv:
+    - "cond-mat.stat-mech"
+    - "cond-mat.mes-hall"
+    - "math.MG"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

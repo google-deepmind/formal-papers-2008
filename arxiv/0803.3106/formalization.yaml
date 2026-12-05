@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-0803.3106"
+  description: "Lean 4 formalization of \"A Note on Walk versus Wait: Lazy Mathematician Wins\" (arXiv:0803.3106)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A Note on Walk versus Wait: Lazy Mathematician Wins"
+    authors:
+      - "Ramnik Arora"
+    id: "https://arxiv.org/abs/0803.3106"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2008
+    url: "https://arxiv.org/abs/0803.3106"
+    source_category: "arxiv"
+    arxiv: "0803.3106"
+    arxiv_version: "v1"
+    submitted_date: "2008-03-21"
+
+classification:
+  arxiv:
+    - "math.HO"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md (## Formalization Notes): bus_passes_before_stop_two_of_ge refines the en-route passing threshold from tB <= d2/vW to tB <= d2/vW - d2/vB; uniform closed-form theorems include explicit support-containment guards (tW + d2/vW - d2/vB <= tB); and the prose typo 1/t_d on main.tex line 105 is read as 1/t_b."
+
+review:
+  status: "agent-reviewed"

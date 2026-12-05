@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-0806.2940"
+  description: "Lean 4 formalization of \"Construction of A Lattice on the completion space of an algebra and an isomorphism to its Caratheodory Extension\" (arXiv:0806.2940)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Construction of A Lattice on the completion space of an algebra and an isomorphism to its Caratheodory Extension"
+    authors:
+      - "Jun Tanaka"
+      - "Peter F. McLoughlin"
+    id: "https://arxiv.org/abs/0806.2940"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2008
+    url: "https://arxiv.org/abs/0806.2940"
+    source_category: "arxiv"
+    arxiv: "0806.2940"
+    submitted_date: "2008-06-18"
+    updated_date: "2009-07-06"
+
+classification:
+  arxiv:
+    - "math.LO"
+    - "math.CA"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-0804.0248"
+  description: "Lean 4 formalization of \"Competition between transients in the rate of approach to a fixed point\" (arXiv:0804.0248v1)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Competition between transients in the rate of approach to a fixed point"
+    authors:
+      - "Judy Day"
+      - "Jonathan Rubin"
+      - "Carson C. Chow"
+    id: "https://arxiv.org/abs/0804.0248"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-PDDC"
+    license_url: "https://creativecommons.org/licenses/publicdomain/"
+    author_endorsement: "not-contacted"
+    year: 2008
+    url: "https://arxiv.org/abs/0804.0248"
+    source_category: "arxiv"
+    arxiv: "0804.0248"
+    arxiv_version: "v1"
+    submitted_date: "2008-04-02"
+    doi: "10.1137/080718929"
+
+classification:
+  arxiv:
+    - "math.DS"
+    - "math.SP"
+    - "q-bio.QM"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

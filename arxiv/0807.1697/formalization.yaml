@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-0807.1697"
+  description: "Lean 4 formalization of \"Investigation of solutions of boundary value problems for a composite type equation with non-local boundary conditions\" (arXiv:0807.1697v1)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Investigation of solutions of boundary value problems for a composite type equation with non-local boundary conditions"
+    authors:
+      - "N. A. Aliev"
+      - "A. M. Aliev"
+    id: "https://arxiv.org/abs/0807.1697v1"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2008
+    url: "https://arxiv.org/abs/0807.1697v1"
+    source_category: "arxiv"
+    arxiv: "0807.1697"
+    arxiv_version: "v1"
+    submitted_date: "2008-07-10"
+
+classification:
+  arxiv:
+    - "math.AP"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "Documented in Papers/arxiv-0807.1697/README.md (## Formalization Notes): equation (4) derivative typo, translation-invariant kernel replacing (6), distributional boundary jump in (7), variable typo in (15), nonzero coefficient hypotheses α₁, α₂ ≠ 0 for Theorems 3–4, and compact interior subinterval [c, d] ⊂ (a₁, b₁) restriction for Theorems 3–4 due to corner endpoint singularities."
+
+review:
+  status: "agent-reviewed"
