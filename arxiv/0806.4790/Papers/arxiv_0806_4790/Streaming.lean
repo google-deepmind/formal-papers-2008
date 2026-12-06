@@ -41,8 +41,8 @@ This module formalizes the one-pass randomized streaming algorithms and space/ac
 Braverman, Chung, Liu, Mitzenmacher, and Ostrovsky, *"AMS Without 4-Wise Independence on Product
 Domains"* (`arXiv:0806.4790`):
 
-* **Generic median-of-means amplification (`productMoM`)** and **Theorem 2 (`\label{tm:main1}`,
-  `main.tex:517-524`)**: given any streaming algorithm maintaining one instance of the product
+* **Generic median-of-means amplification (`productMoM`)** and **Theorem 2
+  (`main.tex:517-524`)**: given any streaming algorithm maintaining one instance of the product
   sketch `Y` in `b` bits, `2 r` groups of `s₁` parallel copies estimate `‖v‖²` within
   `[(1 - ε) ‖v‖², (1 + ε) ‖v‖²]` with probability `≥ 1 - δ` in `2 r s₁ b` bits
   (`O(3^k ε⁻² log(1/δ) b)` bits).
@@ -51,7 +51,7 @@ Domains"* (`arXiv:0806.4790`):
   4-wise independent trinomial polynomial hash family `Cslib.Probability.trinomialPolyHash`
   (`O(log n)` seed bits per coordinate) and binary signs `bitSign`, with both public-coin
   (`SpaceLE`) and seed-inclusive (`exists_injOn_iUnion_reachable_*`) bit-complexity guarantees.
-* **Theorem 1 (`\label{thm:case2}`, `main.tex:485-501`)**: one-pass `k = 2` randomized streaming
+* **Theorem 1 (`main.tex:485-501`)**: one-pass `k = 2` randomized streaming
   algorithm estimating `‖v‖²` within relative error `ε` (and hence also additive error `ε`, since
   `‖v‖² ≤ 1 / 2`) with failure probability `≤ δ` and seed-inclusive space
   `O(ε⁻² log(1/δ) (log m + log n))`.
@@ -75,9 +75,9 @@ Domains"* (`arXiv:0806.4790`):
 ## Main results
 
 * `Papers.arxiv_0806_4790.theorem_main1`, `Papers.arxiv_0806_4790.theorem_main1_asymptotic`:
-  Theorem 2 (`\label{tm:main1}`, `main.tex:517-524`).
+  Theorem 2 (`main.tex:517-524`).
 * `Papers.arxiv_0806_4790.theorem_case2`, `Papers.arxiv_0806_4790.theorem_case2_asymptotic`:
-  Theorem 1 (`\label{thm:case2}`, `main.tex:485-501`).
+  Theorem 1 (`main.tex:485-501`).
 * `Papers.arxiv_0806_4790.corollary_l2_sq_independence`,
   `Papers.arxiv_0806_4790.corollary_l2_sq_independence_asymptotic`: Corollary 2
   (`main.tex:528-534`).
@@ -411,7 +411,7 @@ theorem solves_productMoM [Fintype ι] [Nonempty ι] [Fintype Y] [DecidableEq Y]
   rw [hcast]
   exact (dens_productMoMSketch_error_le hh hsgn hsgn₀ base (hrun s hs) hε hs₁).trans hδ
 
-/-- **Theorem 2 (`\label{tm:main1}`, `main.tex:517-524`)**:
+/-- **Theorem 2 (`main.tex:517-524`)**:
 let `v` be an arbitrary vector statistic on length-`≤ m` streams of `k`-tuples in `[n]^k`, and let
 `ε, δ ∈ (0, 1)`. If a streaming algorithm family `base` maintains one instance of the product
 sketch `Y` in `b` bits (both public-coin and, if supplied, seed-inclusively), then `productMoM`
@@ -452,7 +452,7 @@ theorem theorem_main1 [Fintype ι] [Nonempty ι] [Fintype Y] [DecidableEq Y]
     linarith
   exact mul_le_mul_of_nonneg_right h1 (Nat.cast_nonneg b)
 
-/-- Asymptotic form of Theorem 2 (`\label{tm:main1}`, `main.tex:517-524`) for `δ ≤ 1 / 2`:
+/-- Asymptotic form of Theorem 2 (`main.tex:517-524`) for `δ ≤ 1 / 2`:
 pure multiplicative space bound `B ≤ 88 * 3^k * ε⁻² * log(1 / δ) * b`, together with the
 seed-inclusive encoding bound whenever `base` admits a seed-inclusive `b`-bit encoding. -/
 theorem theorem_main1_asymptotic [Fintype ι] [Nonempty ι] [Fintype Y] [DecidableEq Y]
@@ -587,7 +587,7 @@ theorem run_indepSingleStoredAlg_eq_productSketch {ι Y : Type*} {k n : ℕ} (h 
     simp only [hjoint, hmarg]
 
 /-- At `k = 2`, `indepSingleStoredAlg` agrees identically on every stream with the 2-D sketch
-routine `twoDApproxAlg` of Figure 1 (`\label{fig:algx}`, `main.tex:304-316`). -/
+routine `twoDApproxAlg` of Figure 1 (`main.tex:304-316`). -/
 theorem run_indepSingleStoredAlg_two_eq_twoDApproxAlg {ι Y : Type*} {n : ℕ} (h : ι → Fin n → Y)
     (sgn : Y → ℤ) (θ₁ θ₂ : ι) (s : List (Fin 2 → Fin n)) :
     (indepSingleStoredAlg h sgn ![θ₁, θ₂]).run s = (twoDApproxAlg h sgn θ₁ θ₂).run s := by
@@ -985,7 +985,7 @@ theorem corollary_l2_independence_asymptotic {n m k : ℕ} (hn : 2 ≤ n) (hm : 
   obtain ⟨-, -, hB⟩ := corollary_l2_sq_independence_asymptotic hn hm hk hε0 hε1 hδ0 hδh
   exact ⟨hsol, hseed, hB⟩
 
-/-- **Theorem 1 (`\label{thm:case2}`, `main.tex:485-501`) — `k = 2` streaming algorithm**:
+/-- **Theorem 1 (`main.tex:485-501`) — `k = 2` streaming algorithm**:
 for every `ε, δ ∈ (0, 1)` and `n, m : ℕ`, the one-pass randomized streaming algorithm `indepMoM`
 with `k = 2` (each copy computing the exact Figure 1 sketch `twoDApproxAlg`) outputs `Med`
 satisfying both relative error `|Med - ‖v‖²| ≤ ε ‖v‖²` and additive error `|Med - ‖v‖²| ≤ ε`
@@ -1023,7 +1023,7 @@ theorem theorem_case2 (n m : ℕ) {ε δ : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
     93312 * (1 / ε ^ 2) * (Real.log (1 / δ) + 1) *
       (Real.log ((m : ℝ) + 2) + Real.log ((n : ℝ) + 2)) by ring]
 
-/-- Asymptotic form of Theorem 1 (`\label{thm:case2}`, `main.tex:485-501`) for `δ ≤ 1 / 2`,
+/-- Asymptotic form of Theorem 1 (`main.tex:485-501`) for `δ ≤ 1 / 2`,
 `2 ≤ m`, `2 ≤ n`: pure `O(ε⁻² log(1/δ) (log m + log n))` seed-inclusive space bound. -/
 theorem theorem_case2_asymptotic {n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)
     {ε δ : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (hδ0 : 0 < δ) (hδh : δ ≤ 1 / 2) :
@@ -1049,6 +1049,228 @@ theorem theorem_case2_asymptotic {n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)
   linarith [show 8448 * ((2 : ℝ) + 1) * (3 : ℝ) ^ 2 * (1 / ε ^ 2) * Real.log (1 / δ) *
       (Real.log (m : ℝ) + Real.log (n : ℝ)) =
     228096 * (1 / ε ^ 2) * Real.log (1 / δ) * (Real.log (m : ℝ) + Real.log (n : ℝ)) by ring]
+
+/-! ### Single-copy `Ω(k log(m + 1))` lower bound and fixed-`k` / unrestricted-`ε` corollaries -/
+
+/-- **Public-coin lower bound for a single copy of the `k`-dimensional product sketch**:
+for any `n ≥ 2` and `m, k : ℕ`, there exists a coordinate-seed tuple
+`θ : Fin k → TrinomialSeed n` such that `indepSingleStoredAlg (trinomialSignHash n) bitSign θ`
+reaches at least `(m + 1) ^ k` distinct memory states on streams of length at most `m`.
+Consequently, even with free public randomness (without storing hash seeds), any `b`-bit encoding
+of its reachable states satisfies `(m + 1) ^ k ≤ 2 ^ b`, showing why the linear `k`-factor in
+`trinomialIndepSingleBits` is mathematically unavoidable uniformly in `k`. -/
+theorem spaceLE_indepSingleStoredAlg_lower_bound {n : ℕ} (hn : 2 ≤ n) (m k : ℕ) :
+    ∃ θ : Fin k → TrinomialSeed n, ∀ {b : ℕ},
+      (indepSingleStoredAlg (trinomialSignHash n) bitSign θ).SpaceLE m b →
+      (m + 1) ^ k ≤ 2 ^ b := by
+  let x₀ : Fin n := ⟨0, by omega⟩
+  let x₁ : Fin n := ⟨1, by omega⟩
+  have hxne : x₀ ≠ x₁ := by
+    intro h
+    have := congrArg Fin.val h
+    dsimp [x₀, x₁] at this
+    omega
+  let T : Finset (Fin n) := {x₀, x₁}
+  have hTcard : #T = 2 := Finset.card_pair hxne
+  let target : T → Fin (2 ^ 1) := fun x ↦ if x.1 = x₀ then 0 else 1
+  have hdens :
+      Finset.dens {θ₀ : TrinomialSeed n | T.restrict (trinomialSignHash n θ₀) = target} =
+        ((Fintype.card (Fin (2 ^ 1)) : ℚ≥0) ^ #T)⁻¹ :=
+    (isKWiseIndependentHash_trinomialSignHash n).dens_filter_restrict_eq
+      (T := T) (by omega) target
+  have hpos :
+      0 < Finset.dens {θ₀ : TrinomialSeed n | T.restrict (trinomialSignHash n θ₀) = target} := by
+    rw [hdens]
+    positivity
+  have hne :
+      (Finset.univ.filter fun θ₀ : TrinomialSeed n ↦
+        T.restrict (trinomialSignHash n θ₀) = target).Nonempty := by
+    by_contra hempty
+    rw [Finset.not_nonempty_iff_eq_empty] at hempty
+    simp [Finset.dens, hempty] at hpos
+  obtain ⟨θ₀, hθ₀⟩ := hne
+  have hres : T.restrict (trinomialSignHash n θ₀) = target :=
+    (Finset.mem_filter.mp hθ₀).2
+  have hh0 : trinomialSignHash n θ₀ x₀ = 0 := by
+    have := congrFun hres ⟨x₀, Finset.mem_insert_self x₀ {x₁}⟩
+    simpa [T, target] using this
+  have hh1 : trinomialSignHash n θ₀ x₁ = 1 := by
+    have := congrFun hres ⟨x₁, Finset.mem_insert_of_mem (Finset.mem_singleton_self x₁)⟩
+    simpa [T, target, hxne.symm] using this
+  refine ⟨fun _ ↦ θ₀, fun {b} hb ↦ ?_⟩
+  obtain ⟨enc, henc⟩ := hb
+  let alg := indepSingleStoredAlg (trinomialSignHash n) bitSign (fun _ : Fin k ↦ θ₀)
+  let streamOf : (Fin k → Fin (m + 1)) → List (Fin k → Fin n) := fun t ↦
+    List.ofFn fun c : Fin m ↦ fun j : Fin k ↦ if c.1 < (t j).1 then x₀ else x₁
+  have hlen : ∀ t, (streamOf t).length ≤ m := fun t ↦ by
+    simp [streamOf]
+  have hmarg : ∀ t (j : Fin k), (alg.state (streamOf t)).marg j = 2 * ((t j).1 : ℤ) - m := by
+    intro t j
+    rw [state_indepSingleStoredAlg]
+    simp only [streamOf, List.map_ofFn, List.sum_ofFn, Function.comp_def]
+    have hsum :
+        (∑ c : Fin m, bitSign (trinomialSignHash n θ₀ (if c.1 < (t j).1 then x₀ else x₁))) =
+          ∑ c : Fin m, (2 * (if c.1 < (t j).1 then (1 : ℤ) else 0) - 1) := by
+      refine Finset.sum_congr rfl fun c _ ↦ ?_
+      split_ifs <;> simp [hh0, hh1, bitSign_zero, bitSign_one]
+    rw [hsum, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one,
+      ← Finset.mul_sum]
+    have hcnt : (∑ c : Fin m, if c.1 < (t j).1 then (1 : ℤ) else 0) = ((t j).1 : ℤ) := by
+      rw [Finset.sum_boole]
+      have hcard : #{c : Fin m | c.1 < (t j).1} = (t j).1 := by
+        have ht : (t j).1 ≤ m := Nat.lt_succ_iff.mp (t j).isLt
+        have himg :
+            (Finset.univ.filter fun c : Fin m ↦ c.1 < (t j).1) =
+              Finset.image (fun i : Fin (t j).1 ↦ ⟨i.1, lt_of_lt_of_le i.isLt ht⟩)
+                Finset.univ := by
+          ext c
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image, Fin.ext_iff]
+          constructor
+          · intro hc; exact ⟨⟨c.1, hc⟩, rfl⟩
+          · rintro ⟨i, hi⟩; rw [← hi]; exact i.isLt
+        rw [himg, Finset.card_image_of_injective _ (fun a b hab ↦ Fin.ext (Fin.mk.inj hab)),
+          Finset.card_fin]
+      exact_mod_cast hcard
+    rw [hcnt]
+  have hinj : Function.Injective fun t : Fin k → Fin (m + 1) ↦ enc (alg.state (streamOf t)) := by
+    intro t₁ t₂ h
+    have hst : alg.state (streamOf t₁) = alg.state (streamOf t₂) :=
+      henc ⟨streamOf t₁, hlen t₁, rfl⟩ ⟨streamOf t₂, hlen t₂, rfl⟩ h
+    funext j
+    have hm1 := congrArg (fun q ↦ q.marg j) hst
+    rw [hmarg t₁ j, hmarg t₂ j] at hm1
+    exact Fin.ext (by omega)
+  have hle := Fintype.card_le_of_injective _ hinj
+  simpa [Fintype.card_fun, Fintype.card_fin, Cslib.BitString] using hle
+
+/-- Logarithmic form of `spaceLE_indepSingleStoredAlg_lower_bound`: for `n ≥ 2`, a single copy of
+`indepSingleStoredAlg` requires at least `k * log (m + 1) / log 2` bits even with free public
+randomness. -/
+theorem spaceLE_indepSingleStoredAlg_log_lower_bound {n : ℕ} (hn : 2 ≤ n) (m k : ℕ) :
+    ∃ θ : Fin k → TrinomialSeed n, ∀ {b : ℕ},
+      (indepSingleStoredAlg (trinomialSignHash n) bitSign θ).SpaceLE m b →
+      (k : ℝ) * Real.log ((m : ℝ) + 1) ≤ (b : ℝ) * Real.log 2 := by
+  obtain ⟨θ, hθ⟩ := spaceLE_indepSingleStoredAlg_lower_bound hn m k
+  refine ⟨θ, fun {b} hb ↦ ?_⟩
+  have hnat : ((m + 1 : ℕ) ^ k : ℝ) ≤ ((2 : ℕ) ^ b : ℝ) := by exact_mod_cast hθ hb
+  have h1 : 0 < ((m : ℝ) + 1) ^ k := by positivity
+  have hlog := Real.log_le_log h1 (by simpa using hnat)
+  simpa [Real.log_pow] using hlog
+
+/-- Trivial `0`-bit deterministic streaming algorithm outputting `0` (valid whenever `1 ≤ ε`). -/
+private def zeroEstAlg (α : Type*) : Algorithm Unit α ℝ where
+  init := ()
+  update _ _ := ()
+  output _ := 0
+
+private theorem spaceLE_pure_zeroEstAlg (α : Type*) (m : ℕ) :
+    Randomized.SpaceLE (PMF.pure (zeroEstAlg α)) m 0 :=
+  Randomized.spaceLE_pure (Algorithm.spaceLE_of_card_le (by rw [Fintype.card_unit, pow_zero]))
+
+/-- **Theorem 1 (`main.tex:485-488`) for all `ε > 0`**:
+for every `ε > 0`, `δ ∈ (0, 1 / 2]`, and `n, m ≥ 2`, there exists a one-pass randomized streaming
+algorithm achieving both relative error `ε` and additive error `ε` for `‖v‖²` (`k = 2`) with
+failure probability at most `δ` in at most `228096 * ε⁻² * log(1 / δ) * (log m + log n)` bits. -/
+theorem theorem_case2_unrestricted_eps {n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)
+    {ε δ : ℝ} (hε : 0 < ε) (hδ0 : 0 < δ) (hδh : δ ≤ 1 / 2) :
+    ∃ (σ : Type) (μ : Randomized σ (Fin 2 → Fin n) ℝ) (B : ℕ),
+      μ.Solves δ
+          (fun s y ↦ |y - sqL2Norm (independenceDiffVec s)| ≤
+              ε * sqL2Norm (independenceDiffVec s) ∧
+            |y - sqL2Norm (independenceDiffVec s)| ≤ ε) m ∧
+        μ.SpaceLE m B ∧
+        (B : ℝ) ≤ 228096 * (1 / ε ^ 2) * Real.log (1 / δ) *
+          (Real.log (m : ℝ) + Real.log (n : ℝ)) := by
+  by_cases hε1 : ε < 1
+  · have hδ1 : δ < 1 := lt_of_le_of_lt hδh (by norm_num)
+    obtain ⟨hsol, -, hB⟩ := theorem_case2_asymptotic hn hm hε hε1 hδ0 hδh
+    obtain ⟨-, hsp, -, -⟩ := theorem_case2 n m hε hε1 hδ0 hδ1
+    exact ⟨_, indepMoM n 2 (momGroups δ) (momSamples 2 ε), _, hsol, hsp, hB⟩
+  · push Not at hε1
+    refine ⟨Unit, PMF.pure (zeroEstAlg _), 0, ?_, spaceLE_pure_zeroEstAlg _ m, ?_⟩
+    · refine (Randomized.solves_pure (zeroEstAlg _) fun s _ ↦ ?_).mono hδ0.le le_rfl
+      have hsq_nn : 0 ≤ sqL2Norm (independenceDiffVec s) := sqL2Norm_nonneg _
+      have hsq_le : sqL2Norm (independenceDiffVec s) ≤ 1 / 2 :=
+        sqL2Norm_independenceDiffVec_le_half_two s
+      simp only [zeroEstAlg, Algorithm.run, zero_sub, abs_neg, abs_of_nonneg hsq_nn]
+      exact ⟨by nlinarith, by linarith⟩
+    · have hlogd : 0 ≤ Real.log (1 / δ) :=
+        Real.log_nonneg (by rw [one_le_div hδ0]; linarith)
+      have hlogm : 0 ≤ Real.log (m : ℝ) := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ m))
+      have hlogn : 0 ≤ Real.log (n : ℝ) := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ n))
+      have hsum : 0 ≤ Real.log (m : ℝ) + Real.log (n : ℝ) := add_nonneg hlogm hlogn
+      have hfac : 0 ≤ 228096 * (1 / ε ^ 2) := by positivity
+      simpa using mul_nonneg (mul_nonneg hfac hlogd) hsum
+
+/-- **Fixed-`k` big-`O` form of Corollary 2 (`main.tex:528-534`) for all `ε > 0`**:
+for every fixed `k ≥ 1`, there exists a constant `C > 0` (namely `8448 * (k + 1)`) such that for
+all `n, m ≥ 2`, `ε > 0`, and `δ ∈ (0, 1 / 2]`, there exists a one-pass randomized streaming
+algorithm estimating `‖v‖²` within relative error `ε` with failure probability `≤ δ` using at
+most `C * 3^k * ε⁻² * log(1 / δ) * (log m + log n)` memory bits. -/
+theorem corollary_l2_sq_independence_fixed_k (k : ℕ) (hk : 1 ≤ k) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {n m : ℕ}, 2 ≤ n → 2 ≤ m →
+      ∀ {ε δ : ℝ}, 0 < ε → 0 < δ → δ ≤ 1 / 2 →
+        ∃ (σ : Type) (μ : Randomized σ (Fin k → Fin n) ℝ) (B : ℕ),
+          μ.Solves δ
+              (fun s y ↦ |y - sqL2Norm (independenceDiffVec s)| ≤
+                ε * sqL2Norm (independenceDiffVec s)) m ∧
+            μ.SpaceLE m B ∧
+            (B : ℝ) ≤ C * (3 : ℝ) ^ k * (1 / ε ^ 2) * Real.log (1 / δ) *
+              (Real.log (m : ℝ) + Real.log (n : ℝ)) := by
+  refine ⟨8448 * ((k : ℝ) + 1), by positivity, fun {n m} hn hm {ε δ} hε hδ0 hδh ↦ ?_⟩
+  by_cases hε1 : ε < 1
+  · have hδ1 : δ < 1 := lt_of_le_of_lt hδh (by norm_num)
+    obtain ⟨hsol, -, hB⟩ := corollary_l2_sq_independence_asymptotic hn hm hk hε hε1 hδ0 hδh
+    obtain ⟨-, hsp, -, -⟩ := corollary_l2_sq_independence n m k hk hε hε1 hδ0 hδ1
+    exact ⟨_, indepMoM n k (momGroups δ) (momSamples k ε), _, hsol, hsp, hB⟩
+  · push Not at hε1
+    refine ⟨Unit, PMF.pure (zeroEstAlg _), 0, ?_, spaceLE_pure_zeroEstAlg _ m, ?_⟩
+    · refine (Randomized.solves_pure (zeroEstAlg _) fun s _ ↦ ?_).mono hδ0.le le_rfl
+      have hsq_nn : 0 ≤ sqL2Norm (independenceDiffVec s) := sqL2Norm_nonneg _
+      simp only [zeroEstAlg, Algorithm.run, zero_sub, abs_neg, abs_of_nonneg hsq_nn]
+      nlinarith
+    · have hlogd : 0 ≤ Real.log (1 / δ) :=
+        Real.log_nonneg (by rw [one_le_div hδ0]; linarith)
+      have hlogm : 0 ≤ Real.log (m : ℝ) := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ m))
+      have hlogn : 0 ≤ Real.log (n : ℝ) := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ n))
+      have hsum : 0 ≤ Real.log (m : ℝ) + Real.log (n : ℝ) := add_nonneg hlogm hlogn
+      have hfac : 0 ≤ 8448 * ((k : ℝ) + 1) * (3 : ℝ) ^ k * (1 / ε ^ 2) := by positivity
+      simpa using mul_nonneg (mul_nonneg hfac hlogd) hsum
+
+/-- **Fixed-`k` big-`O` form of Corollary 1 (`main.tex:198-205`) for all `ε > 0`**:
+for every fixed `k ≥ 1`, there exists a constant `C > 0` (namely `8448 * (k + 1)`) such that for
+all `n, m ≥ 2`, `ε > 0`, and `δ ∈ (0, 1 / 2]`, there exists a one-pass randomized streaming
+algorithm estimating `‖v‖` within relative error `ε` with failure probability `≤ δ` using at most
+`C * 3^k * ε⁻² * log(1 / δ) * (log m + log n)` memory bits. -/
+theorem corollary_l2_independence_fixed_k (k : ℕ) (hk : 1 ≤ k) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {n m : ℕ}, 2 ≤ n → 2 ≤ m →
+      ∀ {ε δ : ℝ}, 0 < ε → 0 < δ → δ ≤ 1 / 2 →
+        ∃ (σ : Type) (μ : Randomized σ (Fin k → Fin n) ℝ) (B : ℕ),
+          μ.Solves δ
+              (fun s y ↦ |y - l2Norm (independenceDiffVec s)| ≤
+                ε * l2Norm (independenceDiffVec s)) m ∧
+            μ.SpaceLE m B ∧
+            (B : ℝ) ≤ C * (3 : ℝ) ^ k * (1 / ε ^ 2) * Real.log (1 / δ) *
+              (Real.log (m : ℝ) + Real.log (n : ℝ)) := by
+  refine ⟨8448 * ((k : ℝ) + 1), by positivity, fun {n m} hn hm {ε δ} hε hδ0 hδh ↦ ?_⟩
+  by_cases hε1 : ε < 1
+  · have hδ1 : δ < 1 := lt_of_le_of_lt hδh (by norm_num)
+    obtain ⟨hsol, -, hB⟩ := corollary_l2_independence_asymptotic hn hm hk hε hε1 hδ0 hδh
+    obtain ⟨-, hsp, -, -⟩ := corollary_l2_independence n m k hk hε hε1 hδ0 hδ1
+    exact ⟨_, indepMoML2 n k (momGroups δ) (momSamples k ε), _, hsol, hsp, hB⟩
+  · push Not at hε1
+    refine ⟨Unit, PMF.pure (zeroEstAlg _), 0, ?_, spaceLE_pure_zeroEstAlg _ m, ?_⟩
+    · refine (Randomized.solves_pure (zeroEstAlg _) fun s _ ↦ ?_).mono hδ0.le le_rfl
+      have hl2_nn : 0 ≤ l2Norm (independenceDiffVec s) := l2Norm_nonneg _
+      simp only [zeroEstAlg, Algorithm.run, zero_sub, abs_neg, abs_of_nonneg hl2_nn]
+      nlinarith
+    · have hlogd : 0 ≤ Real.log (1 / δ) :=
+        Real.log_nonneg (by rw [one_le_div hδ0]; linarith)
+      have hlogm : 0 ≤ Real.log (m : ℝ) := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ m))
+      have hlogn : 0 ≤ Real.log (n : ℝ) := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ n))
+      have hsum : 0 ≤ Real.log (m : ℝ) + Real.log (n : ℝ) := add_nonneg hlogm hlogn
+      have hfac : 0 ≤ 8448 * ((k : ℝ) + 1) * (3 : ℝ) ^ k * (1 / ε ^ 2) := by positivity
+      simpa using mul_nonneg (mul_nonneg hfac hlogd) hsum
 
 end ConcreteIndepSketch
 

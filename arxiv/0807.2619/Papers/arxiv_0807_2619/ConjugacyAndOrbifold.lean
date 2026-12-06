@@ -11,7 +11,7 @@ module
 -/
 
 public import PaperLib.AlgebraicGeometry.ModularCurve.AnalyticGenus
-public import PaperLib.GroupTheory.Presentation.FuchsianSignature
+public import PaperLib.Geometry.Orbifold.RiemannSurface
 public import PaperLib.NumberTheory.Modular.LevelTwoDomain
 public import Papers.arxiv_0807_2619.HyperbolicTiling
 public import Papers.arxiv_0807_2619.TransferMatrix
@@ -36,13 +36,16 @@ discrepancy (`prlv1.tex:427–430`):
 1. **Explicit $\mathrm{SL}(2,\mathbb{R})$ conjugacy**: `su11ToUpperHalfPlaneHom` sends
    $\langle \mathsf{A}, \mathsf{B} \rangle$ via conjugation by `gammaThetaConjSL2R` onto
    `ModularGroup.GammaTheta`, identifying `standardIdealTriangle.carrier` with
-   `ModularGroup.fdThree` (hyperbolic area $\pi$, `prlv1.tex:332`).
-2. **Exact orbifold invariants of $\mathbb{H} / \Gamma_\theta$**: index $3$, covolume $\pi$,
-   $1$ elliptic orbit of order $2$, $0$ elliptic orbits of order $3$, **$2$ cusps** ($[\infty]$ and
-   $[1]$), genus $0$ ($\chi(X(\Gamma_\theta)) = 2$), and orbifold Euler characteristic $-1/2$.
+   `ModularGroup.fdThree` (hyperbolic area $\pi$, `volume_fdThree`, `prlv1.tex:332`).
+2. **Exact orbifold invariants of $\mathbb{H} / \Gamma_\theta$**: projective index $3$
+   (`gammaTheta_withCenter_index`), covolume $\pi$, $1$ elliptic orbit of order $2$, $0$ elliptic
+   orbits of order $3$, **$2$ cusps** ($[\infty]$ and $[1]$, `gammaTheta_cuspCount`), genus $0$
+   ($\chi(X(\Gamma_\theta)) = 2$), and orbifold Euler characteristic $-1/2$
+   (`gammaTheta_orbifoldEulerChar`).
 3. **Cusp-count discrepancy (`prlv1.tex:427–430`)**: disproof of the remark claiming $1$ cusp
-   (whose orbifold Euler characteristic would be $+1/2 > 0$), together with the adjusted signature
-   $(0; 2, \infty, \infty)$.
+   (`prlv1_cusp_count_ne_one` and `prlv1_claimed_signature_not_hyperbolic`, since $(0; [2]; 1)$ has
+   orbifold Euler characteristic $+1/2 > 0$), together with the repaired signature $(0; [2]; 2)$
+   via `modularRiemannSurfaceSignature` (`prlv1_repaired_signature_isHyperbolic`).
 
 All results in this module are proved under standard Lean axioms.
 -/
@@ -52,8 +55,7 @@ public section
 namespace Papers.arxiv_0807_2619
 
 open Complex Matrix Matrix.SpecialLinearGroup Matrix.ProjectiveSpecialLinearGroup
-  MeasureTheory ModularGroup MulAction TauCeti TauCeti.UpperHalfPlane UpperHalfPlane
-open PaperLib (FuchsianSignature)
+  MeasureTheory ModularGroup MulAction Orbifold TauCeti TauCeti.UpperHalfPlane UpperHalfPlane
 open scoped MatrixGroups OnePoint
 
 private lemma sl_ext {R : Type*} [CommRing R] {A B : SL(2, R)}
@@ -1132,14 +1134,55 @@ theorem gammaTheta_eulerChar_compactifiedQuotient :
     gammaTheta_modularCurveGenus]
   norm_num
 
+/-- The non-cocompact orbifold Riemann surface signature
+$(g(X(H)); [2, \dots, 2, 3, \dots, 3]; \varepsilon_\infty(H))$ associated to a subgroup
+$H \le \mathrm{SL}(2,\mathbb{Z})$. -/
+noncomputable def modularRiemannSurfaceSignature (H : Subgroup SL(2, ℤ)) :
+    RiemannSurfaceSignature :=
+  ⟨H.modularCurveGenus,
+    List.replicate H.orderTwoEllipticCount 2 ++ List.replicate H.orderThreeEllipticCount 3,
+    H.cuspCount⟩
+
+lemma modularRiemannSurfaceSignature_def (H : Subgroup SL(2, ℤ)) :
+    modularRiemannSurfaceSignature H =
+      ⟨H.modularCurveGenus,
+        List.replicate H.orderTwoEllipticCount 2 ++ List.replicate H.orderThreeEllipticCount 3,
+        H.cuspCount⟩ := by rfl
+
+/-- The orbifold Riemann surface signature of $\mathbb{H}/\Gamma_\theta$ is $(0; [2]; 2)$
+(genus $0$, one conical point of order $2$, and $2$ cusps, `prlv1.tex:427–430`). -/
+theorem gammaTheta_riemannSurfaceSignature :
+    modularRiemannSurfaceSignature ModularGroup.GammaTheta = ⟨0, [2], 2⟩ := by
+  rw [modularRiemannSurfaceSignature_def, gammaTheta_modularCurveGenus,
+    gammaTheta_orderTwoEllipticCount, gammaTheta_orderThreeEllipticCount, gammaTheta_cuspCount]
+  rfl
+
+/-- The orbifold Riemann surface signature $(0; [2]; 2)$ of $\mathbb{H}/\Gamma_\theta$ is ordered
+(all elliptic branch periods satisfy $m_j \ge 2$). -/
+theorem gammaTheta_riemannSurfaceSignature_isOrdered :
+    (modularRiemannSurfaceSignature ModularGroup.GammaTheta).IsOrdered := by
+  rw [gammaTheta_riemannSurfaceSignature]
+  exact ⟨by decide, by decide⟩
+
 /-- The orbifold Euler characteristic of $\mathbb{H}/\Gamma_\theta$ (with signature
-$(0; 2, \infty, \infty)$) equals $-1/2$, matching $\mathrm{vol}(\mathbb{H}/\Gamma_\theta) =
--2\pi \chi_{\mathrm{orb}} = \pi$. -/
+$(0; [2]; 2)$) equals $-1/2$, matching $\mathrm{vol}(\mathbb{H}/\Gamma_\theta) =
+-2\pi \chi_{\mathrm{orb}} = \pi$ (`prlv1.tex:332, 427–430`). -/
 theorem gammaTheta_orbifoldEulerChar :
-    (FuchsianSignature.mk 0 [2, 0, 0]).orbifoldEulerChar = -(1 : ℚ) / 2 := by
-  rw [FuchsianSignature.orbifoldEulerChar_def, FuchsianSignature.eulerMeasure_def]
-  simp [FuchsianSignature.ramificationDefect_def]
+    (modularRiemannSurfaceSignature ModularGroup.GammaTheta).orbifoldEulerChar = -(1 : ℚ) / 2 := by
+  rw [gammaTheta_riemannSurfaceSignature, RiemannSurfaceSignature.orbifoldEulerChar_def,
+    RiemannSurfaceSignature.eulerMeasure_def]
+  simp
   norm_num
+
+/-- Covolume-area identity $\mathrm{vol}(\mathbb{H}/\Gamma_\theta) = -2\pi\chi_{\mathrm{orb}}$
+(`prlv1.tex:332, 427–430`). -/
+theorem gammaTheta_covolume_eq_orbifoldEulerChar :
+    MeasureTheory.covolume gammaThetaEffective ℍ =
+      ENNReal.ofReal
+        (-2 * Real.pi *
+          ((modularRiemannSurfaceSignature ModularGroup.GammaTheta).orbifoldEulerChar : ℝ)) := by
+  rw [gammaTheta_covolume, gammaTheta_orbifoldEulerChar]
+  congr 1; push_cast; ring
 
 /-- **Formalization note (`prlv1.tex:427–430`)**: The quotient orbifold $\mathbb{D} / \langle
 \mathsf{A}, \mathsf{B} \rangle \cong \mathbb{H} / \Gamma_\theta$ does **not** have $1$ cusp; it
@@ -1147,37 +1190,44 @@ has $2$ cusps (`[∞]` and `[1]`). -/
 theorem prlv1_cusp_count_ne_one : ModularGroup.GammaTheta.cuspCount ≠ 1 := by
   rw [gammaTheta_cuspCount]; decide
 
-/-- **Formalization note (`prlv1.tex:429–430`)**: A genus-$0$ 2-orbifold with one conical point of
-order $2$ and only one cusp has positive orbifold Euler characteristic $+1/2 > 0$, contradicting
-hyperbolicity ($\chi_{\mathrm{orb}} < 0$). -/
+/-- **Formalization note (`prlv1.tex:429–430`)**: A genus-$0$ 2-orbifold with signature
+$(0; [2]; 1)$ (one conical point of order $2$ and only one cusp) is ordered but has positive
+orbifold Euler characteristic $+1/2 > 0$, contradicting hyperbolicity
+($\chi_{\mathrm{orb}} < 0$). -/
 theorem prlv1_claimed_signature_not_hyperbolic :
-    ¬ (FuchsianSignature.mk 0 [2, 0]).IsHyperbolic ∧
-      (FuchsianSignature.mk 0 [2, 0]).orbifoldEulerChar = (1 : ℚ) / 2 := by
-  have he : (FuchsianSignature.mk 0 [2, 0]).orbifoldEulerChar = (1 : ℚ) / 2 := by
-    rw [FuchsianSignature.orbifoldEulerChar_def, FuchsianSignature.eulerMeasure_def]
-    simp [FuchsianSignature.ramificationDefect_def]
+    (RiemannSurfaceSignature.mk 0 [2] 1).IsOrdered ∧
+      ¬ (RiemannSurfaceSignature.mk 0 [2] 1).IsHyperbolic ∧
+      (RiemannSurfaceSignature.mk 0 [2] 1).orbifoldEulerChar = (1 : ℚ) / 2 := by
+  have hord : (RiemannSurfaceSignature.mk 0 [2] 1).IsOrdered := ⟨by decide, by decide⟩
+  have he : (RiemannSurfaceSignature.mk 0 [2] 1).orbifoldEulerChar = (1 : ℚ) / 2 := by
+    rw [RiemannSurfaceSignature.orbifoldEulerChar_def, RiemannSurfaceSignature.eulerMeasure_def]
+    simp
     norm_num
-  refine ⟨fun hh => ?_, he⟩
-  rw [FuchsianSignature.isHyperbolic_iff_orbifoldEulerChar_lt_zero, he] at hh
+  refine ⟨hord, fun hh => ?_, he⟩
+  rw [RiemannSurfaceSignature.isHyperbolic_iff_orbifoldEulerChar_lt_zero, he] at hh
   norm_num at hh
 
 /-- **Adjusted formulation (`prlv1.tex:427–430`)**: With both cusps included, the quotient
 orbifold $\mathbb{D} / \langle \mathsf{A}, \mathsf{B} \rangle \cong \mathbb{H} / \Gamma_\theta$ has
-genus $0$, one conical point of order $2$, two cusps (`cuspCount = 2`), hyperbolic signature
-$(0; 2, \infty, \infty)$ (`IsHyperbolic`), orbifold Euler characteristic $-1/2$, and covolume
-$\pi = -2\pi \chi_{\mathrm{orb}}$. -/
+genus $0$, one conical point of order $2$, two cusps (`cuspCount = 2`), ordered hyperbolic
+signature $(0; [2]; 2)$ (`IsOrdered` and `IsHyperbolic`), orbifold Euler characteristic $-1/2$,
+and covolume $\pi = -2\pi \chi_{\mathrm{orb}}$. -/
 theorem prlv1_repaired_signature_isHyperbolic :
     ModularGroup.GammaTheta.modularCurveGenus = 0 ∧
       ModularGroup.GammaTheta.orderTwoEllipticCount = 1 ∧
       ModularGroup.GammaTheta.orderThreeEllipticCount = 0 ∧
       ModularGroup.GammaTheta.cuspCount = 2 ∧
-      (FuchsianSignature.mk 0 [2, 0, 0]).IsHyperbolic ∧
-      (FuchsianSignature.mk 0 [2, 0, 0]).orbifoldEulerChar = -(1 : ℚ) / 2 ∧
+      (modularRiemannSurfaceSignature ModularGroup.GammaTheta).IsOrdered ∧
+      (modularRiemannSurfaceSignature ModularGroup.GammaTheta).IsHyperbolic ∧
+      (modularRiemannSurfaceSignature ModularGroup.GammaTheta).orbifoldEulerChar =
+        -(1 : ℚ) / 2 ∧
       MeasureTheory.covolume gammaThetaEffective ℍ = ENNReal.ofReal Real.pi := by
   refine ⟨gammaTheta_modularCurveGenus, gammaTheta_orderTwoEllipticCount,
-    gammaTheta_orderThreeEllipticCount, gammaTheta_cuspCount, ?_,
+    gammaTheta_orderThreeEllipticCount, gammaTheta_cuspCount,
+    gammaTheta_riemannSurfaceSignature_isOrdered, ?_,
     gammaTheta_orbifoldEulerChar, gammaTheta_covolume⟩
-  rw [FuchsianSignature.isHyperbolic_iff_orbifoldEulerChar_lt_zero, gammaTheta_orbifoldEulerChar]
+  rw [RiemannSurfaceSignature.isHyperbolic_iff_orbifoldEulerChar_lt_zero,
+    gammaTheta_orbifoldEulerChar]
   norm_num
 
 end Papers.arxiv_0807_2619

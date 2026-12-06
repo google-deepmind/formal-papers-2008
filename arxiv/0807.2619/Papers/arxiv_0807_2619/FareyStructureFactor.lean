@@ -308,11 +308,11 @@ lemma TableWordState.toMatrixState_def (st : TableWordState) :
   rw [TableWordState.toMatrixState]
 
 @[simp] lemma TableWordState.toMatrixState_color (st : TableWordState) :
-    st.toMatrixState.color = st.color := by rw [TableWordState.toMatrixState_def]
+    st.toMatrixState.color = st.color := by rfl
 @[simp] lemma TableWordState.toMatrixState_matA (st : TableWordState) :
-    st.toMatrixState.matA = wordToMatrix st.wordA := by rw [TableWordState.toMatrixState_def]
+    st.toMatrixState.matA = wordToMatrix st.wordA := by rfl
 @[simp] lemma TableWordState.toMatrixState_matB (st : TableWordState) :
-    st.toMatrixState.matB = wordToMatrix st.wordB := by rw [TableWordState.toMatrixState_def]
+    st.toMatrixState.matB = wordToMatrix st.wordB := by rfl
 @[simp] lemma TableWordState.toMatrixState_init :
     initTableWordState.toMatrixState = initTableMatrixState := by
   rw [TableWordState.toMatrixState_def, initTableWordState_def, initTableMatrixState_def]; simp

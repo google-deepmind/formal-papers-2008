@@ -29,7 +29,7 @@ heterostructures* (`arXiv:0807.2619v1`, lines 209–338, Eq. (7)):
    * Classification of all regular Euclidean tessellations satisfying $(p - 2)(q - 2) = 4$ into
      $\{4, 4\}$, $\{6, 3\}$, and $\{3, 6\}$, bridge to `TauCeti.orbifoldEulerChar`, and proof
      that the hyperbolic condition $(p - 2)(q - 2) > 4$ admits infinitely many pairs $\{p, q\}$.
-2. **Fuchsian Generators $\mathsf{A}$ and $\mathsf{B}$ (Eq. (7), `\label{mattrian}`)**:
+2. **Fuchsian Generators $\mathsf{A}$ and $\mathsf{B}$ (Eq. (7))**:
    * Membership in $\mathrm{SU}(1,1)$, trace, discriminant, parabolic/elliptic classification,
      projective involution $\mathsf{B}^2 = -I$, fixed points of $\mathsf{A}$ and $\mathsf{B}$,
      nilpotent decomposition $\mathsf{A} = I + \frac{1}{\sqrt{3}}\mathsf{N}$, closed-form integer
@@ -133,7 +133,7 @@ theorem infinite_hyperbolicRegularTilings :
   · intro a b hab; simpa using congrArg Prod.snd hab
   · exact fun n => isHyperbolicRegularTiling_of_ge 3 (n + 7) (by omega) (by omega)
 
-/-! ## 2. Fuchsian Generators $\mathsf{A}$ and $\mathsf{B}$ (Eq. (7), `\label{mattrian}`) -/
+/-! ## 2. Fuchsian Generators $\mathsf{A}$ and $\mathsf{B}$ (Eq. (7)) -/
 
 private lemma sqrt3_pos : (0 : ℝ) < Real.sqrt 3 := by positivity
 

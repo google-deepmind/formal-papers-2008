@@ -38,9 +38,12 @@ proved under standard Lean axioms.
   `eulerLagrange_iff_kleinGordon`, `massSq_algebraic_of_integrals`, `modifiedODE_integral_rep`,
   `kleinGordon_vs_modifiedODE_counterexample`, `constHamiltonian_massSq_eq_zero`.
 - **Tachyon groundstate, perturbation series, and parameter surface**: `tachyonMassSq`,
-  `renormTachyonMassSq`, `tachyonSurfaceMap`, `tachyon_soe_iff_param`, `tachyon_soe_imp_surface`,
+  `renormTachyonMassSq`, `renormTachyonMassSq_zero_eq`, `renormTachyonMassSq_zero_ne_tachyonMassSq`,
+  `tachyonSurfaceMap`, `tachyon_soe_iff_param`, `tachyon_soe_imp_surface`,
   `pertMassSqFull`, `pertMassSqCorr`, `pertMassSqExact`, `pertMassSqFull_eq_simplified`,
-  `pertMassSqCorr_eq_four_mul_pertMassSqFull`, `pertMassSqFull_ne_exact_witness`.
+  `pertMassSqCorr_eq_four_mul_pertMassSqFull`, `pertMassSqFull_ne_exact_witness`,
+  `pertOrderTerm`, `hasSum_pertOrderTerm`, `tachyonMassSq_add_tsum_pertOrderTerm`,
+  `pertOrderTerm_constPert`, `pertOrderTerm_constPert_ne_constPertTerm`.
 - **Constant perturbations, inverse-volume power series, and cosmological constant**:
   `constPertTerm`, `constPertMassSq`, `hasSum_constPertTerm`, `massSeriesCoeff`,
   `hasSum_massSeriesCoeff`, `tsum_massSeriesCoeff_eq_four_mul_pertMassSqExact`,
@@ -56,7 +59,7 @@ proved under standard Lean axioms.
 
 ## Source correspondence
 
-- Section 4.3 (`\label{full1}`, Figures 2–3): `pertMassSqCorr`, `constPertCorrelatorRatio`,
+- Section 4.3 (eq. (130), Figures 1–2): `pertMassSqCorr`, `constPertCorrelatorRatio`,
   `regCorrelatorRatio`, `relativeCorrelator`, `unitTachyonCorrelator`, `gravitonPoleDeltaSq`,
   `noDetectionTheta`, `constPertCorrelatorRatio_eq_inv`, `constPertCorrelatorRatio_reg_eq`,
   `relativeCorrelator_unitTachyon`, `gravitonPole_denominator_zero_iff`,
@@ -67,11 +70,14 @@ proved under standard Lean axioms.
   `bosonHamiltonian`, `bosonHamiltonian_eq_legendre`, `bosonAction_eq_lagrangian_integral`,
   `eulerLagrange_iff_kleinGordon`, `massSq_algebraic_of_integrals`, `modifiedODE_integral_rep`,
   `kleinGordon_vs_modifiedODE_counterexample`.
-- Section 5.2: `tachyonMassSq`, `renormTachyonMassSq`, `constHamiltonian_massSq_eq_zero`,
+- Section 5.2: `tachyonMassSq`, `renormTachyonMassSq`, `renormTachyonMassSq_zero_eq`,
+  `renormTachyonMassSq_zero_ne_tachyonMassSq`, `constHamiltonian_massSq_eq_zero`,
+  `pertOrderTerm`, `hasSum_pertOrderTerm`, `tachyonMassSq_add_tsum_pertOrderTerm`,
   `pertMassSqFull`, `pertMassSqExact`, `pertMassSqFull_eq_simplified`,
   `pertMassSqFull_ne_exact_witness`.
-- Section 5.3 (`\label{soe}`, Figure 1): `tachyonSurfaceMap`, `tachyon_soe_iff_param`,
-  `tachyon_soe_imp_surface`, `constPertTerm`, `constPertMassSq`, `hasSum_constPertTerm`,
+- Section 5.3 (eq. (183), Figure 3): `tachyonSurfaceMap`, `tachyon_soe_iff_param`,
+  `tachyon_soe_imp_surface`, `constPertTerm`, `pertOrderTerm_constPert`,
+  `pertOrderTerm_constPert_ne_constPertTerm`, `constPertMassSq`, `hasSum_constPertTerm`,
   `massSeriesCoeff`, `hasSum_massSeriesCoeff`, `normalStressEnergy`, `darkMatterEnergyDensity`,
   `cosmologicalLambda_upper_bound_iff`, `cosmologicalLambda_eq_of_darkMatter`,
   `cosmologicalLambda_erratum_witness`.
@@ -80,38 +86,41 @@ proved under standard Lean axioms.
 
 - **Section 5.1 and Section 5.2**:
   Eliminating $m^2[h]\Psi^2[h] = -\Psi''[h]\Psi[h]$ from the Klein–Gordon–Fock equation
-  `\label{kgf}` and the Hamiltonian `\label{ham}` yields $\Psi''[h]\Psi[h] = (\Psi'[h])^2 - 2H[h]$,
-  whereas `\label{r1}` states $\Psi''[h]\Psi[h] = 2H[h] - (\Psi'[h])^2$ with the opposite sign on
-  $\Psi''[h]\Psi[h]$. For $\Psi(h) = \sin h$ and $m(h) = 1$, `\label{kgf}` holds everywhere with
-  constant nonzero Hamiltonian $H(h) = 1/2$, while `\label{r1}` holds at $h = 0$ and fails at
-  $h = \pi/2$ (`kleinGordon_vs_modifiedODE_counterexample`). Moreover, `\label{mascon}` forces
+  eq. (147) and the Hamiltonian eq. (153) yields $\Psi''[h]\Psi[h] = (\Psi'[h])^2 - 2H[h]$,
+  whereas eq. (155) states $\Psi''[h]\Psi[h] = 2H[h] - (\Psi'[h])^2$ with the opposite sign on
+  $\Psi''[h]\Psi[h]$. For $\Psi(h) = \sin h$ and $m(h) = 1$, eq. (147) holds everywhere with
+  constant nonzero Hamiltonian $H(h) = 1/2$, while eq. (155) holds at $h = 0$ and fails at
+  $h = \pi/2$ (`kleinGordon_vs_modifiedODE_counterexample`). Moreover, eq. (162) forces
   $m^2[h] = 0$ for every constant $H[h] = H_0 \neq 0$ (`constHamiltonian_massSq_eq_zero`),
   contradicting $m^2 = 1$ for $\Psi(h) = \sin h$.
-- **Section 4.3 and Sections 5.2–5.3**: First, `\label{full1}` (`pertMassSqCorr`) omits the
+- **Section 4.3 and Sections 5.2–5.3**: First, eq. (130) (`pertMassSqCorr`) omits the
   overall factor $1/4$
-  present in `\label{full}` (`pertMassSqFull`), so `pertMassSqCorr = 4 * pertMassSqFull`. Second,
-  summing
-  $m_0^2[h] + \sum_{k=1}^\infty \delta^{(k)} m^2[h]$ from `\label{ground}` and `\label{cormas}`
-  yields `pertMassSqExact`, whereas `\label{full}` (`pertMassSqFull`) carries an extra factor
-  $\alpha_2$ multiplying $\alpha_1^2 + 2\alpha_1$ (`pertMassSqFull_eq_simplified`), differing
-  from `pertMassSqExact` at $(\Delta, \alpha_0, \alpha_1, \alpha_2) = (1, 0, 1, 2)$
+  present in eq. (182) (`pertMassSqFull`), so `pertMassSqCorr = 4 * pertMassSqFull`. Second,
+  summing $m_0^2[h] + \sum_{k=1}^\infty \delta^{(k)} m^2[h]$ from eq. (167) (`tachyonMassSq`)
+  and eq. (181) (`pertOrderTerm`) yields `pertMassSqExact` (`hasSum_pertOrderTerm`,
+  `tachyonMassSq_add_tsum_pertOrderTerm`), whereas eq. (182) (`pertMassSqFull`) carries an extra
+  factor $\alpha_2$ multiplying $\alpha_1^2 + 2\alpha_1$ (`pertMassSqFull_eq_simplified`),
+  differing from `pertMassSqExact` at $(\Delta, \alpha_0, \alpha_1, \alpha_2) = (1, 0, 1, 2)$
   (`pertMassSqFull_ne_exact_witness`). Third, substituting the constant-perturbation values
   $(\alpha_0, \alpha_1, \alpha_2) = (\varepsilon, \Delta\varepsilon, \Delta^2\varepsilon/2)$ into
-  `\label{cormas}` gives $\delta^{(k)}m^2 = (-1)^{k-1}\frac{k+1}{4}\Delta^{k-2}\varepsilon^k$
-  rather than `\label{add}`, and the power series `\label{ser}`–`\label{coeff}` sums to
-  $4 \cdot \mathrm{pertMassSqExact}$ (`tsum_massSeriesCoeff_eq_four_mul_pertMassSqExact`), again
-  without the factor $1/4$.
-- **Section 5.2**: The renormalized tachyon formula `\label{tach1}` omits the
-  denominator factor $4$ from `\label{ground}`, reducing at $\eta = 0$ to $-1/\Delta^2$ rather than
-  $-1/(4\Delta^2)$.
+  eq. (181) gives $\delta^{(k)}m^2 = (-1)^{k-1}\frac{k+1}{4 \cdot 2^k}\Delta^{k-2}\varepsilon^k$
+  (`pertOrderTerm_constPert`) rather than eq. (192) (`constPertTerm`, witnessed at
+  $(\Delta, \varepsilon, k) = (1, 1, 1)$ by `pertOrderTerm_constPert_ne_constPertTerm`), and the
+  inverse-volume power series eqs. (194)–(195) (`massSeriesCoeff`, with $G[n] = n - 1$ for
+  $n \ge 1$ as in `ed.tex:866`) sums to $4 \cdot \mathrm{pertMassSqExact}$
+  (`tsum_massSeriesCoeff_eq_four_mul_pertMassSqExact`), again without the factor $1/4$.
+- **Section 5.2**: The renormalized tachyon formula eq. (170) omits the
+  denominator factor $4$ from eq. (167), reducing at $\eta = 0$ to
+  $-1/\Delta^2 = 4 m_0^2(\Delta)$ (`renormTachyonMassSq_zero_eq`,
+  `renormTachyonMassSq_zero_ne_tachyonMassSq`) rather than $-1/(4\Delta^2)$.
 - **Section 5.3**: Substituting $m^2 = \frac{4}{h}\rho_{\mathrm{DM}}$ from
-  `\label{dm}` into $\frac{2}{3h}(R - 2\Lambda - 6\varrho) = m^2$ yields
+  eq. (202) into $\frac{2}{3h}(R - 2\Lambda - 6\varrho) = m^2$ yields
   $\Lambda = \frac{R - 6(\varrho + \rho_{\mathrm{DM}})}{2}$ (`cosmologicalLambda_eq_of_darkMatter`),
-  whereas `\label{lam}` writes $\Lambda = \frac{R - 3(\varrho + \rho_{\mathrm{DM}})}{2}$, omitting
+  whereas eq. (205) writes $\Lambda = \frac{R - 3(\varrho + \rho_{\mathrm{DM}})}{2}$, omitting
   a factor of $2$ on $\varrho + \rho_{\mathrm{DM}}$ (`cosmologicalLambda_erratum_witness`).
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 
@@ -120,7 +129,7 @@ namespace Papers.arxiv_0803_1533
 /-! ### 1. Classical field theory Lagrangian, Legendre Hamiltonian, and integral formula -/
 
 /-- Classical bosonic field Lagrangian $L(\psi, \psi') = \frac{1}{2}((\psi')^2 - m^2 \psi^2)$. -/
-noncomputable def bosonLagrangian (m ψ dψ : ℝ) : ℝ :=
+@[expose] noncomputable def bosonLagrangian (m ψ dψ : ℝ) : ℝ :=
   (1 / 2) * (dψ ^ 2 - m ^ 2 * ψ ^ 2)
 
 /-- Definitional unfolding of `bosonLagrangian`. -/
@@ -134,7 +143,7 @@ theorem bosonLagrangian_apply (m ψ dψ : ℝ) :
   norm_num
 
 /-- Classical bosonic field Hamiltonian $H(\psi, \pi) = \frac{1}{2}(\pi^2 + m^2 \psi^2)$. -/
-noncomputable def bosonHamiltonian (m ψ π : ℝ) : ℝ :=
+@[expose] noncomputable def bosonHamiltonian (m ψ π : ℝ) : ℝ :=
   (1 / 2) * (π ^ 2 + m ^ 2 * ψ ^ 2)
 
 /-- Definitional unfolding of `bosonHamiltonian`. -/
@@ -325,7 +334,7 @@ theorem constHamiltonian_massSq_eq_zero {hI h H0 : ℝ} (hh : h ≠ hI) (hH0 : H
 /-! ### 2. Tachyon groundstate, perturbative mass formulas, and parameter surface -/
 
 /-- Classical tachyon groundstate mass-squared $m_0^2(\Delta) = -\frac{1}{4\Delta^2}$. -/
-noncomputable def tachyonMassSq (Δ : ℝ) : ℝ :=
+@[expose] noncomputable def tachyonMassSq (Δ : ℝ) : ℝ :=
   -(1 / (4 * Δ ^ 2))
 
 /-- Definitional unfolding of `tachyonMassSq`. -/
@@ -339,7 +348,7 @@ theorem tachyonMassSq_apply (Δ : ℝ) :
 
 /-- Renormalized complex tachyon mass-squared
 $m_0^2(\Delta, \eta) = -\frac{1}{(\Delta - i\eta)^2}$. -/
-noncomputable def renormTachyonMassSq (Δ η : ℝ) : ℂ :=
+@[expose] noncomputable def renormTachyonMassSq (Δ η : ℝ) : ℂ :=
   -(1 / ((Δ : ℂ) - Complex.I * η) ^ 2)
 
 /-- Definitional unfolding of `renormTachyonMassSq`. -/
@@ -351,9 +360,37 @@ theorem renormTachyonMassSq_apply (Δ η : ℝ) :
     renormTachyonMassSq Δ η = -(((Δ : ℂ) - Complex.I * η) ^ 2)⁻¹ := by
   rw [renormTachyonMassSq_def, one_div]
 
+/-- At $\eta = 0$, the renormalized tachyon formula `renormTachyonMassSq Δ 0` reduces to
+$-1/\Delta^2 = 4 \cdot \mathrm{tachyonMassSq}(\Delta)$, omitting the factor $1/4$ of
+`tachyonMassSq Δ = -1/(4 Δ^2)`. -/
+theorem renormTachyonMassSq_zero_eq (Δ : ℝ) :
+    renormTachyonMassSq Δ 0 = 4 * (tachyonMassSq Δ : ℂ) := by
+  rw [renormTachyonMassSq_def, tachyonMassSq_def]
+  simp only [Complex.ofReal_zero, mul_zero, sub_zero, Complex.ofReal_neg, Complex.ofReal_div,
+    Complex.ofReal_one, Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_pow]
+  by_cases hΔ : (Δ : ℂ) = 0
+  · simp [hΔ]
+  · field_simp
+
+/-- For any $\Delta \neq 0$, `renormTachyonMassSq Δ 0` disagrees with `tachyonMassSq Δ` due to the
+omitted denominator factor $4$. -/
+theorem renormTachyonMassSq_zero_ne_tachyonMassSq {Δ : ℝ} (hΔ : Δ ≠ 0) :
+    renormTachyonMassSq Δ 0 ≠ (tachyonMassSq Δ : ℂ) := by
+  rw [renormTachyonMassSq_zero_eq, tachyonMassSq_def]
+  have hΔc : (Δ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hΔ
+  intro heq
+  push_cast at heq
+  have hzero : (3 : ℂ) * (-(1 / (4 * (Δ : ℂ) ^ 2))) = 0 := by
+    linear_combination heq
+  have hne : (-(1 / (4 * (Δ : ℂ) ^ 2))) ≠ 0 := by
+    simp [hΔc]
+  rcases mul_eq_zero.mp hzero with h3 | hneg
+  · norm_num at h3
+  · exact hne hneg
+
 /-- Tachyon parameter surface $\alpha_2(\alpha_0, \alpha_1) =
 \frac{(\alpha_0 + 2\alpha_1 + \alpha_1^2)^2}{\alpha_0^2 (2\alpha_1 + \alpha_1^2)}$. -/
-noncomputable def tachyonSurfaceMap (α0 α1 : ℝ) : ℝ :=
+@[expose] noncomputable def tachyonSurfaceMap (α0 α1 : ℝ) : ℝ :=
   (α0 + 2 * α1 + α1 ^ 2) ^ 2 / (α0 ^ 2 * (2 * α1 + α1 ^ 2))
 
 /-- Definitional unfolding of `tachyonSurfaceMap`. -/
@@ -480,7 +517,7 @@ theorem tachyonSurfaceMap_pos_iff {α0 α1 : ℝ}
   rw [div_pos_iff_of_pos_left hnum_pos, mul_pos_iff_of_pos_left hα0_pos]
 
 /-- Full perturbative mass-squared formula of Section 5.3. -/
-noncomputable def pertMassSqFull (Δ α0 α1 α2 : ℝ) : ℝ :=
+@[expose] noncomputable def pertMassSqFull (Δ α0 α1 α2 : ℝ) : ℝ :=
   -(1 / (4 * Δ ^ 2)) +
     (((1 / 2) * (α2 / Δ)) / (1 + α2 / Δ)) ^ 2 *
       (1 / Δ ^ 2 - (α1 ^ 2 + 2 * α1) / α2) +
@@ -509,7 +546,7 @@ theorem pertMassSqFull_apply (Δ α0 α1 α2 : ℝ) :
   simp only [div_eq_mul_inv]
 
 /-- Perturbative mass-squared formula written in Section 4.2 (without the $1/4$ factor). -/
-noncomputable def pertMassSqCorr (Δ α0 α1 α2 : ℝ) : ℝ :=
+@[expose] noncomputable def pertMassSqCorr (Δ α0 α1 α2 : ℝ) : ℝ :=
   -(1 / Δ ^ 2) +
     ((α2 / Δ) / (1 + α2 / Δ)) ^ 2 *
       (1 / Δ ^ 2 - (α1 ^ 2 + 2 * α1) / α2) +
@@ -538,7 +575,7 @@ theorem pertMassSqCorr_apply (Δ α0 α1 α2 : ℝ) :
   simp only [div_eq_mul_inv]
 
 /-- Exact closed form obtained by summing the perturbative mass series. -/
-noncomputable def pertMassSqExact (Δ α0 α1 α2 : ℝ) : ℝ :=
+@[expose] noncomputable def pertMassSqExact (Δ α0 α1 α2 : ℝ) : ℝ :=
   (2 * α0 * (Δ + α2) - (1 + α1) ^ 2) / (4 * (Δ + α2) ^ 2)
 
 /-- Definitional unfolding of `pertMassSqExact`. -/
@@ -584,10 +621,186 @@ theorem pertMassSqFull_ne_exact_witness :
   rw [pertMassSqFull_def, pertMassSqExact_def]
   norm_num
 
+/-- $k$-th order perturbative mass-squared correction $\delta^{(k)} m^2[h]$ from eq. (181)
+(`ed.tex:802-803`), set to `0` at `k = 0`. -/
+@[expose] noncomputable def pertOrderTerm (Δ α0 α1 α2 : ℝ) (k : ℕ) : ℝ :=
+  if k = 0 then 0
+  else (-1 : ℝ) ^ (k + 1) * ((k : ℝ) + 1) / (4 * Δ ^ (k + 2)) * α2 ^ k +
+    (-1 : ℝ) ^ k * (2 * (k : ℝ)) / (4 * Δ ^ (k + 1)) * α1 * α2 ^ (k - 1) +
+    (-1 : ℝ) ^ (k - 1) *
+      (2 * α0 * α2 ^ (k - 1) + ((k : ℝ) - 1) * α1 ^ 2 * α2 ^ ((k : ℤ) - 2)) / (4 * Δ ^ k)
+
+/-- Definitional unfolding of `pertOrderTerm`. -/
+theorem pertOrderTerm_def (Δ α0 α1 α2 : ℝ) (k : ℕ) :
+    pertOrderTerm Δ α0 α1 α2 k =
+      if k = 0 then 0
+      else (-1 : ℝ) ^ (k + 1) * ((k : ℝ) + 1) / (4 * Δ ^ (k + 2)) * α2 ^ k +
+        (-1 : ℝ) ^ k * (2 * (k : ℝ)) / (4 * Δ ^ (k + 1)) * α1 * α2 ^ (k - 1) +
+        (-1 : ℝ) ^ (k - 1) *
+          (2 * α0 * α2 ^ (k - 1) + ((k : ℝ) - 1) * α1 ^ 2 * α2 ^ ((k : ℤ) - 2)) /
+          (4 * Δ ^ k) := rfl
+
+@[simp]
+theorem pertOrderTerm_zero (Δ α0 α1 α2 : ℝ) : pertOrderTerm Δ α0 α1 α2 0 = 0 := by
+  rw [pertOrderTerm_def, ite_eq_left]
+  rfl
+
+private lemma pertOrderTerm_of_ne_zero {Δ α0 α1 α2 : ℝ} {k : ℕ} (hk : k ≠ 0) :
+    pertOrderTerm Δ α0 α1 α2 k =
+      (-1 : ℝ) ^ (k + 1) * ((k : ℝ) + 1) / (4 * Δ ^ (k + 2)) * α2 ^ k +
+        (-1 : ℝ) ^ k * (2 * (k : ℝ)) / (4 * Δ ^ (k + 1)) * α1 * α2 ^ (k - 1) +
+        (-1 : ℝ) ^ (k - 1) *
+          (2 * α0 * α2 ^ (k - 1) + ((k : ℝ) - 1) * α1 ^ 2 * α2 ^ ((k : ℤ) - 2)) /
+          (4 * Δ ^ k) := by
+  rw [pertOrderTerm_def, ite_eq_right]
+  intro h
+  exact absurd h hk
+
+private lemma hasSum_geom_arith {r : ℝ} (hr_abs : |r| < 1) :
+    1 - r ≠ 0 ∧ HasSum (fun k : ℕ ↦ r ^ k) (1 - r)⁻¹ ∧
+      HasSum (fun k : ℕ ↦ ((k : ℝ) + 1) * r ^ k) (1 / (1 - r) ^ 2) := by
+  have hr_norm : ‖r‖ < 1 := Real.norm_eq_abs r ▸ hr_abs
+  have h1r : 1 - r ≠ 0 := by
+    intro h0
+    have hr1 : r = 1 := (sub_eq_zero.mp h0).symm
+    rw [hr1, abs_one] at hr_abs
+    exact lt_irrefl 1 hr_abs
+  have hgeom : HasSum (fun k : ℕ ↦ r ^ k) (1 - r)⁻¹ :=
+    hasSum_geometric_of_abs_lt_one hr_abs
+  have harith : HasSum (fun k : ℕ ↦ ((k : ℝ) + 1) * r ^ k) (1 / (1 - r) ^ 2) := by
+    have hsum := (hasSum_coe_mul_geometric_of_norm_lt_one hr_norm).add hgeom
+    have hlim : r / (1 - r) ^ 2 + (1 - r)⁻¹ = 1 / (1 - r) ^ 2 := by
+      field_simp [h1r]
+      ring
+    rw [hlim] at hsum
+    refine hsum.congr_fun fun k ↦ ?_
+    ring
+  exact ⟨h1r, hgeom, harith⟩
+
+/-- Summation of the perturbative series $\sum_{k=1}^\infty \delta^{(k)} m^2$ (eq. (181)) to
+`pertMassSqExact - tachyonMassSq` for $|\alpha_2| < |\Delta|$. -/
+theorem hasSum_pertOrderTerm {Δ α0 α1 α2 : ℝ} (hΔ : Δ ≠ 0) (hlt : |α2| < |Δ|) :
+    HasSum (fun k : ℕ ↦ pertOrderTerm Δ α0 α1 α2 (k + 1))
+      (pertMassSqExact Δ α0 α1 α2 - tachyonMassSq Δ) := by
+  set r : ℝ := -(α2 / Δ)
+  have hΔ_pos : 0 < |Δ| := abs_pos.mpr hΔ
+  have hr_abs : |r| < 1 := by
+    rw [abs_neg, abs_div, div_lt_one hΔ_pos]
+    exact hlt
+  obtain ⟨h1r, hgeom, harith⟩ := hasSum_geom_arith hr_abs
+  have harith_tail : HasSum (fun k : ℕ ↦ ((k : ℝ) + 2) * r ^ (k + 1)) (1 / (1 - r) ^ 2 - 1) := by
+    have h := (hasSum_nat_add_iff' 1).mpr harith
+    simp only [Finset.sum_range_one, Nat.cast_zero, zero_add, pow_zero, mul_one] at h
+    refine h.congr_fun fun k ↦ ?_
+    push_cast
+    ring
+  have harith_shift :
+      HasSum (fun k : ℕ ↦ if k = 0 then (0 : ℝ) else (k : ℝ) * r ^ (k - 1))
+        (1 / (1 - r) ^ 2) := by
+    rw [← hasSum_nat_add_iff' 1]
+    simp only [Finset.sum_range_one, ↓reduceIte, sub_zero]
+    refine harith.congr_fun fun k ↦ ?_
+    simp only [Nat.succ_ne_zero, ↓reduceIte, Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one]
+  set c1 : ℝ := -(1 / (4 * Δ ^ 2))
+  set c2 : ℝ := -(α1 / (2 * Δ ^ 2))
+  set c3 : ℝ := α0 / (2 * Δ)
+  set c4 : ℝ := -(α1 ^ 2 / (4 * Δ ^ 2))
+  have hcomb := (((harith_tail.mul_left c1).add (harith.mul_left c2)).add
+    (hgeom.mul_left c3)).add (harith_shift.mul_left c4)
+  have hfun : (fun k : ℕ ↦
+      (c1 * (((k : ℝ) + 2) * r ^ (k + 1)) + c2 * (((k : ℝ) + 1) * r ^ k) + c3 * r ^ k) +
+        c4 * (if k = 0 then (0 : ℝ) else (k : ℝ) * r ^ (k - 1))) =
+      (fun k : ℕ ↦ pertOrderTerm Δ α0 α1 α2 (k + 1)) := by
+    ext k
+    have hrpow : ∀ m : ℕ, r ^ m = (-1 : ℝ) ^ m * α2 ^ m / Δ ^ m := fun m ↦ by
+      simp only [r]
+      rw [neg_pow, div_pow, mul_div_assoc]
+    rcases k with _ | m
+    · rw [pertOrderTerm_of_ne_zero (by omega)]
+      simp only [c1, c2, c3, r]
+      norm_num
+      field_simp
+      ring
+    · rw [pertOrderTerm_of_ne_zero (by omega)]
+      have hpow2 : (-1 : ℝ) ^ (m + 1 + 1 + 1) = -((-1 : ℝ) ^ m) := by
+        rw [show m + 1 + 1 + 1 = m + 3 by omega, pow_add]
+        norm_num
+      have hpow1 : (-1 : ℝ) ^ (m + 1 + 1) = (-1 : ℝ) ^ m := by
+        rw [show m + 1 + 1 = m + 2 by omega, pow_add]
+        norm_num
+      have hpow0 : (-1 : ℝ) ^ (m + 1 + 1 - 1) = -((-1 : ℝ) ^ m) := by
+        rw [show m + 1 + 1 - 1 = m + 1 by omega, pow_add]
+        ring
+      have hzpow : α2 ^ (((m + 1 + 1 : ℕ) : ℤ) - 2) = α2 ^ m := by
+        rw [show ((m + 1 + 1 : ℕ) : ℤ) - 2 = (m : ℤ) by omega, zpow_natCast]
+      have hsub1 : m + 1 + 1 - 1 = m + 1 := by omega
+      have hm0 : m + 1 ≠ 0 := Nat.succ_ne_zero m
+      rw [ite_eq_right (fun h ↦ absurd h hm0), hpow2, hpow1, hpow0, hzpow, hsub1]
+      simp only [Nat.add_sub_cancel]
+      rw [hrpow (m + 2), hrpow (m + 1), hrpow m]
+      simp only [c1, c2, c3, c4, Nat.cast_add, Nat.cast_one, pow_add, pow_one, pow_two]
+      field_simp
+      ring
+  have hval : c1 * (1 / (1 - r) ^ 2 - 1) + c2 * (1 / (1 - r) ^ 2) + c3 * (1 - r)⁻¹ +
+      c4 * (1 / (1 - r) ^ 2) = pertMassSqExact Δ α0 α1 α2 - tachyonMassSq Δ := by
+    rw [pertMassSqExact_def, tachyonMassSq_def]
+    have h1r_eq : 1 - r = (Δ + α2) / Δ := by
+      simp only [r]
+      rw [sub_neg_eq_add, one_add_div hΔ]
+    have hsum : Δ + α2 ≠ 0 := by
+      intro h0
+      apply h1r
+      rw [h1r_eq, h0, zero_div]
+    rw [h1r_eq]
+    simp only [c1, c2, c3, c4]
+    field_simp
+    ring
+  rwa [hfun, hval] at hcomb
+
+/-- Adding the tachyon groundstate mass-squared to the summed eq. (181) perturbation series
+recovers `pertMassSqExact` for $|\alpha_2| < |\Delta|$. -/
+theorem tachyonMassSq_add_tsum_pertOrderTerm {Δ α0 α1 α2 : ℝ} (hΔ : Δ ≠ 0) (hlt : |α2| < |Δ|) :
+    tachyonMassSq Δ + (∑' k : ℕ, pertOrderTerm Δ α0 α1 α2 (k + 1)) =
+      pertMassSqExact Δ α0 α1 α2 := by
+  rw [(hasSum_pertOrderTerm hΔ hlt).tsum_eq]
+  ring
+
+/-- Substituting the constant-perturbation parameters
+$(\alpha_0, \alpha_1, \alpha_2) = (\varepsilon, \Delta \varepsilon, \Delta^2 \varepsilon / 2)$
+into eq. (181) yields $(-1)^{k-1}\frac{k+1}{4 \cdot 2^k}\Delta^{k-2}\varepsilon^k$ for $k \ge 1$. -/
+theorem pertOrderTerm_constPert {Δ ε : ℝ} (hΔ : Δ ≠ 0) {k : ℕ} (hk : 1 ≤ k) :
+    pertOrderTerm Δ ε (Δ * ε) (Δ ^ 2 * ε / 2) k =
+      (-1 : ℝ) ^ (k - 1) * ((k : ℝ) + 1) / (4 * (2 : ℝ) ^ k) * Δ ^ ((k : ℤ) - 2) * ε ^ k := by
+  rw [pertOrderTerm_of_ne_zero (by omega)]
+  rcases k with _ | _ | m
+  · omega
+  · norm_num
+    field_simp
+    ring
+  · have hpow1 : (-1 : ℝ) ^ (m + 2 + 1) = (-1 : ℝ) ^ (m + 1) := by
+      rw [show m + 2 + 1 = (m + 1) + 2 by omega, pow_add]
+      norm_num
+    have hpow0 : (-1 : ℝ) ^ (m + 2) = -((-1 : ℝ) ^ (m + 1)) := by
+      rw [show m + 2 = (m + 1) + 1 by omega, pow_add]
+      ring
+    have hzpowΔ : Δ ^ (((m + 2 : ℕ) : ℤ) - 2) = Δ ^ m := by
+      rw [show ((m + 2 : ℕ) : ℤ) - 2 = (m : ℤ) by omega, zpow_natCast]
+    have hzpowα2 : (Δ ^ 2 * ε / 2) ^ (((m + 2 : ℕ) : ℤ) - 2) = (Δ ^ 2 * ε / 2) ^ m := by
+      rw [show ((m + 2 : ℕ) : ℤ) - 2 = (m : ℤ) by omega, zpow_natCast]
+    have hsub1 : m + 2 - 1 = m + 1 := by omega
+    have hdiv : (Δ ^ 2 * ε / 2) ^ m = (Δ ^ 2) ^ m * ε ^ m / (2 : ℝ) ^ m := by
+      rw [div_pow, mul_pow]
+    rw [hpow1, hpow0, hzpowΔ, hzpowα2, hsub1]
+    simp only [Nat.cast_add, pow_add, pow_one]
+    rw [hdiv]
+    have h2 : (2 : ℝ) ^ m ≠ 0 := pow_ne_zero m (by norm_num)
+    field_simp
+    ring
+
 /-! ### 3. Constant-perturbation series, power series, and cosmological constant -/
 
 /-- $k$-th order constant-perturbation correction term $\delta^{(k)} m^2$. -/
-noncomputable def constPertTerm (Δ ε : ℝ) (k : ℕ) : ℝ :=
+@[expose] noncomputable def constPertTerm (Δ ε : ℝ) (k : ℕ) : ℝ :=
   if k = 0 then 0
   else (-1 : ℝ) ^ (k - 1) * (Δ ^ ((k : ℤ) - 2) / (2 : ℝ) ^ k) *
     (2 * (k : ℝ) + 4 - 2 * (k : ℝ) / Δ ^ 2) * ε ^ k
@@ -604,8 +817,15 @@ theorem constPertTerm_zero (Δ ε : ℝ) : constPertTerm Δ ε 0 = 0 := by
   rw [constPertTerm_def, ite_eq_left]
   rfl
 
+/-- Witness showing that eq. (181) specialized to the constant-perturbation parameters disagrees
+with eq. (192) (`constPertTerm`) at $(\Delta, \varepsilon, k) = (1, 1, 1)$. -/
+theorem pertOrderTerm_constPert_ne_constPertTerm :
+    pertOrderTerm 1 1 1 (1 / 2) 1 ≠ constPertTerm 1 1 1 := by
+  rw [pertOrderTerm_def, constPertTerm_def]
+  norm_num
+
 /-- Closed-form mass-squared under constant energy perturbation $\varepsilon$. -/
-noncomputable def constPertMassSq (Δ ε : ℝ) : ℝ :=
+@[expose] noncomputable def constPertMassSq (Δ ε : ℝ) : ℝ :=
   -(1 / Δ ^ 2) +
     4 * ε / Δ ^ 3 * ((ε * Δ ^ 3 + 3 * Δ ^ 2 - 1) / (ε ^ 2 * Δ ^ 2 + 4 * ε * Δ + 4))
 
@@ -635,22 +855,7 @@ theorem hasSum_constPertTerm {Δ ε : ℝ} (hΔ : Δ ≠ 0) (hε : |ε| < 2 / |�
     calc
       |Δ| * |ε| < |Δ| * (2 / |Δ|) := mul_lt_mul_of_pos_left hε hΔ_pos
       _ = 2 := mul_div_cancel₀ 2 (ne_of_gt hΔ_pos)
-  have hr_norm : ‖r‖ < 1 := Real.norm_eq_abs r ▸ hr_abs
-  have h1r : 1 - r ≠ 0 := by
-    intro h0
-    have hr1 : r = 1 := sub_eq_zero.mp h0 |>.symm
-    rw [hr1, abs_one] at hr_abs
-    exact lt_irrefl 1 hr_abs
-  have hgeom : HasSum (fun k : ℕ ↦ r ^ k) (1 - r)⁻¹ :=
-    hasSum_geometric_of_abs_lt_one hr_abs
-  have harith : HasSum (fun k : ℕ ↦ ((k : ℝ) + 1) * r ^ k) (1 / (1 - r) ^ 2) := by
-    have hsum := (hasSum_coe_mul_geometric_of_norm_lt_one hr_norm).add hgeom
-    have hlim : r / (1 - r) ^ 2 + (1 - r)⁻¹ = 1 / (1 - r) ^ 2 := by
-      field_simp [h1r]
-      ring
-    rw [hlim] at hsum
-    refine hsum.congr_fun fun k ↦ ?_
-    ring
+  obtain ⟨h1r, hgeom, harith⟩ := hasSum_geom_arith hr_abs
   set c1 : ℝ := 2 * ε / Δ
   set c2 : ℝ := (ε / Δ) * (1 - 1 / Δ ^ 2)
   have hcomb : HasSum (fun k : ℕ ↦ c1 * r ^ k + c2 * (((k : ℝ) + 1) * r ^ k))
@@ -694,8 +899,9 @@ theorem hasSum_constPertTerm {Δ ε : ℝ} (hΔ : Δ ≠ 0) (hε : |ε| < 2 / |�
     ring
   rwa [hfun, hval] at hcomb
 
-/-- Power-series coefficient $a_n$ in powers of $(h - h_I)^{-1}$. -/
-noncomputable def massSeriesCoeff (α0 α1 α2 : ℝ) (n : ℕ) : ℝ :=
+/-- Power-series coefficient $a_n$ in powers of $(h - h_I)^{-1}$ (eqs. (194)–(195)), with
+$G[n] = 0$ for $n < 1$ and $G[n] = n - 1$ for $n \ge 1$ as written in `ed.tex:866` (`\\n-1`). -/
+@[expose] noncomputable def massSeriesCoeff (α0 α1 α2 : ℝ) (n : ℕ) : ℝ :=
   (-1 : ℝ) ^ n *
     ((2 * α0 * α2 - (1 + α1) ^ 2) * (if n < 1 then (0 : ℝ) else (n : ℝ) - 1) -
       2 * (n : ℝ) * α0 * α2) *
@@ -725,22 +931,7 @@ theorem hasSum_massSeriesCoeff {Δ α0 α1 α2 : ℝ}
   have hr_abs : |r| < 1 := by
     rw [abs_neg, abs_div, div_lt_one hΔ_pos]
     exact hlt
-  have hr_norm : ‖r‖ < 1 := Real.norm_eq_abs r ▸ hr_abs
-  have h1r : 1 - r ≠ 0 := by
-    intro h0
-    have hr1 : r = 1 := sub_eq_zero.mp h0 |>.symm
-    rw [hr1, abs_one] at hr_abs
-    exact lt_irrefl 1 hr_abs
-  have hgeom : HasSum (fun k : ℕ ↦ r ^ k) (1 - r)⁻¹ :=
-    hasSum_geometric_of_abs_lt_one hr_abs
-  have harith : HasSum (fun k : ℕ ↦ ((k : ℝ) + 1) * r ^ k) (1 / (1 - r) ^ 2) := by
-    have hsum := (hasSum_coe_mul_geometric_of_norm_lt_one hr_norm).add hgeom
-    have hlim : r / (1 - r) ^ 2 + (1 - r)⁻¹ = 1 / (1 - r) ^ 2 := by
-      field_simp [h1r]
-      ring
-    rw [hlim] at hsum
-    refine hsum.congr_fun fun k ↦ ?_
-    ring
+  obtain ⟨h1r, hgeom, harith⟩ := hasSum_geom_arith hr_abs
   set d1 : ℝ := -(2 * α0 * α2 / Δ ^ 2)
   set d2 : ℝ := -((1 + α1) ^ 2 / Δ ^ 2)
   have htail : HasSum (fun k : ℕ ↦ massSeriesCoeff α0 α1 α2 (k + 2) / Δ ^ (k + 2))
@@ -818,7 +1009,7 @@ theorem tsum_massSeriesCoeff_eq_four_mul_pertMassSqExact {Δ α0 α1 α2 : ℝ}
 
 /-- Stress–energy tensor normal component
 $\varrho = \frac{R}{6} - \frac{\Lambda}{3} - \frac{h}{4}m^2$. -/
-noncomputable def normalStressEnergy (R Λ h mSq : ℝ) : ℝ :=
+@[expose] noncomputable def normalStressEnergy (R Λ h mSq : ℝ) : ℝ :=
   R / 6 - Λ / 3 - (h / 4) * mSq
 
 /-- Definitional unfolding of `normalStressEnergy`. -/
@@ -832,7 +1023,7 @@ theorem normalStressEnergy_apply (R Λ h mSq : ℝ) :
   simp only [div_eq_mul_inv]
 
 /-- Effective Dark Matter energy density $\rho_{\mathrm{DM}} = \frac{h}{4}m^2$. -/
-noncomputable def darkMatterEnergyDensity (h mSq : ℝ) : ℝ :=
+@[expose] noncomputable def darkMatterEnergyDensity (h mSq : ℝ) : ℝ :=
   (h / 4) * mSq
 
 /-- Definitional unfolding of `darkMatterEnergyDensity`. -/
@@ -883,7 +1074,7 @@ theorem cosmologicalLambda_erratum_witness :
 /-- Normalized one-point correlator ratio
 $\frac{\langle 1, h | h, 1 \rangle}{{}_I\langle 0 | 0 \rangle_I^2}$
 under constant energy perturbation $\varepsilon$. -/
-noncomputable def constPertCorrelatorRatio (Δ ε : ℝ) : ℝ :=
+@[expose] noncomputable def constPertCorrelatorRatio (Δ ε : ℝ) : ℝ :=
   (Δ ^ 2 / 64) *
     ((ε ^ 2 * Δ ^ 3 + 4 * ε * Δ ^ 2 + 4 * Δ) /
       (3 * ε ^ 2 * Δ ^ 3 + 8 * ε * Δ ^ 2 - 4 * Δ - 4 * ε))
@@ -906,7 +1097,7 @@ theorem constPertCorrelatorRatio_apply (Δ ε : ℝ) :
 
 /-- Regularized one-point correlator ratio parametrized by
 $\theta = \frac{\varepsilon \Delta}{2}$. -/
-noncomputable def regCorrelatorRatio (Δ θ : ℝ) : ℝ :=
+@[expose] noncomputable def regCorrelatorRatio (Δ θ : ℝ) : ℝ :=
   -(Δ ^ 2 / 64) *
     ((θ + 1) ^ 2 * Δ ^ 2 / (2 * θ - (3 * θ ^ 2 + 4 * θ - 1) * Δ ^ 2))
 
@@ -925,7 +1116,7 @@ theorem regCorrelatorRatio_apply (Δ θ : ℝ) :
   simp only [div_eq_mul_inv]
 
 /-- Relative one-point correlator normalized by its $\theta = 0$ tachyon value. -/
-noncomputable def relativeCorrelator (Δ θ : ℝ) : ℝ :=
+@[expose] noncomputable def relativeCorrelator (Δ θ : ℝ) : ℝ :=
   ((θ + 1) ^ 2 * Δ ^ 2) / (2 * θ - (3 * θ ^ 2 + 4 * θ - 1) * Δ ^ 2)
 
 /-- Definitional unfolding of `relativeCorrelator`. -/
@@ -941,7 +1132,7 @@ theorem relativeCorrelator_apply (Δ θ : ℝ) :
 
 /-- Reduced relative one-point correlator $\frac{1 + \theta}{1 - 3\theta}$ at unit tachyon
 mass-squared $m_0^2 = -1$. -/
-noncomputable def unitTachyonCorrelator (θ : ℝ) : ℝ :=
+@[expose] noncomputable def unitTachyonCorrelator (θ : ℝ) : ℝ :=
   (1 + θ) / (1 - 3 * θ)
 
 /-- Definitional unfolding of `unitTachyonCorrelator`. -/
@@ -954,7 +1145,7 @@ theorem unitTachyonCorrelator_apply (θ : ℝ) :
   rw [unitTachyonCorrelator_def, div_eq_mul_inv]
 
 /-- Graviton pole locus $\Delta^2(\theta) = \frac{2\theta}{3\theta^2 + 4\theta - 1}$. -/
-noncomputable def gravitonPoleDeltaSq (θ : ℝ) : ℝ :=
+@[expose] noncomputable def gravitonPoleDeltaSq (θ : ℝ) : ℝ :=
   2 * θ / (3 * θ ^ 2 + 4 * θ - 1)
 
 /-- Definitional unfolding of `gravitonPoleDeltaSq`. -/
@@ -967,7 +1158,7 @@ theorem gravitonPoleDeltaSq_apply (θ : ℝ) :
   rw [gravitonPoleDeltaSq_def, div_eq_mul_inv]
 
 /-- Critical parameter $\theta_\infty = \frac{\sqrt{7} - 2}{3}$ where the graviton pole diverges. -/
-noncomputable def noDetectionTheta : ℝ :=
+@[expose] noncomputable def noDetectionTheta : ℝ :=
   (Real.sqrt 7 - 2) / 3
 
 /-- Definitional unfolding of `noDetectionTheta`. -/

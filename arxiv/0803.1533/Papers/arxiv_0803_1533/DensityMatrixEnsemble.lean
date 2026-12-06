@@ -23,6 +23,7 @@ public import Papers.arxiv_0803_1533.QuantizationFock
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
@@ -46,9 +47,11 @@ thermodynamics"* (`arXiv:0803.1533v1`), proved under standard Lean axioms.
 - **Grand canonical ensemble & conditional thermodynamic matching**: `grandPartition`,
   `boseOccupation`, `boseGasEntropy`, `boseGasEntropyPaper`, `sqsEntropy`,
   `helmholtzFreeEnergy`, `gibbsFreeEnergy`, `enthalpy`,
-  `boseGasEntropyPaper_eq_boseGasEntropy_add`, `boseGasEntropyPaper_eq_sqsEntropy_iff_id2`,
+  `boseGasEntropyPaper_eq_boseGasEntropy`, `boseGasEntropyPaper_eq_boseGasEntropy_add`,
+  `boseGasEntropy_eq_occupation_log`, `boseGasEntropyPaper_eq_sqsEntropy_iff_id2`,
   `grandPartition_log_eq`, `hasDerivAt_log_grandPartition`, `sqs_grandCanonical_matching`,
   `sqs_grandCanonical_matching_inhabited`, `sqs_grandCanonical_paper_ki_of_id2`,
+  `sqs_grandCanonical_paper_ki_of_id2_inhabited`,
   `sqs_grandCanonical_identities_inconsistent`, `sqs_grandCanonical_ki_counterexample`,
   `sqsEntropy_neg_at_four`.
 - **Hamiltonian spectrum, ensemble internal energy, vacuum particle number & two phases**:
@@ -62,38 +65,43 @@ thermodynamics"* (`arXiv:0803.1533v1`), proved under standard Lean axioms.
 
 ## Source correspondence
 
-- Section 6.1 (`\label{do}`–`\label{den}`, eqs. (965)–(982)): Section 1 below.
-- Section 6.2 (`\label{es}`–`\label{iedef}`, eqs. (987)–(1070)): Section 2 below.
-- Section 6.3 (`\label{eig}`–`\label{opc}`, eqs. (1076)–(1128), Figure 4 `kor.eps`): Section 3
-  below.
+- Section 6.1 (eqs. (214)–(218), `ed.tex:964-982`): Section 1 below.
+- Section 6.2 (eqs. (219)–(240), `ed.tex:986-1070`): Section 2 below.
+- Section 6.3 (eqs. (241)–(253), `ed.tex:1075-1128`,
+  Figure 4 `kor.eps`): Section 3 below.
 
 ## Formalization Notes
 
 1. **Matrix logarithm of the singular density matrix and von Neumann entropy
-(`\label{entropia}`, eqs. (1016)–(1024))**: Because `det D[h] = 0`
-(`densityMatrix_det_eq_zero`),
+   (eqs. (226)–(228))**: Because `det D[h] = 0`
+   (`densityMatrix_det_eq_zero`),
    `D[h]` is singular and has no complex matrix logarithm: there does not exist any
    `A : Matrix (Fin 2) (Fin 2) ℂ` with `NormedSpace.exp A = densityMatrix u v`
    (`densityMatrix_no_matrixExp`). Moreover, the normalized density matrix
-   `ρ = (|u|^2 + |v|^2)⁻¹ D[h]` has characteristic polynomial `X (X - 1)` and eigenvalues `1`
-   and `0` (`normalizedDensityMatrix_eigenvalues`), so `ρ` is a rank-1 orthogonal projection whose
-   true Gibbs–von Neumann entropy `-(1 * log 1 + 0 * log 0)` is `0`, whereas eq. (1024)
-   (`sqsEntropy`) is nonzero for `ξ > 0` and even becomes negative for `ξ ≥ 4`
-   (`sqsEntropy_neg_at_four`). At `(u, v) = (1, 0)`, the explicit matrix written in eq. (1020)
+   `ρ = (|u|^2 + |v|^2)⁻¹ D[h]` has characteristic polynomial `X (X - 1)`, eigenvalues `1`
+   and `0`, and satisfies `ρ^2 = ρ` (`normalizedDensityMatrix_eigenvalues`), so `ρ` is a rank-1
+   orthogonal projection whose true Gibbs–von Neumann entropy
+   `lim_{p → 0⁺} -(1 * log 1 + p * log p)` is `0`, whereas eq. (228) (`sqsEntropy`)
+   is nonzero for `ξ > 0` and even becomes negative for `ξ ≥ 4`
+   (`sqsEntropy_neg_at_four`). At `(u, v) = (1, 0)`, the explicit matrix written in eq. (227)
    cannot exponentiate to `densityMatrix 1 0` (`paperLogDensityMatrix_exp_ne`).
-2. **Inconsistency of the thermodynamic matching identifications (`\label{id1}`, eqs.
-(1028)–(1041))**: Assuming the first identification
+2. **Inconsistency of the thermodynamic matching identifications (eqs. (229)–(233))**:
+   Assuming the first identification
    `z⁻¹ exp(U / T) - 1 = 2 ξ + 1` and `z = exp(μ N / T)` yields
    `N = 1 / (2 ξ + 1)`, `log Ω = log(1 + 1 / (2 ξ + 1))`, and
-   `(U - μ N) / T = log(2 ξ + 2)` (`sqs_grandCanonical_matching`). Combining `\label{id1}` with
-   the second identification `\label{id2}` algebraically yields `(U - μ N) / T = 4 ξ / (2 ξ + 1)`
-   (`sqs_grandCanonical_paper_ki_of_id2`), but `\label{id1}` and `\label{id2}` are mutually
-   inconsistent for every `ξ ≥ 0`, `z > 0`, `T ≠ 0` (`sqs_grandCanonical_identities_inconsistent`)
-   because `4 ξ / (2 ξ + 1) < log(2 ξ + 2)` for all `ξ ≥ 0` (witnessed explicitly at
-   `ξ = 0, T = 1, z = 1, U = log 2, μ = 0` in `sqs_grandCanonical_ki_counterexample`).
+   `(U - μ N) / T = log(2 ξ + 2)` (`sqs_grandCanonical_matching`, with non-vacuity witness
+   `sqs_grandCanonical_matching_inhabited`). By contrast, combining eq. (229) with
+   the second identification eq. (230) is impossible for every `ξ ≥ 0`, `z > 0`, `T ≠ 0`
+   (`sqs_grandCanonical_identities_inconsistent`) because `4 ξ / (2 ξ + 1) < log(2 ξ + 2)` for
+   all `ξ ≥ 0` (witnessed explicitly at `ξ = 0, T = 1, z = 1, U = log 2, μ = 0` in
+   `sqs_grandCanonical_ki_counterexample`), so eq. (233) does not hold under eq. (229).
+   Separating the prefactor ratio `r` (`r - 1 = 2 ξ + 1`) in eq. (230) from `z⁻¹ exp(U / T)`
+   recovers the algebraic derivation of `(U - μ N) / T = 4 ξ / (2 ξ + 1)` non-vacuously
+   (`sqs_grandCanonical_paper_ki_of_id2`, witnessed by
+   `sqs_grandCanonical_paper_ki_of_id2_inhabited`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_0803_1533
 
@@ -103,7 +111,7 @@ open scoped Matrix ComplexOrder
 
 /-- One-particle Bogoliubov density matrix `D(u, v) = [[|u|^2, -u v], [-u^* v^*, |v|^2]]`
 in the static initial-data operator basis. -/
-def densityMatrix (u v : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] def densityMatrix (u v : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   Matrix.of ![![(Complex.normSq u : ℂ), -(u * v)], ![-(star u * star v), (Complex.normSq v : ℂ)]]
 
 theorem densityMatrix_def (u v : ℂ) :
@@ -120,7 +128,7 @@ theorem densityMatrix_apply (u v : ℂ) (i j : Fin 2) :
 
 /-- One-particle Bogoliubov density matrix expressed directly in terms of dynamical mass `m`,
 initial-data mass `mI`, and integrated mass phase `θ`. -/
-noncomputable def densityMatrixOfMass (m mI θ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] noncomputable def densityMatrixOfMass (m mI θ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   let r₁ : ℝ := |m ^ 2 / mI ^ 2| ^ (1 / 4 : ℝ)
   let r₂ : ℝ := |mI ^ 2 / m ^ 2| ^ (1 / 4 : ℝ)
   let diff : ℝ := Real.sqrt |mI ^ 2 / m ^ 2| - Real.sqrt |m ^ 2 / mI ^ 2|
@@ -322,7 +330,7 @@ theorem densityMatrix_no_matrixExp (u v : ℂ) :
   exact not_isUnit_zero hUnit
 
 /-- Normalized one-particle density matrix `ρ(u, v) = (|u|^2 + |v|^2)⁻¹ • D(u, v)`. -/
-noncomputable def normalizedDensityMatrix (u v : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] noncomputable def normalizedDensityMatrix (u v : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   (1 / (Complex.normSq u + Complex.normSq v : ℂ)) • densityMatrix u v
 
 theorem normalizedDensityMatrix_def (u v : ℂ) :
@@ -345,14 +353,17 @@ private lemma charpoly_fin_two (M : Matrix (Fin 2) (Fin 2) ℂ) :
   simp only [map_add, map_sub, map_mul]
   ring
 
-/-- Characteristic polynomial `X * (X - 1)` and pure-state eigenvalues `{1, 0}` of the
-normalized density matrix `ρ(u, v)` whenever `|u|^2 + |v|^2 > 0`, giving zero von Neumann
-entropy `-(1 * log 1 + 0 * log 0) = 0`. -/
+/-- Characteristic polynomial `X * (X - 1)`, pure-state eigenvalues `{1, 0}`, projection
+idempotence `ρ^2 = ρ`, and zero von Neumann entropy limit
+`lim_{p → 0⁺} -(1 * log 1 + p * log p) = 0` of `ρ(u, v) = normalizedDensityMatrix u v`
+whenever `|u|^2 + |v|^2 > 0`. -/
 theorem normalizedDensityMatrix_eigenvalues {u v : ℂ}
     (hpos : 0 < Complex.normSq u + Complex.normSq v) :
     (normalizedDensityMatrix u v).charpoly = Polynomial.X * (Polynomial.X - 1) ∧
       (∀ μ : ℂ, Polynomial.IsRoot (normalizedDensityMatrix u v).charpoly μ ↔ μ = 1 ∨ μ = 0) ∧
-      -(1 * Real.log 1 + 0 * Real.log 0) = (0 : ℝ) := by
+      (normalizedDensityMatrix u v) ^ 2 = normalizedDensityMatrix u v ∧
+      Filter.Tendsto (fun p : ℝ => -(1 * Real.log 1 + p * Real.log p))
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
   have hSumNe : (Complex.normSq u + Complex.normSq v : ℂ) ≠ 0 := by
     exact_mod_cast ne_of_gt hpos
   have hTr : (normalizedDensityMatrix u v).trace = 1 := by
@@ -363,14 +374,31 @@ theorem normalizedDensityMatrix_eigenvalues {u v : ℂ}
   have hChar : (normalizedDensityMatrix u v).charpoly = Polynomial.X * (Polynomial.X - 1) := by
     rw [charpoly_fin_two, hTr, hDet, map_one, map_zero, one_mul, add_zero]
     ring
-  refine ⟨hChar, ?_, by simp⟩
+  have hIdem : (normalizedDensityMatrix u v) ^ 2 = normalizedDensityMatrix u v := by
+    rw [normalizedDensityMatrix_def, sq, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+      ← sq (densityMatrix u v), densityMatrix_sq, densityMatrix_trace, smul_smul]
+    congr 1
+    field_simp [hSumNe]
+  have hEnt : Filter.Tendsto (fun p : ℝ => -(1 * Real.log 1 + p * Real.log p))
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
+    have hMulLog : Filter.Tendsto (fun p : ℝ => p * Real.log p)
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
+      have hCont : Filter.Tendsto (fun p : ℝ => p * Real.log p)
+          (nhdsWithin 0 (Set.Ioi 0)) (nhds (0 * Real.log 0)) :=
+        (Real.continuous_mul_log.tendsto 0).mono_left nhdsWithin_le_nhds
+      simpa [zero_mul] using hCont
+    have hLim : Filter.Tendsto (fun p : ℝ => -(1 * Real.log 1 + p * Real.log p))
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds (-(1 * Real.log 1 + 0))) :=
+      (tendsto_const_nhds.add hMulLog).neg
+    simpa [Real.log_one] using hLim
+  refine ⟨hChar, ?_, hIdem, hEnt⟩
   intro μ
   rw [hChar, Polynomial.IsRoot.def, Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_sub,
     Polynomial.eval_X, Polynomial.eval_one, mul_eq_zero, sub_eq_zero]
   tauto
 
 /-- Matrix written in the source paper for `log D(u, v)`. -/
-noncomputable def paperLogDensityMatrix (u v : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] noncomputable def paperLogDensityMatrix (u v : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   let s : ℂ := (Complex.normSq u + Complex.normSq v : ℂ)
   let l : ℂ := (Real.log (Complex.normSq u + Complex.normSq v) : ℂ)
   Matrix.of
@@ -387,7 +415,7 @@ theorem paperLogDensityMatrix_exp_ne :
 
 /-- Grand canonical partition function `Ω(z, U, T) = 1 / (1 - z exp(-U / T))` for a single
 bosonic mode. -/
-noncomputable def grandPartition (z U T : ℝ) : ℝ :=
+@[expose] noncomputable def grandPartition (z U T : ℝ) : ℝ :=
   1 / (1 - z * Real.exp (-U / T))
 
 theorem grandPartition_def (z U T : ℝ) :
@@ -395,26 +423,25 @@ theorem grandPartition_def (z U T : ℝ) :
   rfl
 
 /-- Bose–Einstein mean occupation number `N(z, U, T) = 1 / (z⁻¹ exp(U / T) - 1)`. -/
-noncomputable def boseOccupation (z U T : ℝ) : ℝ :=
+@[expose] noncomputable def boseOccupation (z U T : ℝ) : ℝ :=
   1 / (z⁻¹ * Real.exp (U / T) - 1)
 
 theorem boseOccupation_def (z U T : ℝ) :
     boseOccupation z U T = 1 / (z⁻¹ * Real.exp (U / T) - 1) :=
   rfl
 
-/-- Bose gas entropy expression `(U / T - log z) * N - log(z⁻¹ exp(U / T) - 1)` written with
-`boseOccupation z U T`. -/
-noncomputable def boseGasEntropy (z U T : ℝ) : ℝ :=
-  (U / T - Real.log z) * boseOccupation z U T - Real.log (z⁻¹ * Real.exp (U / T) - 1)
+/-- Grand canonical Bose gas entropy `(U / T - log z) * N + log Ω(z, U, T)`. -/
+@[expose] noncomputable def boseGasEntropy (z U T : ℝ) : ℝ :=
+  (U / T - Real.log z) * boseOccupation z U T + Real.log (grandPartition z U T)
 
 theorem boseGasEntropy_def (z U T : ℝ) :
     boseGasEntropy z U T =
-      (U / T - Real.log z) * boseOccupation z U T - Real.log (z⁻¹ * Real.exp (U / T) - 1) :=
+      (U / T - Real.log z) * boseOccupation z U T + Real.log (grandPartition z U T) :=
   rfl
 
 /-- Grand canonical Bose gas entropy `(U / T - log z) * (N + 1) - log(z⁻¹ exp(U / T) - 1)`
-with factor `z⁻¹ exp(U / T) / (z⁻¹ exp(U / T) - 1)`. -/
-noncomputable def boseGasEntropyPaper (z U T : ℝ) : ℝ :=
+with factor `z⁻¹ exp(U / T) / (z⁻¹ exp(U / T) - 1)` (eq. (225)). -/
+@[expose] noncomputable def boseGasEntropyPaper (z U T : ℝ) : ℝ :=
   (U / T - Real.log z) * (z⁻¹ * Real.exp (U / T) / (z⁻¹ * Real.exp (U / T) - 1)) -
     Real.log (z⁻¹ * Real.exp (U / T) - 1)
 
@@ -426,7 +453,7 @@ theorem boseGasEntropyPaper_def (z U T : ℝ) :
 
 /-- Space-quantum-states entropy formula `8 ξ (ξ + 1) / (2 ξ + 1)^2 - log(2 ξ + 1)` parametrized
 by `ξ = |v|^2` (with `|u|^2 = ξ + 1`). -/
-noncomputable def sqsEntropy (ξ : ℝ) : ℝ :=
+@[expose] noncomputable def sqsEntropy (ξ : ℝ) : ℝ :=
   8 * ξ * (ξ + 1) / (2 * ξ + 1) ^ 2 - Real.log (2 * ξ + 1)
 
 theorem sqsEntropy_def (ξ : ℝ) :
@@ -434,7 +461,7 @@ theorem sqsEntropy_def (ξ : ℝ) :
   rfl
 
 /-- Helmholtz free energy `F = U - T S`. -/
-def helmholtzFreeEnergy (U T S : ℝ) : ℝ :=
+@[expose] def helmholtzFreeEnergy (U T S : ℝ) : ℝ :=
   U - T * S
 
 theorem helmholtzFreeEnergy_def (U T S : ℝ) :
@@ -442,7 +469,7 @@ theorem helmholtzFreeEnergy_def (U T S : ℝ) :
   rfl
 
 /-- Gibbs free energy `G = U - T S + P V`. -/
-def gibbsFreeEnergy (U T S PV : ℝ) : ℝ :=
+@[expose] def gibbsFreeEnergy (U T S PV : ℝ) : ℝ :=
   U - T * S + PV
 
 theorem gibbsFreeEnergy_def (U T S PV : ℝ) :
@@ -450,23 +477,108 @@ theorem gibbsFreeEnergy_def (U T S PV : ℝ) :
   rfl
 
 /-- Thermodynamic enthalpy `H = U + P V`. -/
-def enthalpy (U PV : ℝ) : ℝ :=
+@[expose] def enthalpy (U PV : ℝ) : ℝ :=
   U + PV
 
 theorem enthalpy_def (U PV : ℝ) :
     enthalpy U PV = U + PV :=
   rfl
 
-/-- Thermodynamic relation between `boseGasEntropyPaper` and `boseGasEntropy` when
-`z⁻¹ exp(U / T) - 1 ≠ 0`. -/
+/-- Equivalence of the source paper's grand canonical Bose gas entropy `boseGasEntropyPaper`
+with `boseGasEntropy` in the physical Bose regime `z > 0` and `z exp(-U / T) < 1`. -/
+theorem boseGasEntropyPaper_eq_boseGasEntropy {z U T : ℝ} (hz : 0 < z)
+    (hlt : z * Real.exp (-U / T) < 1) :
+    boseGasEntropyPaper z U T = boseGasEntropy z U T := by
+  have hx_gt : 1 < z⁻¹ * Real.exp (U / T) := by
+    have hprod : (z⁻¹ * Real.exp (U / T)) * (z * Real.exp (-U / T)) = 1 := by
+      rw [neg_div, Real.exp_neg]
+      have hz_ne : z ≠ 0 := ne_of_gt hz
+      have hexp_ne : Real.exp (U / T) ≠ 0 := Real.exp_ne_zero _
+      field_simp
+    have hpos : 0 < z * Real.exp (-U / T) := mul_pos hz (Real.exp_pos _)
+    nlinarith
+  have hx_pos : 0 < z⁻¹ * Real.exp (U / T) := by linarith
+  have hxm1_pos : 0 < z⁻¹ * Real.exp (U / T) - 1 := by linarith
+  have hxm1_ne : z⁻¹ * Real.exp (U / T) - 1 ≠ 0 := ne_of_gt hxm1_pos
+  have hLogX : Real.log (z⁻¹ * Real.exp (U / T)) = U / T - Real.log z := by
+    rw [Real.log_mul (inv_ne_zero (ne_of_gt hz)) (Real.exp_ne_zero _), Real.log_inv, Real.log_exp]
+    ring
+  have hGrandRatio : grandPartition z U T =
+      z⁻¹ * Real.exp (U / T) / (z⁻¹ * Real.exp (U / T) - 1) := by
+    rw [grandPartition_def, neg_div, Real.exp_neg]
+    have hexp_ne : Real.exp (U / T) ≠ 0 := Real.exp_ne_zero _
+    have hz_ne : z ≠ 0 := ne_of_gt hz
+    field_simp
+  rw [boseGasEntropyPaper_def, boseGasEntropy_def, boseOccupation_def, hGrandRatio,
+    Real.log_div (ne_of_gt hx_pos) hxm1_ne, hLogX]
+  set x : ℝ := z⁻¹ * Real.exp (U / T) - 1
+  have hx : z⁻¹ * Real.exp (U / T) = x + 1 := by ring
+  rw [hx]
+  field_simp [hxm1_ne]
+  ring
+
+/-- Algebraic splitting of `boseGasEntropyPaper` into
+`(U / T - Real.log z) * boseOccupation z U T - Real.log (z⁻¹ * Real.exp (U / T) - 1)` plus
+`(U / T - Real.log z)` when `z⁻¹ * Real.exp (U / T) - 1 ≠ 0`. -/
 theorem boseGasEntropyPaper_eq_boseGasEntropy_add {z U T : ℝ}
     (hDen : z⁻¹ * Real.exp (U / T) - 1 ≠ 0) :
-    boseGasEntropyPaper z U T = boseGasEntropy z U T + (U / T - Real.log z) := by
-  rw [boseGasEntropyPaper_def, boseGasEntropy_def, boseOccupation_def]
+    boseGasEntropyPaper z U T =
+      ((U / T - Real.log z) * boseOccupation z U T - Real.log (z⁻¹ * Real.exp (U / T) - 1)) +
+        (U / T - Real.log z) := by
+  rw [boseGasEntropyPaper_def, boseOccupation_def]
   set x : ℝ := z⁻¹ * Real.exp (U / T) - 1
   have hx : z⁻¹ * Real.exp (U / T) = x + 1 := by ring
   rw [hx]
   field_simp
+  ring
+
+/-- Single-mode Bose-Einstein entropy identity `boseGasEntropy z U T = (N + 1) log(N + 1) - N log N`
+with `N = boseOccupation z U T` in the physical Bose regime `z > 0`, `z exp(-U / T) < 1`. -/
+theorem boseGasEntropy_eq_occupation_log {z U T : ℝ} (hz : 0 < z)
+    (hlt : z * Real.exp (-U / T) < 1) :
+    let N := boseOccupation z U T
+    boseGasEntropy z U T = (N + 1) * Real.log (N + 1) - N * Real.log N := by
+  intro N
+  have hx_gt : 1 < z⁻¹ * Real.exp (U / T) := by
+    have hprod : (z⁻¹ * Real.exp (U / T)) * (z * Real.exp (-U / T)) = 1 := by
+      rw [neg_div, Real.exp_neg]
+      have hz_ne : z ≠ 0 := ne_of_gt hz
+      have hexp_ne : Real.exp (U / T) ≠ 0 := Real.exp_ne_zero _
+      field_simp
+    have hpos : 0 < z * Real.exp (-U / T) := mul_pos hz (Real.exp_pos _)
+    nlinarith
+  have hxm1_pos : 0 < z⁻¹ * Real.exp (U / T) - 1 := by linarith
+  have hxm1_ne : z⁻¹ * Real.exp (U / T) - 1 ≠ 0 := ne_of_gt hxm1_pos
+  have hN_pos : 0 < N := by
+    dsimp [N]
+    rw [boseOccupation_def]
+    exact one_div_pos.mpr hxm1_pos
+  have hNp1_pos : 0 < N + 1 := by linarith
+  have hRatio : z⁻¹ * Real.exp (U / T) = (N + 1) / N := by
+    dsimp [N]
+    rw [boseOccupation_def]
+    set y : ℝ := z⁻¹ * Real.exp (U / T)
+    have hyn : y - 1 ≠ 0 := hxm1_ne
+    field_simp [hyn]
+    ring
+  have hLogRatio : U / T - Real.log z = Real.log (N + 1) - Real.log N := by
+    have h1 : Real.log (z⁻¹ * Real.exp (U / T)) = U / T - Real.log z := by
+      rw [Real.log_mul (inv_ne_zero (ne_of_gt hz)) (Real.exp_ne_zero _), Real.log_inv,
+        Real.log_exp]
+      ring
+    rw [← h1, hRatio, Real.log_div (ne_of_gt hNp1_pos) (ne_of_gt hN_pos)]
+  have hGrand : grandPartition z U T = N + 1 := by
+    have hGrandRatio : grandPartition z U T =
+        z⁻¹ * Real.exp (U / T) / (z⁻¹ * Real.exp (U / T) - 1) := by
+      rw [grandPartition_def, neg_div, Real.exp_neg]
+      have hz_ne : z ≠ 0 := ne_of_gt hz
+      have hexp_ne : Real.exp (U / T) ≠ 0 := Real.exp_ne_zero _
+      field_simp
+    rw [hGrandRatio, hRatio]
+    have hN_ne : N ≠ 0 := ne_of_gt hN_pos
+    field_simp [hN_ne]
+    ring
+  rw [boseGasEntropy_def, hLogRatio, hGrand]
   ring
 
 /-- Under the first identification `z⁻¹ exp(U / T) - 1 = 2 ξ + 1` (with `ξ ≥ 0`), equating
@@ -615,18 +727,17 @@ theorem sqs_grandCanonical_matching_inhabited {ξ T : ℝ} (hξ : 0 ≤ ξ) (hT 
   · linarith
   · rw [hOcc]
 
-/-- Algebraic derivation of `(U - μ N) / T = 4 ξ / (2 ξ + 1)` when both the first identification
-`z⁻¹ exp(U / T) - 1 = 2 ξ + 1` and the second identification
-`8 ξ (ξ + 1) / (2 ξ + 1)^2 = (U / T - log z) * (z⁻¹ exp(U / T) / (z⁻¹ exp(U / T) - 1))`
-are assumed simultaneously. -/
-theorem sqs_grandCanonical_paper_ki_of_id2 {ξ z U T μ : ℝ} (hξ : 0 ≤ ξ) (hT : T ≠ 0) (hz : 0 < z)
-    (hId1 : z⁻¹ * Real.exp (U / T) - 1 = 2 * ξ + 1)
-    (hId2 : 8 * ξ * (ξ + 1) / (2 * ξ + 1) ^ 2 =
-      (U / T - Real.log z) * (z⁻¹ * Real.exp (U / T) / (z⁻¹ * Real.exp (U / T) - 1)))
+/-- Algebraic derivation of `(U - μ N) / T = 4 ξ / (2 ξ + 1)` from the second identification
+eq. (230) when the prefactor ratio `r / (r - 1)` is evaluated at `r - 1 = 2 ξ + 1` (eq. (229)),
+separating `r` from `z⁻¹ exp(U / T)` so the hypotheses remain jointly satisfiable (whereas
+imposing `r = z⁻¹ exp(U / T)` makes eqs. (229)–(230) inconsistent; see
+`sqs_grandCanonical_identities_inconsistent`). -/
+theorem sqs_grandCanonical_paper_ki_of_id2 {ξ r z U T μ : ℝ} (hξ : 0 < ξ) (hT : T ≠ 0)
+    (hId1 : r - 1 = 2 * ξ + 1)
+    (hId2 : 8 * ξ * (ξ + 1) / (2 * ξ + 1) ^ 2 = (U / T - Real.log z) * (r / (r - 1)))
     (hAct : z = Real.exp (μ * boseOccupation z U T / T)) :
     (U - μ * boseOccupation z U T) / T = 4 * ξ / (2 * ξ + 1) := by
-  have hzNe : z ≠ 0 := ne_of_gt hz
-  have hRatio : z⁻¹ * Real.exp (U / T) = 2 * ξ + 2 := by linarith
+  have hRatio : r = 2 * ξ + 2 := by linarith
   have hDenNe : 2 * ξ + 1 ≠ 0 := ne_of_gt (by linarith)
   have hFacNe : (2 * ξ + 2) / (2 * ξ + 1) ≠ 0 :=
     div_ne_zero (by linarith) hDenNe
@@ -646,6 +757,48 @@ theorem sqs_grandCanonical_paper_ki_of_id2 {ξ z U T μ : ℝ} (hξ : 0 ≤ ξ) 
   calc
     U - μ * boseOccupation z U T = (U / T - μ * boseOccupation z U T / T) * T := by field_simp
     _ = 4 * ξ / (2 * ξ + 1) * T := by rw [hSub]
+
+/-- Non-vacuity witness showing that the hypotheses of `sqs_grandCanonical_paper_ki_of_id2` are
+jointly satisfiable (with `1 < z⁻¹ exp(U / T)` so `boseOccupation` has positive denominator)
+for every `ξ > 0`, `T ≠ 0`, and `μ : ℝ`. -/
+theorem sqs_grandCanonical_paper_ki_of_id2_inhabited {ξ T : ℝ} (hξ : 0 < ξ) (hT : T ≠ 0)
+    (μ : ℝ) :
+    ∃ r z U : ℝ, 0 < z ∧ 1 < z⁻¹ * Real.exp (U / T) ∧
+      r - 1 = 2 * ξ + 1 ∧
+      8 * ξ * (ξ + 1) / (2 * ξ + 1) ^ 2 = (U / T - Real.log z) * (r / (r - 1)) ∧
+      z = Real.exp (μ * boseOccupation z U T / T) := by
+  let N : ℝ := 1 / (Real.exp (4 * ξ / (2 * ξ + 1)) - 1)
+  let r : ℝ := 2 * ξ + 2
+  let z : ℝ := Real.exp (μ * N / T)
+  let U : ℝ := μ * N + T * (4 * ξ / (2 * ξ + 1))
+  have hzPos : 0 < z := Real.exp_pos _
+  have hRatio : z⁻¹ * Real.exp (U / T) = Real.exp (4 * ξ / (2 * ξ + 1)) := by
+    have hUT : U / T = μ * N / T + 4 * ξ / (2 * ξ + 1) := by
+      dsimp [U]
+      field_simp
+    rw [hUT, Real.exp_add]
+    dsimp [z]
+    rw [← mul_assoc, ← Real.exp_neg, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
+  have hExpGt : 1 < z⁻¹ * Real.exp (U / T) := by
+    rw [hRatio, Real.one_lt_exp_iff]
+    positivity
+  have hOcc : boseOccupation z U T = N := by
+    rw [boseOccupation_def, hRatio]
+  have hr1 : r - 1 = 2 * ξ + 1 := by
+    dsimp [r]
+    ring
+  refine ⟨r, z, U, hzPos, hExpGt, hr1, ?_, ?_⟩
+  · have hLog : U / T - Real.log z = 4 * ξ / (2 * ξ + 1) := by
+      dsimp [U, z]
+      rw [Real.log_exp]
+      field_simp
+      ring
+    rw [hLog, hr1]
+    dsimp [r]
+    have hDenNe : 2 * ξ + 1 ≠ 0 := ne_of_gt (by linarith)
+    field_simp
+    ring
+  · rw [hOcc]
 
 private lemma four_mul_div_lt_log {ξ : ℝ} (hξ : 0 ≤ ξ) :
     4 * ξ / (2 * ξ + 1) < Real.log (2 * ξ + 2) := by
@@ -810,7 +963,7 @@ theorem sqsEntropy_neg_at_four : sqsEntropy 4 < 0 := by
 
 /-- Quantum field theory Hamiltonian matrix `H(m, u, v)` expressed in the static initial-data
 operator basis. -/
-noncomputable def hamiltonianMatrix (m : ℝ) (u v : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] noncomputable def hamiltonianMatrix (m : ℝ) (u v : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   let diag : ℂ := ((m / 2 * (Complex.normSq v + Complex.normSq u) : ℝ) : ℂ)
   Matrix.of ![![diag, -(m : ℂ) * (u * v)], ![-(m : ℂ) * (star u * star v), diag]]
 
@@ -1035,7 +1188,7 @@ theorem totalOccupiedStates_eq {u v : ℂ} (huv : Complex.normSq u - Complex.nor
   rw [densityMatrix_sq, Matrix.trace_smul, smul_eq_mul, mul_div_cancel_right₀ _ hTrNe, hTr]
 
 /-- Phase-dependent effective boson mass `m_±(ξ) = m_I (√ξ ± √(ξ + 1))^2`. -/
-noncomputable def phaseMass (plus : Bool) (mI ξ : ℝ) : ℝ :=
+@[expose] noncomputable def phaseMass (plus : Bool) (mI ξ : ℝ) : ℝ :=
   mI * (Real.sqrt ξ + (if plus then 1 else -1) * Real.sqrt (ξ + 1)) ^ 2
 
 theorem phaseMass_def (plus : Bool) (mI ξ : ℝ) :
@@ -1055,7 +1208,7 @@ theorem phaseMass_false (mI ξ : ℝ) :
 
 /-- One-point space-quantum-state correlator `⟨1, h | h, 1⟩_± = 1 / (√ξ ± √(ξ + 1))^4` in the two
 phases. -/
-noncomputable def onePointCorrelatorPhase (plus : Bool) (ξ : ℝ) : ℝ :=
+@[expose] noncomputable def onePointCorrelatorPhase (plus : Bool) (ξ : ℝ) : ℝ :=
   1 / (Real.sqrt ξ + (if plus then 1 else -1) * Real.sqrt (ξ + 1)) ^ 4
 
 theorem onePointCorrelatorPhase_def (plus : Bool) (ξ : ℝ) :

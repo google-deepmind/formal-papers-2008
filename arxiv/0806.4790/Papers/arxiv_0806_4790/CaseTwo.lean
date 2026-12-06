@@ -31,19 +31,19 @@ import Mathlib.Tactic.Zify
 /-!
 # The `k = 2` Geometric Rectangle Analysis and Figure 1 Algorithm (`arXiv:0806.4790`, Section 3)
 
-This module formalizes Section 3 (`\label{sec:kis2}`, `main.tex:264-480`) of Braverman, Chung,
+This module formalizes Section 3 (`main.tex:264-480`) of Braverman, Chung,
 Liu, Mitzenmacher, and Ostrovsky, *"AMS Without 4-Wise Independence on Product Domains"*
 (`arXiv:0806.4790`), including:
 
-* the valid 4-tuple set `𝒟` (`main.tex:351-354`, Eq. `\ref{eqn:relation}`),
+* the valid 4-tuple set `𝒟` (`main.tex:351-354`, Eq. (2)),
 * the minimal bounding-rectangle map `M : 𝒟 → (χ₁, χ₂, φ₁, φ₂)` (`main.tex:360-374`) and both
   worked examples (`main.tex:377-387`),
 * exact fiber cardinalities (`36`, `6`, `6`, `1`) and diagonal weight bounds (`main.tex:389-454`),
-* Lemma 1 (`\label{lem:varx}`, `main.tex:324-326`): `𝔼[Y] = ‖v‖²`, `𝔼[Y²] ≤ 9 (𝔼[Y])²`, and
+* Lemma 1 (`main.tex:324-326`): `𝔼[Y] = ‖v‖²`, `𝔼[Y²] ≤ 9 (𝔼[Y])²`, and
   `Var[Y] ≤ 8 (𝔼[Y])²`,
 * the exact cardinality `|𝒟| = (3 n² - 2 n)²` and strict lower bound `Var[Y] > 3 (𝔼[Y])²` on
   uniform vectors for `n ≥ 3` (`main.tex:466-478`, correcting the constant `3` of Indyk–McGregor),
-* Figure 1 (`\label{fig:algx}`, `main.tex:304-316`): the one-pass 2-D sketch routine `twoDApproxAlg`
+* Figure 1 (`main.tex:304-316`): the one-pass 2-D sketch routine `twoDApproxAlg`
   maintaining `(t₁, t₂, t₃)` and outputting `(t₁ / m - t₂ t₃ / m²)²`.
 
 ## Main definitions
@@ -63,7 +63,7 @@ Liu, Mitzenmacher, and Ostrovsky, *"AMS Without 4-Wise Independence on Product D
 * `Papers.arxiv_0806_4790.card_rectFiber_nondegenerate`,
   `Papers.arxiv_0806_4790.sum_abs_rectFiber_nondegenerate_le`: exact 36-tuple count and
   factor-18 diagonal bound (`main.tex:391-413`).
-* `Papers.arxiv_0806_4790.lemma_varx`: Lemma 1 (`\label{lem:varx}`, `main.tex:324-326`).
+* `Papers.arxiv_0806_4790.lemma_varx`: Lemma 1 (`main.tex:324-326`).
 * `Papers.arxiv_0806_4790.card_validQuad2DSet`,
   `Papers.arxiv_0806_4790.variance_productSketch_two_const_gt_three`: exact size of `𝒟` and
   the `Var[Y] > 3 (𝔼[Y])²` counterexample to the constant `3` (`main.tex:466-478`).
@@ -80,7 +80,7 @@ open scoped BigOperators
 
 /-! ### Pairwise-matching relation `𝒟` and 4-wise sign expectation (`main.tex:349-354`) -/
 
-/-- The coordinatewise pairing condition from Eq. `\ref{eqn:relation}` (`main.tex:352`):
+/-- The coordinatewise pairing condition from Eq. (2) (`main.tex:352`):
 four values `a, b, c, d` can be partitioned into two equal pairs. -/
 @[expose] def CoordPaired {α : Type*} (a b c d : α) : Prop :=
   (a = b ∧ c = d) ∨ (a = c ∧ b = d) ∨ (a = d ∧ c = b)
@@ -190,7 +190,7 @@ instance instFintypeQuad2D (n : ℕ) : Fintype (Quad2D n) :=
       left_inv := fun f ↦ by funext i s; fin_cases i <;> rfl
       right_inv := fun q ↦ by ext s <;> rfl }
 
-/-- Membership predicate for `𝒟` (`main.tex:351-354`, Eq. `\ref{eqn:relation}`): both coordinates
+/-- Membership predicate for `𝒟` (`main.tex:351-354`, Eq. (2)): both coordinates
 of the 4-tuple satisfy `CoordPaired`. -/
 @[expose] def IsValidQuad2D {n : ℕ} (q : Quad2D n) : Prop :=
   ∀ s : Fin 2, CoordPaired (q.p₁ s) (q.p₂ s) (q.p₃ s) (q.p₄ s)
@@ -757,7 +757,7 @@ theorem sum_abs_validQuad2DSet_le {n : ℕ} (v : (Fin 2 → Fin n) → ℝ) :
   rw [hpart1, ← hnorm, hpart2, Finset.mul_sum]
   exact Finset.sum_le_sum fun R _ ↦ sum_pairRect_fiber_ge R v
 
-/-! ### Lemma 1 (`\label{lem:varx}`, `main.tex:324-326`) -/
+/-! ### Lemma 1 (`main.tex:324-326`) -/
 
 section LemmaVarX
 
@@ -823,7 +823,7 @@ theorem variance_productSketch_two_le {h : ι → Fin n → Y} {sgn : Y → ℝ}
   have h4 := expect_sq_productSketch_two_le hh hsgn hsgn₀ v
   linarith
 
-/-- **Lemma 1 (`\label{lem:varx}`, `main.tex:324-326`)**: for two independent 4-wise independent
+/-- **Lemma 1 (`main.tex:324-326`)**: for two independent 4-wise independent
 sign hash functions `h₁, h₂ : [n] → {-1, 1}`, any `v ∈ ℝ^{n^2}`, and
 `Y = (∑_{i ∈ [n]^2} H(i) v_i)^2`, we have `𝔼[Y] = ∑ v_i²`, `𝔼[Y²] ≤ 9 (𝔼[Y])²`, and
 `Var[Y] ≤ 8 (𝔼[Y])²`. -/
@@ -1036,7 +1036,7 @@ theorem variance_productSketch_two_const_gt_three {h : ι → Fin n → Y} {sgn 
 
 end LemmaVarX
 
-/-! ### Figure 1 (`\label{fig:algx}`, `main.tex:304-316`): One-pass 2-D sketch routine -/
+/-! ### Figure 1 (`main.tex:304-316`): One-pass 2-D sketch routine -/
 
 /-- Memory state of the 2-D sketch routine of Figure 1 (`main.tex:304-316`): stream length `len`
 and the three running integer counters `t₁, t₂, t₃`. -/
@@ -1051,7 +1051,7 @@ and the three running integer counters `t₁, t₂, t₃`. -/
   t₃ : ℤ
   deriving DecidableEq
 
-/-- The one-pass 2-D approximation routine of Figure 1 (`\label{fig:algx}`, `main.tex:304-316`)
+/-- The one-pass 2-D approximation routine of Figure 1 (`main.tex:304-316`)
 with fixed seeds `θ₁, θ₂`: updates `t₁ ← t₁ + h₁(i) h₂(j)`, `t₂ ← t₂ + h₁(i)`, `t₃ ← t₃ + h₂(j)`
 and outputs `(t₁ / m - t₂ t₃ / m²)²`. -/
 noncomputable def twoDApproxAlg {ι Y : Type*} {n : ℕ} (h : ι → Fin n → Y) (sgn : Y → ℤ)
@@ -1090,7 +1090,7 @@ theorem state_twoDApproxAlg {ι Y : Type*} {n : ℕ} (h : ι → Fin n → Y) (s
   rw [Algorithm.state, stateFrom_twoDApproxAlg]
   simp [twoDApproxAlg]
 
-/-- **Correctness of Figure 1 (`\label{fig:algx}`, `main.tex:319-321`)**: on every stream `s` of
+/-- **Correctness of Figure 1 (`main.tex:319-321`)**: on every stream `s` of
 pairs in `[n]^2`, `twoDApproxAlg` outputs the exact product AMS sketch
 `Y = (∑_{i, j} H(i, j) (Pr[i, j] - Pr₁[i] Pr₂[j]))²`. -/
 theorem run_twoDApproxAlg_eq_productSketch {ι Y : Type*} {n : ℕ} (h : ι → Fin n → Y)

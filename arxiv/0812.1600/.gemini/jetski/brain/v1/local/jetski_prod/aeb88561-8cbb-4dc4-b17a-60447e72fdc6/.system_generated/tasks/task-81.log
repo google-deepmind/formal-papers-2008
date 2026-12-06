@@ -1,0 +1,85 @@
+✔ [6009/6215] Built TauCeti.Topology.Instances.CantorSpace (3.5s)
+✖ [6225/6361] Running PaperLib.Computability.SingleOracle.Enumeration
+error: no such file or directory (error code: 2)
+  file: /paperlib/PaperLib/Computability/SingleOracle/Enumeration.lean
+✖ [6289/6437] Running Papers.arxiv_0812_1600.Defs
+error: Papers/arxiv_0812_1600/Defs.lean: bad import 'PaperLib.Computability.SingleOracle.Enumeration'
+✖ [6296/6449] Running Papers.arxiv_0812_1600.ConfirmationMachine
+error: Papers/arxiv_0812_1600/ConfirmationMachine.lean: bad import 'Papers.arxiv_0812_1600.Defs'
+✖ [6297/6449] Running Papers.arxiv_0812_1600.Granularity
+error: Papers/arxiv_0812_1600/Granularity.lean: bad import 'Papers.arxiv_0812_1600.Defs'
+✔ [6298/6451] Built PaperLib.Computability.KolmogorovComplexity.PrefixCode (4.5s)
+✖ [6342/6482] Running Papers.arxiv_0812_1600.OracleCovering
+error: Papers/arxiv_0812_1600/OracleCovering.lean: bad import 'Papers.arxiv_0812_1600.Defs'
+✖ [6344/6482] Running Papers.arxiv_0812_1600.MainTheorem
+error: Papers/arxiv_0812_1600/MainTheorem.lean: bad import 'Papers.arxiv_0812_1600.ConfirmationMachine'
+error: Papers/arxiv_0812_1600/MainTheorem.lean: bad import 'Papers.arxiv_0812_1600.Granularity'
+error: Papers/arxiv_0812_1600/MainTheorem.lean: bad import 'Papers.arxiv_0812_1600.OracleCovering'
+✔ [6363/6482] Built TauCeti.Data.Set.Prod (2.1s)
+✔ [6365/6482] Built TauCeti.Logic.Function.Fiber (2.3s)
+✔ [6367/6482] Built TauCeti.Order.SymmDiff (2.1s)
+✔ [6369/6482] Built TauCeti.Data.PFun.Basic (1.9s)
+✔ [6371/6482] Built TauCeti.Computability.Enumeration.Domain (2.8s)
+✔ [6373/6482] Built TauCeti.Computability.Primrec.List (3.0s)
+✔ [6375/6482] Built TauCeti.Computability.Enumeration.Stage (2.9s)
+✔ [6377/6482] Built TauCeti.Data.Nat.BitIndices (2.8s)
+✔ [6379/6482] Built TauCeti.SetTheory.Ordinal.RankBounds (3.1s)
+✔ [6381/6482] Built PaperLib.MeasureTheory.MeasurableSpace.CountableCocountable (4.2s)
+✔ [6383/6482] Built PaperLib.Meta.Megatheorem (3.2s)
+✔ [6385/6482] Built TauCeti.Algebra.Order.Ring.Abs (4.6s)
+✔ [6387/6482] Built TauCeti.Computability.Simple.Basic (2.2s)
+✔ [6389/6482] Built TauCeti.Data.Set.Card (2.9s)
+✔ [6391/6482] Built TauCeti.Computability.Primrec.Bitwise (2.2s)
+✔ [6393/6482] Built TauCeti.MeasureTheory.OuterMeasure.SymmDiff (3.0s)
+✔ [6395/6482] Built TauCeti.Computability.Simple.Post (1.7s)
+✔ [6397/6482] Built TauCeti.Computability.Primrec.FiniteSet (1.7s)
+✔ [6399/6482] Built TauCeti.MeasureTheory.Measure.ZeroOne (2.8s)
+✔ [6401/6482] Built PaperLib.Computability.Primrec.Arithmetic (5.1s)
+✔ [6403/6482] Built TauCeti.Computability.RecursiveIn (7.6s)
+✔ [6405/6482] Built PaperLib.Computability.KolmogorovComplexity.PrefixMachine (8.8s)
+✔ [6407/6482] Built TauCeti.Computability.Enumeration.Code (2.5s)
+✔ [6409/6482] Built TauCeti.Computability.RE (2.6s)
+✔ [6411/6482] Built TauCeti.Computability.TuringDegree (1.8s)
+✔ [6413/6482] Built TauCeti.MeasureTheory.Measure.Atom (2.3s)
+✔ [6415/6482] Built PaperLib.Computability.KolmogorovComplexity.Invariance (2.5s)
+✔ [6417/6482] Built TauCeti.Computability.Hierarchy.Basic (1.7s)
+✔ [6419/6482] Built TauCeti.Computability.SingleOracle.Code (3.9s)
+✔ [6421/6482] Built TauCeti.Computability.Enumeration.Serialization (3.2s)
+✔ [6423/6482] Built PaperLib.Computability.KolmogorovComplexity.UpperBound (2.5s)
+✔ [6425/6482] Built PaperLib.Computability.KolmogorovComplexity.Kraft (2.7s)
+✔ [6427/6482] Built PaperLib.MeasureTheory.Measure.Semifinite (4.1s)
+✔ [6429/6482] Built PaperLib.SetTheory.Ordinal.Compactification (11s)
+✔ [6431/6482] Built PaperLib.Computability.AlgorithmicRandomness.KraftChaitin (3.9s)
+✔ [6433/6482] Built TauCeti.Computability.SingleOracle.Evaln (4.2s)
+✔ [6435/6482] Built PaperLib.Computability.ComputableAnalysis.EffectiveEncoding (3.8s)
+✔ [6437/6482] Built PaperLib.SetTheory.Ordinal.CocountableMeasure (3.6s)
+✔ [6439/6482] Built TauCeti.Computability.SingleOracle.Primrec (2.5s)
+✔ [6441/6482] Built TauCeti.Computability.SingleOracle.Relative (1.4s)
+✔ [6443/6482] Built TauCeti.Computability.SingleOracle.Stage (1.5s)
+✔ [6445/6482] Built TauCeti.Computability.SingleOracle.Universal (1.7s)
+✔ [6447/6482] Built PaperLib.Computability.ComputableAnalysis.WordMachine (21s)
+✔ [6449/6482] Built TauCeti.Computability.Jump.Basic (1.7s)
+✔ [6451/6482] Built TauCeti.Computability.SingleOracle.Recursion (1.7s)
+✔ [6453/6482] Built PaperLib.MeasureTheory.Measure.Atomless (4.0s)
+✔ [6455/6482] Built TauCeti.Computability.Hierarchy.One (1.6s)
+✔ [6457/6482] Built PaperLib.Computability.AlgorithmicRandomness.Basic (3.4s)
+✔ [6459/6482] Built PaperLib.Computability.TuringDegree.SingleOracle.Enumeration (3.3s)
+✔ [6461/6482] Built PaperLib.Computability.AlgorithmicRandomness.UniversalTest (5.2s)
+✔ [6463/6482] Built PaperLib.Computability.AlgorithmicRandomness.OracleTest (3.0s)
+✔ [6465/6482] Built PaperLib.Computability.AlgorithmicRandomness.Schnorr (6.9s)
+✔ [6467/6482] Built PaperLib.Computability.AlgorithmicRandomness.TreeMartingale (17s)
+✔ [6469/6482] Built PaperLib.Computability.AlgorithmicRandomness.KTrivial (2.6s)
+✔ [6471/6482] Built PaperLib.Computability.AlgorithmicRandomness.NiesBounding (2.5s)
+✔ [6473/6482] Built PaperLib.Computability.AlgorithmicRandomness.Semimeasure (3.4s)
+✔ [6475/6482] Built PaperLib.Computability.AlgorithmicRandomness.KjosHanssenCover (4.2s)
+✔ [6477/6482] Built PaperLib.Computability.AlgorithmicRandomness.KuceraGacs (15s)
+✔ [6479/6482] Built PaperLib.Computability.AlgorithmicRandomness.BaseForRandomness (10s)
+✔ [6481/6482] Built PaperLib.Computability.AlgorithmicRandomness.KTrivialLowness (2.4s)
+Some required targets logged failures:
+- PaperLib.Computability.SingleOracle.Enumeration
+- Papers.arxiv_0812_1600.Defs
+- Papers.arxiv_0812_1600.ConfirmationMachine
+- Papers.arxiv_0812_1600.Granularity
+- Papers.arxiv_0812_1600.OracleCovering
+- Papers.arxiv_0812_1600.MainTheorem
+error: build failed

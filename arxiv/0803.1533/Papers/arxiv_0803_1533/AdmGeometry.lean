@@ -95,23 +95,23 @@ Formalization under standard Lean axioms of Sections 2 and 3 of L. A. Glinka,
 
 ## Source correspondence
 
-- `\label{adm}`, `\label{dec}` (`ed.tex`, Section 2.2): `admMetric4`, `admInvMetric4`,
+- eqs. (9)–(12) (`ed.tex`, Section 2.2): `admMetric4`, `admInvMetric4`,
   `admMetric4_mul_admInvMetric4`, `admInvMetric4_mul_admMetric4`, `admMetric4_det`,
   `admNormalVec`, `admNormalCovec`.
-- `\label{con1}`, `\label{con}` (`ed.tex`, Section 2.2): `dewittMetric`,
+- eqs. (14) and (24) (`ed.tex`, Section 2.2): `dewittMetric`,
   `admMomentum`, `dewittMetric_contract_momentum`.
-- `\label{stan}`, `\label{masqr}`
+- eqs. (39) and (55)
   (`ed.tex`, Section 3): `hasFDerivAt_comp_det`, `secondDeriv_comp_det`,
   `dewittMetric_contract_inv`, `neg_dewittMetric_contract_hessian_comp_det`, `bosonMassSq`,
   `wheelerDeWitt_repaired_liouville`, `wheelerDeWitt_comp_det_iff`.
 
 ## Formalization Notes
 
-1. **Sign of the $4$-metric determinant (`\label{dec}`, `arXiv:0803.1533v1`)**: The source states
+1. **Sign of the $4$-metric determinant (eq. (12), `arXiv:0803.1533v1`)**: The source states
    $g = N^2 h$. In Lorentzian signature $(-,+,+,+)$ with $g_{00} = -N^2 + N_i N^i$, column
    elimination yields $\det g = -N^2 \det h$ (`admMetric4_det`), refuted for $g = N^2 h$ at
    $N = 1$, $N^i = 0$, $h = I_3$ (`admMetric4_det_counterexample`).
-2. **Unit timelike normal vector and covector signs (`\label{con0}`–`\label{mom}`,
+2. **Unit timelike normal vector and covector signs (eqs. (16)–(19),
    `arXiv:0803.1533v1`)**: The source writes $n^\mu = [-1/N, -N^i/N]$, $n_\mu = [-N, 0]$, and
    $n^\mu n_\mu = 1$. For nonzero shift $N^i \neq 0$, $[-1/N, -N^i/N]$ is not orthogonal to
    constant-time slices since $(g n)_i = -2 N_i / N \neq 0$. Setting $n^\mu = [-1/N, +N^i/N]$
@@ -119,14 +119,14 @@ Formalization under standard Lean axioms of Sections 2 and 3 of L. A. Glinka,
    gives $g_{\mu\nu} n^\nu = [+N, 0] = -n_\mu$ (and $g_{\mu\nu}(-n^\nu) = [-N, 0] = n_\mu$) with
    Lorentzian norm $g_{\mu\nu} n^\mu n^\nu = -1$ (`admMetric4_mulVec_admNormalVec`,
    `admMetric4_quadForm_admNormalVec`, `admNormalVec_paper_not_dual_counterexample`).
-3. **Kinetic contraction sign (`\label{con1}`, `arXiv:0803.1533v1`)**: Contracting
+3. **Kinetic contraction sign (eq. (14), `arXiv:0803.1533v1`)**: Contracting
    the covariant DeWitt metric
    $G_{ijkl} = \frac{1}{2} h^{-1/2}(h_{ik}h_{jl} + h_{il}h_{jk} - h_{ij}h_{kl})$ with
    $\pi^{ij} = \sqrt{h}(h^{ij} K^a_a - K^{ij})$ yields
    $\sqrt{h}\bigl((K^2)^i_i - (K^i_i)^2\bigr)$ (`dewittMetric_contract_momentum`), opposite in sign
    to the $+\sqrt{h}\bigl((K^i_i)^2 - (K^2)^i_i\bigr)$ term written in the Hamiltonian constraint.
 4. **Matrix-inverse variation and reduced Wheeler–DeWitt first-derivative term
-   (`\label{bub}`–`\label{new}`, `arXiv:0803.1533v1`)**: Treating $h^{ij}$ as the entrywise
+   (eqs. (47)–(54), `arXiv:0803.1533v1`)**: Treating $h^{ij}$ as the entrywise
    reciprocal $1/h_{ij}$ omits the off-diagonal and trace-coupled terms in
    $\delta(h^{-1}) = -h^{-1}(\delta h)h^{-1}$ (`inv_entrywise_ne_matrix_inv_counterexample`) and
    drops the first-derivative contribution $h(h^{ij}h^{kl} - h^{il}h^{jk})\psi'(h)$ in
@@ -138,7 +138,7 @@ Formalization under standard Lean axioms of Sections 2 and 3 of L. A. Glinka,
    form $(h^2 \psi)'' + (m^2[h] - 2/h^2)(h^2 \psi) = 0$ (`wheelerDeWitt_repaired_liouville`).
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix Matrix.Norms.Operator
 
@@ -149,7 +149,7 @@ namespace Papers.arxiv_0803_1533
 /-- Four-dimensional Lorentzian ADM spacetime metric $g_{\mu\nu}$ reconstructed from the lapse
 $N$, shift vector $N^i$, and spatial $3$-metric $h_{ij}$, with covariant shift
 $N_i = \sum_j h_{ij} N^j$. -/
-def admMetric4 (N : ℝ) (shift : Fin 3 → ℝ) (h : Matrix (Fin 3) (Fin 3) ℝ) :
+@[expose] def admMetric4 (N : ℝ) (shift : Fin 3 → ℝ) (h : Matrix (Fin 3) (Fin 3) ℝ) :
     Matrix (Fin 4) (Fin 4) ℝ :=
   Matrix.of fun μ ν ↦
     Fin.cases
@@ -218,8 +218,8 @@ theorem admMetric4_isSymm {N : ℝ} {shift : Fin 3 → ℝ} {h : Matrix (Fin 3) 
 
 /-- Four-dimensional inverse ADM spacetime metric $g^{\mu\nu}$ built from lapse $N$, shift
 vector $N^i$, and inverse spatial $3$-metric $h^{ij} = (h^{-1})_{ij}$. -/
-noncomputable def admInvMetric4 (N : ℝ) (shift : Fin 3 → ℝ) (h : Matrix (Fin 3) (Fin 3) ℝ) :
-    Matrix (Fin 4) (Fin 4) ℝ :=
+@[expose] noncomputable def admInvMetric4 (N : ℝ) (shift : Fin 3 → ℝ)
+    (h : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
   Matrix.of fun μ ν ↦
     Fin.cases
       (Fin.cases
@@ -430,7 +430,7 @@ theorem admMetric4_det_counterexample :
 
 /-- Contravariant unit timelike normal vector $n^\mu = (-1/N, N^i / N)$ to the constant-time
 hypersurfaces in the ADM $3+1$ foliation. -/
-noncomputable def admNormalVec (N : ℝ) (shift : Fin 3 → ℝ) : Fin 4 → ℝ :=
+@[expose] noncomputable def admNormalVec (N : ℝ) (shift : Fin 3 → ℝ) : Fin 4 → ℝ :=
   Fin.cases (-1 / N) (fun i ↦ shift i / N)
 
 /-- Definitional unfolding of `admNormalVec`. -/
@@ -450,7 +450,7 @@ theorem admNormalVec_succ (N : ℝ) (shift : Fin 3 → ℝ) (i : Fin 3) :
 
 /-- Covariant unit timelike normal covector $n_\mu = (-N, 0)$ to the constant-time
 hypersurfaces. -/
-def admNormalCovec (N : ℝ) : Fin 4 → ℝ :=
+@[expose] def admNormalCovec (N : ℝ) : Fin 4 → ℝ :=
   Fin.cases (-N) (fun _ ↦ 0)
 
 /-- Definitional unfolding of `admNormalCovec`. -/
@@ -569,7 +569,7 @@ theorem admNormalVec_paper_not_dual_counterexample :
 /-- DeWitt Wheeler superspace metric
 $G_{ijkl} = \frac{1}{2} (\det h)^{-1/2} (h_{ik} h_{jl} + h_{il} h_{jk} - h_{ij} h_{kl})$ on
 the space of $3$-metrics. -/
-noncomputable def dewittMetric (h : Matrix (Fin 3) (Fin 3) ℝ) (i j k l : Fin 3) : ℝ :=
+@[expose] noncomputable def dewittMetric (h : Matrix (Fin 3) (Fin 3) ℝ) (i j k l : Fin 3) : ℝ :=
   (1 / 2) * (h.det) ^ (-(1 / 2 : ℝ)) * (h i k * h j l + h i l * h j k - h i j * h k l)
 
 /-- Definitional unfolding of `dewittMetric`. -/
@@ -586,7 +586,8 @@ theorem dewittMetric_apply (h : Matrix (Fin 3) (Fin 3) ℝ) (i j k l : Fin 3) :
 
 /-- Canonical ADM conjugate momentum tensor
 $\pi^{ij} = \sqrt{\det h}\bigl(\mathrm{tr}(h^{-1} K) h^{ij} - (h^{-1} K h^{-1})_{ij}\bigr)$. -/
-noncomputable def admMomentum (h K : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+@[expose] noncomputable def admMomentum (h K : Matrix (Fin 3) (Fin 3) ℝ) :
+    Matrix (Fin 3) (Fin 3) ℝ :=
   Real.sqrt h.det • ((h⁻¹ * K).trace • h⁻¹ - h⁻¹ * K * h⁻¹)
 
 /-- Definitional unfolding of `admMomentum`. -/
@@ -824,7 +825,7 @@ theorem dewittMetric_contract_momentum_counterexample :
 
 /-- Effective squared mass $m^2[h] = \frac{2}{3h}(R - 2\Lambda - 6\varrho)$ of the
 one-dimensional bosonic Wheeler–DeWitt field. -/
-noncomputable def bosonMassSq (R Λ ϱ h : ℝ) : ℝ :=
+@[expose] noncomputable def bosonMassSq (R Λ ϱ h : ℝ) : ℝ :=
   (2 / (3 * h)) * (R - 2 * Λ - 6 * ϱ)
 
 /-- Definitional unfolding of `bosonMassSq`. -/
@@ -839,7 +840,7 @@ theorem bosonMassSq_eq (R Λ ϱ h : ℝ) :
 
 /-- Continuous linear functional representing the first Fréchet derivative of
 $M \mapsto \psi(\det M)$ at $H$: $A \mapsto \psi'(\det H)\,(\det H)\,\mathrm{tr}(H^{-1} A)$. -/
-noncomputable def detCompFDeriv (ψ : ℝ → ℝ) (H : Matrix (Fin 3) (Fin 3) ℝ) :
+@[expose] noncomputable def detCompFDeriv (ψ : ℝ → ℝ) (H : Matrix (Fin 3) (Fin 3) ℝ) :
     Matrix (Fin 3) (Fin 3) ℝ →L[ℝ] ℝ :=
   (deriv ψ H.det * H.det) •
     ({ toFun := Matrix.trace
@@ -1267,77 +1268,94 @@ theorem wheelerDeWitt_comp_det_iff {ψ : ℝ → ℝ} {H : Matrix (Fin 3) (Fin 3
   rw [hid, mul_eq_zero]
   simp [hpref_ne]
 
-/-- Counterexample showing that for the positive-definite $3 \times 3$ metric
-$H = \mathrm{diag}(1, 2, 3)$, neither $\delta h^{ij} = -\frac{h^{ij}}{h}\delta h$ nor the
-entrywise reciprocal formula $\delta h^{ij} = \delta(1/h_{ij})$ agrees with the true matrix
-inverse differential $\delta(h^{-1}) = -h^{-1}(\delta h)h^{-1}$. -/
+/-- Counterexample showing that for the symmetric positive-definite $3 \times 3$ metric
+$H = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 0 \\ 0 & 0 & 1 \end{pmatrix}$ (whose $(0, 1)$
+entry is nonzero, so $t \mapsto ((H + t A)_{01})^{-1}$ is differentiable at $t = 0$), neither
+$\delta h^{ij} = -\frac{h^{ij}}{h}\delta h$ nor the entrywise reciprocal formula
+$\delta h^{ij} = \delta(1/h_{ij})$ agrees with the true matrix inverse differential
+$\delta(h^{-1}) = -h^{-1}(\delta h)h^{-1}$. -/
 theorem inv_entrywise_ne_matrix_inv_counterexample :
-    let H : Matrix (Fin 3) (Fin 3) ℝ := Matrix.diagonal ![1, 2, 3]
+    let H : Matrix (Fin 3) (Fin 3) ℝ := Matrix.of ![![2, 1, 0], ![1, 2, 0], ![0, 0, 1]]
     let A : Matrix (Fin 3) (Fin 3) ℝ := Matrix.of ![![0, 1, 0], ![1, 0, 0], ![0, 0, 0]]
     H.PosDef ∧ H.IsSymm ∧ A.IsSymm ∧
+      DifferentiableAt ℝ (fun t : ℝ ↦ ((H + t • A) 0 1)⁻¹) 0 ∧
       (fderiv ℝ (Inv.inv : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ) H 1) 0 0 ≠
         (-(H.det)⁻¹ • (H.det * (H⁻¹ * 1).trace) • H⁻¹) 0 0 ∧
       (fderiv ℝ (Inv.inv : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ) H A) 0 1 ≠
         deriv (fun t : ℝ ↦ ((H + t • A) 0 1)⁻¹) 0 := by
   intro H A
-  have hH_eq : H = Matrix.diagonal fun i : Fin 3 ↦ (i : ℝ) + 1 := by
+  have hH_symm : H.IsSymm := by
     ext i j
-    fin_cases i <;> fin_cases j <;> norm_num [H]
-  have hH_pos : H.PosDef := by
-    rw [hH_eq, Matrix.posDef_diagonal_iff]
-    intro i
-    positivity
-  have hH_symm : H.IsSymm := Matrix.isSymm_diagonal ![1, 2, 3]
+    fin_cases i <;> fin_cases j <;> rfl
   have hA_symm : A.IsSymm := by
     ext i j
     fin_cases i <;> fin_cases j <;> rfl
-  have hH_det : H.det = 6 := by
-    rw [hH_eq, Matrix.det_diagonal, Fin.prod_univ_three]
-    norm_num
+  have hH_pos : H.PosDef := by
+    rw [Matrix.posDef_iff_dotProduct_mulVec]
+    refine ⟨hH_symm, fun x hx ↦ ?_⟩
+    have hsum : star x ⬝ᵥ H.mulVec x =
+        (x 0 + x 1) ^ 2 + x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 := by
+      simp only [dotProduct, star_trivial, Matrix.mulVec, Fin.sum_univ_three]
+      simp [H]
+      ring
+    rw [hsum]
+    have hne : x 0 ≠ 0 ∨ x 1 ≠ 0 ∨ x 2 ≠ 0 := by
+      by_contra h0
+      push Not at h0
+      apply hx
+      ext i
+      fin_cases i <;> simp [h0]
+    rcases hne with h0 | h1 | h2
+    · have : 0 < x 0 ^ 2 := sq_pos_of_ne_zero h0
+      positivity
+    · have : 0 < x 1 ^ 2 := sq_pos_of_ne_zero h1
+      positivity
+    · have : 0 < x 2 ^ 2 := sq_pos_of_ne_zero h2
+      positivity
+  have hH_det : H.det = 3 := by
+    rw [Matrix.det_fin_three]
+    norm_num [H]
   have hH_unit : IsUnit H.det := by
     rw [hH_det]
     norm_num
-  have hinv_diag : H⁻¹ = Matrix.diagonal fun i : Fin 3 ↦ ((i : ℝ) + 1)⁻¹ := by
-    let u : (Fin 3 → ℝ)ˣ :=
-      ⟨fun i : Fin 3 ↦ (i : ℝ) + 1, fun i : Fin 3 ↦ ((i : ℝ) + 1)⁻¹,
-        by ext i; simp only [Pi.mul_apply, Pi.one_apply]; exact mul_inv_cancel₀ (by positivity),
-        by ext i; simp only [Pi.mul_apply, Pi.one_apply]; exact inv_mul_cancel₀ (by positivity)⟩
-    rw [hH_eq, Matrix.inv_diagonal, Ring.inverse_unit u]
-    rfl
+  let Hinv : Matrix (Fin 3) (Fin 3) ℝ :=
+    Matrix.of ![![2 / 3, -1 / 3, 0], ![-1 / 3, 2 / 3, 0], ![0, 0, 1]]
+  have hH_mul_inv : H * Hinv = 1 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [H, Hinv, Matrix.mul_apply, Fin.sum_univ_three]
+  have hinv_eq : H⁻¹ = Hinv := Matrix.inv_eq_right_inv hH_mul_inv
   have hfd_one :
       (fderiv ℝ (Inv.inv : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ) H 1) 0 0 =
-        -1 := by
-    rw [fderiv_matrix_inv_apply hH_unit 1]
-    simp only [Matrix.neg_apply, Matrix.mul_one, hinv_diag, Matrix.diagonal_mul,
-      Matrix.diagonal_apply_eq]
-    norm_num
-  have hclaimed_one : (-(H.det)⁻¹ • (H.det * (H⁻¹ * 1).trace) • H⁻¹) 0 0 = -(11 / 6 : ℝ) := by
-    have htr : (H⁻¹ * 1).trace = 11 / 6 := by
-      rw [Matrix.mul_one, hinv_diag, Matrix.trace_diagonal, Fin.sum_univ_three]
-      norm_num
-    rw [Matrix.smul_apply, Matrix.smul_apply, smul_eq_mul, smul_eq_mul, htr, hH_det, hinv_diag,
-      Matrix.diagonal_apply_eq]
-    norm_num
+        -(5 / 9 : ℝ) := by
+    rw [fderiv_matrix_inv_apply hH_unit 1, Matrix.neg_apply, Matrix.mul_one, hinv_eq]
+    norm_num [Hinv, Matrix.mul_apply, Fin.sum_univ_three]
+  have hclaimed_one : (-(H.det)⁻¹ • (H.det * (H⁻¹ * 1).trace) • H⁻¹) 0 0 = -(14 / 9 : ℝ) := by
+    have htr : (H⁻¹ * 1).trace = 7 / 3 := by
+      rw [Matrix.mul_one, hinv_eq, Matrix.trace_fin_three]
+      norm_num [Hinv]
+    rw [Matrix.smul_apply, Matrix.smul_apply, smul_eq_mul, smul_eq_mul, htr, hH_det, hinv_eq]
+    norm_num [Hinv]
   have hfd_A :
       (fderiv ℝ (Inv.inv : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ) H A) 0 1 =
-        -(1 / 2 : ℝ) := by
-    rw [fderiv_matrix_inv_apply hH_unit A]
-    simp only [Matrix.neg_apply, hinv_diag, Matrix.diagonal_mul, Matrix.mul_diagonal]
-    have hA01 : A 0 1 = 1 := rfl
-    rw [hA01]
-    norm_num
-  have hentry_deriv : deriv (fun t : ℝ ↦ ((H + t • A) 0 1)⁻¹) 0 = 0 := by
-    have hH01 : H 0 1 = 0 := rfl
-    have hA01 : A 0 1 = 1 := rfl
-    have hfun : (fun t : ℝ ↦ ((H + t • A) 0 1)⁻¹) = fun t : ℝ ↦ t⁻¹ := by
+        -(5 / 9 : ℝ) := by
+    rw [fderiv_matrix_inv_apply hH_unit A, Matrix.neg_apply, hinv_eq]
+    norm_num [Hinv, A, Matrix.mul_apply, Fin.sum_univ_three]
+  have hentry_hd : HasDerivAt (fun t : ℝ ↦ ((H + t • A) 0 1)⁻¹) (-1 : ℝ) 0 := by
+    have hfun : (fun t : ℝ ↦ ((H + t • A) 0 1)⁻¹) = fun t : ℝ ↦ (1 + t)⁻¹ := by
       ext t
-      rw [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, hH01, hA01, zero_add, mul_one]
-    rw [hfun, deriv_inv]
+      have hH01 : H 0 1 = 1 := rfl
+      have hA01 : A 0 1 = 1 := rfl
+      rw [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, hH01, hA01, mul_one]
+    rw [hfun]
+    have hlin : HasDerivAt (fun t : ℝ ↦ 1 + t) (0 + 1) 0 :=
+      (hasDerivAt_const (0 : ℝ) (1 : ℝ)).add (hasDerivAt_id (0 : ℝ))
+    convert hlin.inv (by norm_num : (1 + (0 : ℝ)) ≠ 0) using 1
     norm_num
-  refine ⟨hH_pos, hH_symm, hA_symm, ?_, ?_⟩
+  refine ⟨hH_pos, hH_symm, hA_symm, hentry_hd.differentiableAt, ?_, ?_⟩
   · rw [hfd_one, hclaimed_one]
     norm_num
-  · rw [hfd_A, hentry_deriv]
+  · rw [hfd_A, hentry_hd.deriv]
     norm_num
 
 /-- Counterexample showing that for the positive-definite $3 \times 3$ metric

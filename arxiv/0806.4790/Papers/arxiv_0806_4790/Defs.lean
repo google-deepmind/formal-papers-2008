@@ -46,7 +46,7 @@ Mitzenmacher, and Ostrovsky, *"AMS Without 4-Wise Independence on Product Domain
 * `Papers.arxiv_0806_4790.independenceDiffVec`: the difference vector
   `v_ω = Pr[ω] - ∏ i, Pr_i[ω_i]` (`main.tex:245`).
 * `Papers.arxiv_0806_4790.sqL2Norm`, `Papers.arxiv_0806_4790.l2Norm`: squared and unsquared
-  `ℓ₂` norms (`main.tex:246-248`, Eq. `\ref{eqn:alpha}`).
+  `ℓ₂` norms (`main.tex:246-248`, Eq. (1)).
 * `Papers.arxiv_0806_4790.IsFourWiseDistinct`: literal 4-distinct-point definition of 4-wise
   independence (`main.tex:256-260`, Definition 1), proven equivalent to
   `Cslib.Probability.IsKWiseIndependentHash 4` whenever `|X| ≥ 4` and `|Y| = 2`.
@@ -99,12 +99,12 @@ noncomputable def independenceDiffVec {k n : ℕ} (s : List (Fin k → Fin n))
   empiricalProb s ω - productMarginalProb s ω
 
 /-- The squared `ℓ₂` norm `‖v‖² = ∑ p, v p ^ 2` of a real vector on a finite domain
-(`main.tex:246-248`, Eq. `\ref{eqn:alpha}`). -/
+(`main.tex:246-248`, Eq. (1)). -/
 def sqL2Norm {α : Type*} [Fintype α] (v : α → ℝ) : ℝ :=
   ∑ p : α, v p ^ 2
 
 /-- The `ℓ₂` norm `‖v‖ = √(∑ p, v p ^ 2)` of a real vector on a finite domain
-(`main.tex:246-248`, Eq. `\ref{eqn:alpha}`). -/
+(`main.tex:246-248`, Eq. (1)). -/
 noncomputable def l2Norm {α : Type*} [Fintype α] (v : α → ℝ) : ℝ :=
   Real.sqrt (sqL2Norm v)
 

@@ -32,22 +32,20 @@ import Mathlib.Tactic.Ring
 /-!
 # General-`k` Combinatorial Variance Analysis (`arXiv:0806.4790`, Section 4.1)
 
-This module formalizes Section 4.1 (`\label{sec:analysis}`, `main.tex:567-703`) and Lemma 2
-(`\label{lem:main_lemma}`, `main.tex:512-513`) of Braverman, Chung, Liu, Mitzenmacher, and
+This module formalizes Section 4.1 (`main.tex:567-703`) and Lemma 2
+(`main.tex:512-513`) of Braverman, Chung, Liu, Mitzenmacher, and
 Ostrovsky, *"AMS Without 4-Wise Independence on Product Domains"* (`arXiv:0806.4790`), proving
 `Var[Y] ≤ (3^k - 1) (𝔼[Y])² ≤ 3^k (𝔼[Y])²` for all `k, n : ℕ` via:
 
 * projection `Φ_S` and inverse projection `Φ_S⁻¹` (Definition 2),
 * pair groups `σ_S(c, d)` (Definition 3) and the decomposition of
-  `Err = Y - 𝔼[Y]` (Eq. `\ref{eq:errdecompose}`),
-* projected hashing `H_S(c)` (Definition 4, Eq.
-  `\ref{eq: outside ht eprojected pairs}`),
-* hyper-projections `Υ_{S, c}(v)` (Definition 5, Eq.
-  `\ref{eq: turn_to_inner_prod}`),
+  `Err = Y - 𝔼[Y]` (Eq. (5)),
+* projected hashing `H_S(c)` (Definition 4, Eq. (6)),
+* hyper-projections `Υ_{S, c}(v)` (Definition 5, Eq. (7)),
 * similarity `(a, b) ~ (c, d)` and dominance `c ≺ d` (Definition 6,
-  Eq. `\ref{eq:final_err}`),
+  Eq. (8)),
 * the cross-term vanishing lemma (Lemma 3, `main.tex:668-675`) and
-  diagonalized variance identity (Eq. `\ref{eq:simplified_var}`),
+  diagonalized variance identity (Eq. (10)),
 * the Cauchy–Schwarz chain (`main.tex:686-703`) establishing Lemma 2,
 * a public counterexample (`counterexample_lemma_main_literal_l2Norm`) documenting the missing
   square typo `𝔼[Y] = ‖v‖` (instead of `‖v‖²`) in the statement of Lemma 2 at `main.tex:512`
@@ -70,10 +68,10 @@ Ostrovsky, *"AMS Without 4-Wise Independence on Product Domains"* (`arXiv:0806.4
 * `Papers.arxiv_0806_4790.card_similarPairs_of_dominatedBy`:
   `|{(a, b) | (a, b) ~ (c, d)}| = 2^|S|`.
 * `Papers.arxiv_0806_4790.lemma_vanish`, `Papers.arxiv_0806_4790.lemma_vanish_iff`:
-  Lemma 3 (`\label{lem:vanish}`, `main.tex:668-675`).
-* `Papers.arxiv_0806_4790.variance_productSketch_eq_sum`: Eq. `\ref{eq:simplified_var}`.
+  Lemma 3 (`main.tex:668-675`).
+* `Papers.arxiv_0806_4790.variance_productSketch_eq_sum`: Eq. (10).
 * `Papers.arxiv_0806_4790.variance_productSketch_le_three_pow_sub_one`,
-  `Papers.arxiv_0806_4790.lemma_main`: Lemma 2 (`\label{lem:main_lemma}`, `main.tex:512-513`,
+  `Papers.arxiv_0806_4790.lemma_main`: Lemma 2 (`main.tex:512-513`,
   `701-703`).
 * `Papers.arxiv_0806_4790.counterexample_lemma_main_literal_l2Norm`: counterexample to the
   missing-square typo `𝔼[Y] = ‖v‖` at `main.tex:512`.
@@ -88,7 +86,7 @@ open scoped BigOperators
 
 /-! ### Error variable `Err = Y - 𝔼[Y]` (`main.tex:580-582`) -/
 
-/-- The centered sketch error `Err = Y - ‖v‖²` (`main.tex:581`, Eq. `\ref{eq:X defined}`). -/
+/-- The centered sketch error `Err = Y - ‖v‖²` (`main.tex:581`, Eq. (3)). -/
 def productSketchErr {ι Y : Type*} {k n : ℕ} (h : ι → Fin n → Y) (sgn : Y → ℝ)
     (θ : Fin k → ι) (v : (Fin k → Fin n) → ℝ) : ℝ :=
   productSketch h sgn θ v - sqL2Norm v
@@ -97,7 +95,7 @@ theorem productSketchErr_eq_sub {ι Y : Type*} {k n : ℕ} (h : ι → Fin n →
     (θ : Fin k → ι) (v : (Fin k → Fin n) → ℝ) :
     productSketchErr h sgn θ v = productSketch h sgn θ v - sqL2Norm v := by rfl
 
-/-- Off-diagonal expansion of `Err` (`main.tex:581`, Eq. `\ref{eq:X defined}`):
+/-- Off-diagonal expansion of `Err` (`main.tex:581`, Eq. (3)):
 `Err = ∑_{p ≠ q} H(p) H(q) v_p v_q`. -/
 theorem productSketchErr_eq_sum_offDiag {ι Y : Type*} {k n : ℕ} (h : ι → Fin n → Y)
     {sgn : Y → ℝ} (hsgn : ∀ y, sgn y ^ 2 = 1) (θ : Fin k → ι) (v : (Fin k → Fin n) → ℝ) :
@@ -113,7 +111,7 @@ theorem productSketchErr_eq_sum_offDiag {ι Y : Type*} {k n : ℕ} (h : ι → F
   rw [hdiag, add_sub_cancel_left]
   refine Finset.sum_congr rfl fun pq _ ↦ by ring
 
-/-! ### Definition 2 (`\label{def:projection}`, `main.tex:593-596`): Projection and inverse -/
+/-! ### Definition 2 (`main.tex:593-596`): Projection and inverse -/
 
 /-- Projection `Φ_S(c) ∈ [n]^{|S|}` restricting an index vector `c : Fin k → Fin n` to coordinates
 in `S ⊆ [k]` (`main.tex:593-594`, Definition 2). -/
@@ -151,7 +149,7 @@ def projVecEquiv {k n : ℕ} (S : Finset (Fin k)) :
   left_inv c := invProjVec_projVec S c
   right_inv ab := Prod.ext (projVec_invProjVec S ab.1 ab.2) (projVec_compl_invProjVec S ab.1 ab.2)
 
-/-! ### Definition 3 (`\label{def:pairs projection}`, `main.tex:603-613`): Pair groups -/
+/-! ### Definition 3 (`main.tex:603-613`): Pair groups -/
 
 /-- The pair group `σ_S(c, d)` (`main.tex:603-608`, Definition 3): pairs `(p, q) ∈ [n]^k × [n]^k`
 satisfying `Φ_S(p) = c`, `Φ_S(q) = d`, and `Φ_{Sᶜ}(p) = Φ_{Sᶜ}(q)`. -/
@@ -200,7 +198,7 @@ theorem hammingDist_eq_card_iff {α β : Type*} [Fintype α] [DecidableEq β] (c
   rw [← Finset.card_univ, Finset.card_filter_eq_iff]
   simp
 
-/-- Partition of `Err` by pair groups (`main.tex:611-613`, Eq. `\ref{eq:errdecompose}`). -/
+/-- Partition of `Err` by pair groups (`main.tex:611-613`, Eq. (5)). -/
 theorem productSketchErr_eq_sum_pairGroup {ι Y : Type*} {k n : ℕ} (h : ι → Fin n → Y)
     {sgn : Y → ℝ} (hsgn : ∀ y, sgn y ^ 2 = 1) (θ : Fin k → ι) (v : (Fin k → Fin n) → ℝ) :
     productSketchErr h sgn θ v =
@@ -285,7 +283,7 @@ theorem productSketchErr_eq_sum_pairGroup {ι Y : Type*} {k n : ℕ} (h : ι →
     rfl
   rw [hpart, Finset.sum_biUnion hdisj, Finset.sum_sigma]
 
-/-! ### Definition 4 (`\label{def:projectedhashing}`, `main.tex:619-626`): Projected hashing -/
+/-! ### Definition 4 (`main.tex:619-626`): Projected hashing -/
 
 /-- Projected hash `H_S(c) = ∏_{i ∈ S} sgn (h (θ i) (c i))` (`main.tex:619-622`, Definition 4). -/
 def projHash {ι Y : Type*} {k n : ℕ} (h : ι → Fin n → Y) (sgn : Y → ℝ)
@@ -320,7 +318,7 @@ theorem productHash_mul_eq_projHash_of_mem_pairGroup {ι Y : Type*} {k n : ℕ} 
     rw [heq, ← sq, hsgn]
   rw [hS, hSc, mul_one]
 
-/-! ### Definition 5 (`\label{def:hyperproj}`, `main.tex:628-636`): Hyper-projection -/
+/-! ### Definition 5 (`main.tex:628-636`): Hyper-projection -/
 
 /-- Hyper-projection `Υ_{S, c}(v) ∈ ℝ^{[n]^{|Sᶜ|}}` with entries `w_d = v_{Φ_S⁻¹(c, d)}`
 (`main.tex:630-631`, Definition 5). -/
@@ -337,7 +335,7 @@ theorem sum_pairGroup_eq_dotProduct_hyperProj {k n : ℕ} (S : Finset (Fin k)) (
   rfl
 
 /-- Reformulation of `Err` via projected hashing and hyper-projection inner products
-(`main.tex:634-636`, Eq. `\ref{eq: turn_to_inner_prod}`). -/
+(`main.tex:634-636`, Eq. (7)). -/
 theorem productSketchErr_eq_sum_inner {ι Y : Type*} {k n : ℕ} (h : ι → Fin n → Y)
     {sgn : Y → ℝ} (hsgn : ∀ y, sgn y ^ 2 = 1) (θ : Fin k → ι) (v : (Fin k → Fin n) → ℝ) :
     productSketchErr h sgn θ v =
@@ -362,7 +360,7 @@ theorem sum_hyperProj_dot_self {k n : ℕ} (S : Finset (Fin k)) (v : (Fin k → 
   refine Finset.sum_congr rfl fun d _ ↦ ?_
   simp only [projVecEquiv, Equiv.coe_fn_symm_mk, sq]
 
-/-! ### Definition 6 (`\label{def:similar pairs}`, `main.tex:643-655`): Similarity & dominance -/
+/-! ### Definition 6 (`main.tex:643-655`): Similarity & dominance -/
 
 /-- Pair similarity `(a, b) ~ (c, d)` (`main.tex:646`, Definition 6): for every coordinate `i`,
 the unordered pair `{a i, b i}` equals `{c i, d i}`. -/
@@ -538,7 +536,7 @@ private theorem sum_hammingDist_eq_sum_dominatedBy {α : Type*} [Fintype α] [De
     · rw [h1, h2]; exact (hdom i).ne
     · rw [h1, h2]; exact (hdom i).ne.symm
 
-/-- Final grouped representation of `Err` (`main.tex:653-655`, Eq. `\ref{eq:final_err}`). -/
+/-- Final grouped representation of `Err` (`main.tex:653-655`, Eq. (8)). -/
 theorem productSketchErr_eq_final {ι Y : Type*} {k n : ℕ} (h : ι → Fin n → Y)
     {sgn : Y → ℝ} (hsgn : ∀ y, sgn y ^ 2 = 1) (θ : Fin k → ι) (v : (Fin k → Fin n) → ℝ) :
     productSketchErr h sgn θ v =
@@ -560,13 +558,13 @@ theorem productSketchErr_eq_final {ι Y : Type*} {k n : ℕ} (h : ι → Fin n �
   have hsim : AreSimilarPairs ab.1 ab.2 cd.1 cd.2 := (Finset.mem_filter.mp hab).2
   rw [projHash_mul_eq_of_areSimilarPairs h sgn θ hdom hsim]
 
-/-! ### Lemma 3 (`\label{lem:vanish}`, `main.tex:668-675`) & Eq. `\ref{eq:simplified_var}` -/
+/-! ### Lemma 3 (`main.tex:668-675`) & Eq. (10) -/
 
 section GeneralVarianceProof
 
 variable {ι Y : Type*} [Fintype ι] [Fintype Y] [DecidableEq Y] {k n : ℕ}
 
-/-- **Lemma 3 (`\label{lem:vanish}`, `main.tex:668-675`)**: for any subsets `S, S' ⊆ [k]` and
+/-- **Lemma 3 (`main.tex:668-675`)**: for any subsets `S, S' ⊆ [k]` and
 dominated pairs `c ≺ d ∈ [n]^{|S|}`, `c' ≺ d' ∈ [n]^{|S'|}`, the expectation
 `𝔼[H_S(c) H_S(d) H_{S'}(c') H_{S'}(d')]` equals `1` if `⟨S, (c, d)⟩ = ⟨S', (c', d')⟩` and `0`
 otherwise. -/
@@ -656,7 +654,7 @@ theorem lemma_vanish {h : ι → Fin n → Y} {sgn : Y → ℝ}
     intro j _
     exact ⟨Iff.rfl, fun _ _ ↦ ⟨rfl, rfl⟩⟩
 
-/-- Direct restatement of Lemma 3 (`\label{lem:vanish}`, `main.tex:668-673`): the expectation lies
+/-- Direct restatement of Lemma 3 (`main.tex:668-673`): the expectation lies
 in `{0, 1}` and equals `1` iff `(S = S') ∧ HEq c c' ∧ HEq d d'`. -/
 theorem lemma_vanish_iff {h : ι → Fin n → Y} {sgn : Y → ℝ}
     (hh : IsKWiseIndependentHash 4 h) (hsgn : ∀ y, sgn y ^ 2 = 1) (hsgn₀ : 𝔼 y, sgn y = 0)
@@ -685,7 +683,7 @@ theorem lemma_vanish_iff {h : ι → Fin n → Y} {sgn : Y → ℝ}
       cases eq_of_heq hd
       exact hEq rfl
 
-/-- Diagonalized variance identity (`main.tex:678-680`, Eq. `\ref{eq:simplified_var}`):
+/-- Diagonalized variance identity (`main.tex:678-680`, Eq. (10)):
 `Var[Y] = ∑_{S ≠ ∅} ∑_{c ≺ d} (∑_{(a,b) ~ (c,d)} ⟨Υ_{S,a}(v), Υ_{S,b}(v)⟩)²`. -/
 theorem variance_productSketch_eq_sum {h : ι → Fin n → Y} {sgn : Y → ℝ}
     (hh : IsKWiseIndependentHash 4 h) (hsgn : ∀ y, sgn y ^ 2 = 1) (hsgn₀ : 𝔼 y, sgn y = 0)
@@ -737,7 +735,7 @@ theorem variance_productSketch_eq_sum {h : ι → Fin n → Y} {sgn : Y → ℝ}
   · intro hx'
     exact (hx' hx).elim
 
-/-! ### Cauchy–Schwarz chain and Lemma 2 (`\label{lem:main_lemma}`, `main.tex:686-703`) -/
+/-! ### Cauchy–Schwarz chain and Lemma 2 (`main.tex:686-703`) -/
 
 /-- **Sharp variance bound for the general-`k` product AMS sketch** (`main.tex:702`):
 `Var[Y] ≤ (3^k - 1) (𝔼[Y])²` for all `k, n : ℕ` and all `v ∈ ℝ^{[n]^k}`. -/
@@ -866,7 +864,7 @@ theorem variance_productSketch_le_three_pow_sub_one {h : ι → Fin n → Y} {sg
           sqL2Norm v ^ 2 := (Finset.sum_mul _ _ _).symm
     _ = ((3 : ℝ) ^ k - 1) * sqL2Norm v ^ 2 := by rw [hsum_pow]
 
-/-- **Lemma 2 (`\label{lem:main_lemma}`, `main.tex:512-513`, repaired `𝔼[Y] = ‖v‖²`)**:
+/-- **Lemma 2 (`main.tex:512-513`, repaired `𝔼[Y] = ‖v‖²`)**:
 for any `k, n : ℕ`, any vector `v ∈ ℝ^{[n]^k}`, and `k` independent 4-wise independent sign hash
 functions `h₁, …, h_k : [n] → {-1, 1}`, the product AMS sketch `Y = (∑_p v_p H(p))²` satisfies
 `𝔼[Y] = ‖v‖²` and `Var[Y] ≤ 3^k (𝔼[Y])²`. -/

@@ -22,18 +22,18 @@ public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 This module defines the mathematical objects of Barriuso, Monzón, Sánchez-Soto, and Costa,
 *Escherlike quasiperiodic heterostructures* (`arXiv:0807.2619v1`):
 
-* Electric field amplitude vectors (Eq. (1), `\label{Evec}`), transfer matrix action (Eq. (2),
-  `\label{M1}`), and lossless optical transfer matrices (Eq. (3), `\label{Mlossless}`).
+* Electric field amplitude vectors (Eq. (1)), transfer matrix action (Eq. (2)), and lossless
+  optical transfer matrices (Eq. (3)).
 * The group $\mathrm{SU}(1,1)$ of $2 \times 2$ complex unimodular pseudo-unitary matrices.
-* Field quotients (Eq. (4)) and the Möbius transfer function on $\mathbb{C}$ (Eq. (5),
-  `\label{accion}`), together with the open unit disk, unit circle, and exterior region.
+* Field quotients (Eq. (4)) and the Möbius transfer function on $\mathbb{C}$ (Eq. (5)), together
+  with the open unit disk, unit circle, and exterior region.
 * Fixed-point branches (Eq. (6)) and the trace classification of $\mathrm{SU}(1,1)$ actions into
   elliptic, hyperbolic, and parabolic transformations.
 * Euclidean and hyperbolic regular tessellation conditions $\{p, q\}$.
-* The explicit Fuchsian generators $\mathsf{A}$ and $\mathsf{B}$ (Eq. (7), `\label{mattrian}`) and
-  the vertices of the fundamental ideal equilateral triangle.
-* The recursive Farey dual-tree word rules (Table I, `\label{unica}`), the zig-zag path words
-  (Eq. (8), `\label{eq:1}`), and the alternating normal-form words (Eq. (9), `\label{eq:Antoine}`).
+* The explicit Fuchsian generators $\mathsf{A}$ and $\mathsf{B}$ (Eq. (7)) and the vertices of
+  the fundamental ideal equilateral triangle.
+* The recursive Farey dual-tree word rules (Table I), the zig-zag path words (Eq. (8)), and the
+  alternating normal-form words (Eq. (9)).
 * The ternary phase assignment, discrete Fourier transform (Eq. (10)), and structure factor.
 -/
 
@@ -64,8 +64,7 @@ lemma etaMatrix_def : etaMatrix = !![1, 0; 0, -1] := by rfl
 \beta^\ast & \alpha^\ast \end{pmatrix}$ of an $\mathrm{SU}(1,1)$ element with parameters
 $\alpha, \beta \in \mathbb{C}$.
 
-Source correspondence: `prlv1.tex:133–142`, Eq. (3) (`\label{Mlossless}`) and `prlv1.tex:163–168`,
-Eq. (5) (`\label{accion}`). -/
+Source correspondence: `prlv1.tex:133–142`, Eq. (3) and `prlv1.tex:163–168`, Eq. (5). -/
 noncomputable def su11Matrix (α β : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![α, β; star β, star α]
 
@@ -80,7 +79,7 @@ lemma su11Matrix_def (α β : ℂ) : su11Matrix α β = !![α, β; star β, star
 $\begin{pmatrix} \alpha & \beta \\ \beta^\ast & \alpha^\ast \end{pmatrix}$ with unit determinant
 $|\alpha|^2 - |\beta|^2 = 1$ (equivalently $M^\dagger \eta M = \eta$ and $\det M = 1$).
 
-Source correspondence: `prlv1.tex:133–147`, Eq. (3) (`\label{Mlossless}`). -/
+Source correspondence: `prlv1.tex:133–147`, Eq. (3). -/
 def IsSU11 (M : Matrix (Fin 2) (Fin 2) ℂ) : Prop :=
   M 1 0 = star (M 0 1) ∧ M 1 1 = star (M 0 0) ∧ M.det = 1
 
@@ -90,7 +89,7 @@ lemma isSU11_iff (M : Matrix (Fin 2) (Fin 2) ℂ) :
 /-- Two-component electric field vector $\mathbf{E} = (E^{(+)}, E^{(-)})^T$ of forward- and
 backward-traveling plane-wave amplitudes.
 
-Source correspondence: `prlv1.tex:114–123`, Eq. (1) (`\label{Evec}`). -/
+Source correspondence: `prlv1.tex:114–123`, Eq. (1). -/
 def electricFieldVec (ePlus eMinus : ℂ) : Fin 2 → ℂ :=
   ![ePlus, eMinus]
 
@@ -107,7 +106,7 @@ lemma electricFieldVec_def (ePlus eMinus : ℂ) :
 $\mathsf{M} = \begin{pmatrix} 1/T & R^\ast/T^\ast \\ R/T & 1/T^\ast \end{pmatrix}$ in terms of the
 complex reflection and transmission coefficients $R$ and $T$.
 
-Source correspondence: `prlv1.tex:133–142`, Eq. (3) (`\label{Mlossless}`). -/
+Source correspondence: `prlv1.tex:133–142`, Eq. (3). -/
 noncomputable def losslessTransferMatrix (R T : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![1 / T, star R / star T; R / T, 1 / star T]
 
@@ -144,7 +143,7 @@ lemma fieldQuotient_electricFieldVec (ePlus eMinus : ℂ) :
 \frac{\beta^\ast + \alpha^\ast z_s}{\alpha + \beta z_s}$ induced by a $2 \times 2$ transfer matrix
 $\mathsf{M}$.
 
-Source correspondence: `prlv1.tex:158–168`, Eq. (5) (`\label{accion}`). -/
+Source correspondence: `prlv1.tex:158–168`, Eq. (5). -/
 noncomputable def transferFun (M : Matrix (Fin 2) (Fin 2) ℂ) (z : ℂ) : ℂ :=
   (M 1 0 + M 1 1 * z) / (M 0 0 + M 0 1 * z)
 
@@ -295,7 +294,7 @@ def IsHyperbolicRegularTiling (p q : ℕ) : Prop :=
 $\mathsf{A} = \begin{pmatrix} 1 + i/\sqrt{3} & 1/\sqrt{3} \\ 1/\sqrt{3} & 1 - i/\sqrt{3}
 \end{pmatrix}$ fixing the vertex $-i$.
 
-Source correspondence: `prlv1.tex:262–271`, Eq. (7) (`\label{mattrian}`). -/
+Source correspondence: `prlv1.tex:262–271`, Eq. (7). -/
 noncomputable def matrixA : Matrix (Fin 2) (Fin 2) ℂ :=
   !![1 + Complex.I / (Real.sqrt 3 : ℂ), 1 / (Real.sqrt 3 : ℂ);
      1 / (Real.sqrt 3 : ℂ), 1 - Complex.I / (Real.sqrt 3 : ℂ)]
@@ -315,7 +314,7 @@ $\mathsf{B} = \begin{pmatrix} 2i/\sqrt{3} & -1/\sqrt{3} \\ -1/\sqrt{3} & -2i/\sq
 \end{pmatrix}$ fixing the midpoint $i(2 - \sqrt{3})$ of the upper edge of the fundamental
 triangle.
 
-Source correspondence: `prlv1.tex:273–280`, Eq. (7) (`\label{mattrian}`). -/
+Source correspondence: `prlv1.tex:273–280`, Eq. (7). -/
 noncomputable def matrixB : Matrix (Fin 2) (Fin 2) ℂ :=
   !![2 * Complex.I / (Real.sqrt 3 : ℂ), -1 / (Real.sqrt 3 : ℂ);
      -1 / (Real.sqrt 3 : ℂ), -2 * Complex.I / (Real.sqrt 3 : ℂ)]
@@ -506,7 +505,7 @@ lemma wordToMatrix_singleton (l : Letter) : wordToMatrix [l] = l.toMatrix := by
 /-- Orientation coloring of triangles in the hyperbolic tessellation:
 `red` (clockwise oriented from the barycenter) and `yellow` (counterclockwise oriented).
 
-Source correspondence: `prlv1.tex:309–310` and `prlv1.tex:345–350`, Table I (`\label{unica}`). -/
+Source correspondence: `prlv1.tex:309–310` and `prlv1.tex:345–350`, Table I. -/
 inductive TriangleColor : Type
   | red : TriangleColor
   | yellow : TriangleColor
@@ -525,7 +524,7 @@ def TriangleColor.flip : TriangleColor → TriangleColor
 /-- Recursive generator state $(\mathsf{A}_n, \mathsf{B}_n)$ of words at generation $n$ in Table I,
 together with the current triangle color.
 
-Source correspondence: `prlv1.tex:302–324` and `prlv1.tex:351–362`, Table I (`\label{unica}`). -/
+Source correspondence: `prlv1.tex:302–324` and `prlv1.tex:351–362`, Table I. -/
 @[ext]
 structure TableWordState where
   /-- Orientation coloring (`red` or `yellow`) of the current triangle. -/
@@ -554,7 +553,7 @@ lemma initTableWordState_def :
 /-- The partial transition word $\mathrm{Trans}$ in Table I for a given starting triangle color and
 crossed side $s \in \{0, 1, 2\}$.
 
-Source correspondence: `prlv1.tex:308–323`, Table I (`\label{unica}`), columns ``Trans''. -/
+Source correspondence: `prlv1.tex:308–323`, Table I, columns ``Trans''. -/
 @[expose]
 def tableTransWord (st : TableWordState) (side : Fin 3) : Word :=
   match st.color, side.val with
@@ -569,7 +568,7 @@ def tableTransWord (st : TableWordState) (side : Fin 3) : Word :=
 $(\mathsf{A}_{n+1}, \mathsf{B}_{n+1})$ (freely reduced in
 $\langle \mathsf{A}, \mathsf{B} \mid \mathsf{B}^2 = 1 \rangle$) and flipping the triangle color.
 
-Source correspondence: `prlv1.tex:308–323`, Table I (`\label{unica}`). -/
+Source correspondence: `prlv1.tex:308–323`, Table I. -/
 @[expose]
 def tableNextWordState (st : TableWordState) (side : Fin 3) : TableWordState :=
   match st.color, side.val with
@@ -595,7 +594,7 @@ def tableNextWordState (st : TableWordState) (side : Fin 3) : TableWordState :=
 /-- The side crossed at step $n$ along the zig-zag path in Fig. 2: periodic sequence
 $0, 1, 2, 0, 1, 2, \dots$.
 
-Source correspondence: `prlv1.tex:364–383`, Eq. (8) (`\label{eq:1}`) and Fig. 2. -/
+Source correspondence: `prlv1.tex:364–383`, Eq. (8) and Fig. 2. -/
 @[expose]
 def zigZagSide (n : ℕ) : Fin 3 :=
   ⟨n % 3, Nat.mod_lt n (by decide)⟩
@@ -612,7 +611,7 @@ def zigZagWordState : ℕ → TableWordState
 
 /-- The partial word transforming $z_n$ into $z_{n+1}$ along the zig-zag path of Fig. 2.
 
-Source correspondence: `prlv1.tex:368–383`, Eq. (8) (`\label{eq:1}`). -/
+Source correspondence: `prlv1.tex:368–383`, Eq. (8). -/
 @[expose]
 def zigZagStepWord (n : ℕ) : Word :=
   tableTransWord (zigZagWordState n) (zigZagSide n)
@@ -634,7 +633,7 @@ def zigZagTotalWord : ℕ → Word
 Fig. 2 in Möbius function-composition order $f_{\mathrm{Trans}_{n-1}} \circ \cdots \circ
 f_{\mathrm{Trans}_0}$.
 
-Source correspondence: `prlv1.tex:351–385`, Eq. (8) (`\label{eq:1}`) and Fig. 2. -/
+Source correspondence: `prlv1.tex:351–385`, Eq. (8) and Fig. 2. -/
 @[expose]
 def zigZagComposedWord : ℕ → Word
   | 0 => []
@@ -647,7 +646,7 @@ def zigZagComposedWord : ℕ → Word
 /-- Matrix-level state $(\mathsf{A}_n, \mathsf{B}_n)$ for Table I recursion in
 $\mathrm{SU}(1,1)$.
 
-Source correspondence: `prlv1.tex:308–323`, Table I (`\label{unica}`). -/
+Source correspondence: `prlv1.tex:308–323`, Table I. -/
 @[ext]
 structure TableMatrixState where
   /-- Orientation coloring (`red` or `yellow`) of the current triangle. -/
@@ -681,17 +680,17 @@ noncomputable def tableTransMatrix (st : TableMatrixState) (side : Fin 3) :
   | .yellow, _ => st.matA
 
 @[simp] lemma tableTransMatrix_red_zero (st : TableMatrixState) (hc : st.color = .red) :
-    tableTransMatrix st 0 = st.matB := by simp [tableTransMatrix, hc]
+    tableTransMatrix st 0 = st.matB := by rcases st with ⟨c, mA, mB⟩; cases hc; rfl
 @[simp] lemma tableTransMatrix_red_one (st : TableMatrixState) (hc : st.color = .red) :
-    tableTransMatrix st 1 = st.matA := by simp [tableTransMatrix, hc]
+    tableTransMatrix st 1 = st.matA := by rcases st with ⟨c, mA, mB⟩; cases hc; rfl
 @[simp] lemma tableTransMatrix_red_two (st : TableMatrixState) (hc : st.color = .red) :
-    tableTransMatrix st 2 = st.matA⁻¹ := by simp [tableTransMatrix, hc]
+    tableTransMatrix st 2 = st.matA⁻¹ := by rcases st with ⟨c, mA, mB⟩; cases hc; rfl
 @[simp] lemma tableTransMatrix_yellow_zero (st : TableMatrixState) (hc : st.color = .yellow) :
-    tableTransMatrix st 0 = st.matB := by simp [tableTransMatrix, hc]
+    tableTransMatrix st 0 = st.matB := by rcases st with ⟨c, mA, mB⟩; cases hc; rfl
 @[simp] lemma tableTransMatrix_yellow_one (st : TableMatrixState) (hc : st.color = .yellow) :
-    tableTransMatrix st 1 = st.matA⁻¹ := by simp [tableTransMatrix, hc]
+    tableTransMatrix st 1 = st.matA⁻¹ := by rcases st with ⟨c, mA, mB⟩; cases hc; rfl
 @[simp] lemma tableTransMatrix_yellow_two (st : TableMatrixState) (hc : st.color = .yellow) :
-    tableTransMatrix st 2 = st.matA := by simp [tableTransMatrix, hc]
+    tableTransMatrix st 2 = st.matA := by rcases st with ⟨c, mA, mB⟩; cases hc; rfl
 
 /-- Matrix-level recursive step of Table I updating $(\mathsf{A}_n, \mathsf{B}_n)$ to
 $(\mathsf{A}_{n+1}, \mathsf{B}_{n+1})$. -/
@@ -755,7 +754,7 @@ $\mathsf{M}(s, k_1, \ldots, k_r) = \mathsf{B}^{s_1} \mathsf{A}^{k_1} \mathsf{B} 
 \cdots \mathsf{B} \mathsf{A}^{k_r} \mathsf{B}^{s_2}$ with $s_1, s_2 \in \{0, 1\}$ (encoded as
 Booleans) and integer exponents $[k_1, \ldots, k_r]$.
 
-Source correspondence: `prlv1.tex:387–397`, Eq. (9) (`\label{eq:Antoine}`). -/
+Source correspondence: `prlv1.tex:387–397`, Eq. (9). -/
 noncomputable def antoineWordMatrix (s₁ s₂ : Bool) (ks : List ℤ) :
     Matrix (Fin 2) (Fin 2) ℂ :=
   (if s₁ then matrixB else 1) * antoineCoreMatrix ks * (if s₂ then matrixB else 1)

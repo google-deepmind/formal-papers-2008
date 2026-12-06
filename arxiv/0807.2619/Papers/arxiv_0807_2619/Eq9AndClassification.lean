@@ -158,7 +158,7 @@ theorem sum_normalizedStructureFactor_zigZagComposedWord_eight :
 /-! ## 2. Eq. (9) Normal-Form Group Characterization and Barycenter Uniqueness -/
 
 /-- Distributive negation on `SU11`, making `-1 : SU11` and `-M : SU11` well-typed. -/
-instance instHasDistribNegSU11 : HasDistribNeg SU11 where
+scoped instance instHasDistribNegSU11 : HasDistribNeg SU11 where
   neg M := ⟨-(M : SL(2, ℂ)), (mem_SU11_iff _).mpr ((mem_SU11_iff _).mp M.2).neg⟩
   neg_neg M := Subtype.ext (neg_neg (M : SL(2, ℂ)))
   neg_mul M₁ M₂ := Subtype.ext (neg_mul (M₁ : SL(2, ℂ)) (M₂ : SL(2, ℂ)))

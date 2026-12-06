@@ -1,0 +1,9 @@
+Build completed successfully (6480 jobs).
+duplicate-declarations: checked 5 local modules and 5650 dependency modules; no duplicate declarations.
+axioms: audited 671 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).
+axioms-used: ["propext","Classical.choice","Quot.sound","PaperLib.Computability.nies_ce_isLowForMartinLofRandom_cover"]
+[«arxiv-0812-1600»/Papers_arxiv_0812_1600:default] Axiom audit: 3598 declarations checked; axioms used: [_private.PaperLib.Computability.AlgorithmicRandomness.NiesBounding.0.PaperLib.Computability.nies_ce_isLowForMartinLofRandom_cover.megatheoremAx, Quot.sound, Classical.choice, propext]
+-- Linting passed for «arxiv-0812-1600»/Papers_arxiv_0812_1600:default.
+OK   /work/paper/formalization.yaml
+eligible for public
+{"paper_id": "formal-papers-2008/arxiv/0812.1600", "status": "fixed_ready", "resolved_issues": [], "summary": "Updated PaperLib@9207e598ef4a import and PaperLib.Computability namespace references across Defs.lean, Granularity.lean, OracleCovering.lean, and MainTheorem.lean; scoped paper-local Primcodable instances in ConfirmationMachine.lean; cleaned up README.md metadata and verification commands. Verified zero-warning lake build, runLinter pass, and kernel axiom audit, stamped canonical status.axioms into formalization.yaml, and cleared google-status.yaml for public release."}

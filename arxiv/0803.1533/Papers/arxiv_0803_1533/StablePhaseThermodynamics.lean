@@ -75,7 +75,8 @@ L. A. Glinka, *"Quantum gravity as the way from spacetime to space quantum state
   `Papers.arxiv_0803_1533.stableTemperature_eq_ki`,
   `Papers.arxiv_0803_1533.stableEnergyTempRatio_eq`,
   `Papers.arxiv_0803_1533.vacuumCount_of_onePointCorrelator`,
-  `Papers.arxiv_0803_1533.temperature_factor_three_counterexample`.
+  `Papers.arxiv_0803_1533.temperature_factor_three_counterexample`,
+  `Papers.arxiv_0803_1533.helmholtz_expanded_mismatch_witness`.
 - `Papers.arxiv_0803_1533.tendsto_stableInternalEnergy_atTop`,
   `Papers.arxiv_0803_1533.tendsto_stableTemperature_atTop`,
   `Papers.arxiv_0803_1533.tendsto_stableEnergyTempRatio_atTop`,
@@ -109,10 +110,12 @@ L. A. Glinka, *"Quantum gravity as the way from spacetime to space quantum state
 
 ## Source correspondence
 
-- `\label{oc1}` (`ed.tex`, Section 6.3) and `\label{int2}`, `\label{ts}` (`ed.tex`, Section
-  6.4): Sections 1
-  and 2 below.
-- `\label{entropy}` (`ed.tex`, Section 6.5): Sections 3 and 4 below.
+- Section 1, unnumbered `Conjecture` (`ed.tex:64-66`, motivating physical thesis realized by the
+  classical spacetime equipartition limit and condensate thermodynamics): Sections 2 and 4 below
+  (`tendsto_stableEnergyTempRatio_atTop`, `condensate_exact_values`).
+- eq. (249) (`ed.tex`, Section 6.3) and eqs. (254), (268) (`ed.tex`, Section 6.4):
+  Sections 1 and 2 below.
+- eq. (228) (`ed.tex`, Sections 6.2 and 6.5): Sections 3 and 4 below.
 
 ## Formalization Notes
 
@@ -121,24 +124,27 @@ L. A. Glinka, *"Quantum gravity as the way from spacetime to space quantum state
    trace ratio $\mathrm{tr}(D H) / \mathrm{tr}\,D$ yields
    $U_{\mathrm{exact}}(m_I, \xi) = m_I \frac{8\xi^2 + 8\xi + 1}{2(2\xi + 1)}
    (\sqrt{\xi} - \sqrt{\xi + 1})^2$ (`stableInternalEnergyExact_eq_ensemble_trace`), whereas
-   `\label{int2}` writes numerator $3\xi^2 + 3\xi + 1$ (`stableInternalEnergy`), which differs
+   eq. (254) writes numerator $3\xi^2 + 3\xi + 1$ (`stableInternalEnergy`), which differs
    from $U_{\mathrm{exact}}$ for every $m_I \neq 0$ (witnessed at $\xi = 0$, where
    $U(m_I, 0) = m_I \neq m_I / 2$, `stableInternalEnergy_ne_exact`).
-2. **Missing factor of $3$ in the denominator of the temperature formula (`ed.tex`, Section 6.4)**:
+2. **Missing factor of $3$ in temperature and expanded thermodynamic potentials (Section 6.4)**:
    Evaluating $T = \frac{2\xi + 1}{4\xi}(U - \mu N)$ from the paper's internal energy $U$,
    chemical potential $\mu$, and occupation number $N$ gives
    $T(\xi) = m_I \bigl[4\xi^2 + 4\xi + 1 - \frac{3\xi^2 + 3\xi + 1}{3\sqrt{\xi(\xi + 1)}}
    (2\xi + 1)\bigr] \frac{3(\sqrt{\xi} - \sqrt{\xi + 1})^2}{8\xi}$ (`stableTemperature`),
-   which agrees with the paper's energy–temperature ratio $U/T$ (`stableEnergyTempRatio_eq`),
-   the classical limit $\lim_{\xi \to \infty} T = \frac{3}{16} m_I$
-   (`tendsto_stableTemperature_atTop`), the equipartition degree count $f = 4$
-   (`tendsto_stableEnergyTempRatio_atTop`), and the condensate temperature
-   $T(1/2) \approx 0.30107\,m_I$. Omitting the factor of $3$ (`paperTemperatureWrong`) yields
-   a negative temperature at $\xi = \frac{1}{2}$ (`temperature_factor_three_counterexample`) and
-   asymptotic limit $-\frac{3}{16} m_I$.
+   which agrees with $U/T$ (`stableEnergyTempRatio_eq`), $\lim_{\xi \to \infty} T =
+   \frac{3}{16} m_I$ (`tendsto_stableTemperature_atTop`), $f = 4$
+   (`tendsto_stableEnergyTempRatio_atTop`), and $T(1/2) \approx 0.30107\,m_I$; omitting $3$
+   (`paperTemperatureWrong`) yields $T(1/2) < 0$
+   (`temperature_factor_three_counterexample`). The expanded formulas for $PV$, $TS$, $F$, $G$,
+   and $H$ (`ed.tex:1207-1228`) also omit this factor of $3$, and `ed.tex:1216-1217` ($F$) and
+   `ed.tex:1221-1222` ($G$) misplace $\frac{3\xi^2+3\xi+1}{2\xi+1}$ inside the second term rather
+   than outside the braces (`helmholtz_expanded_mismatch_witness`). Thus `stablePV`, `stableTS`,
+   `stableHelmholtz`, `stableGibbs`, and `stableEnthalpy` formalize the defining relations
+   (`ed.tex:1045, 1053, 1057, 1061`) using the repaired `stableTemperature`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_0803_1533
 
@@ -146,7 +152,7 @@ namespace Papers.arxiv_0803_1533
 
 /-- Mean occupation number $N(\xi) = \frac{1}{2\xi + 1}$ of the Bose gas of space quantum
 states. -/
-noncomputable def stableOccupation (ξ : ℝ) : ℝ :=
+@[expose] noncomputable def stableOccupation (ξ : ℝ) : ℝ :=
   1 / (2 * ξ + 1)
 
 theorem stableOccupation_def (ξ : ℝ) :
@@ -162,7 +168,7 @@ theorem stableOccupation_apply (ξ : ℝ) :
 m_I \frac{8\xi^2 + 8\xi + 1}{2(2\xi + 1)}(\sqrt{\xi} - \sqrt{\xi + 1})^2$ obtained by
 substituting $m_- = m_I(\sqrt{\xi} - \sqrt{\xi + 1})^2$ and $|v|^2 = \xi$ into
 $\mathrm{tr}(D H) / \mathrm{tr}\,D$. -/
-noncomputable def stableInternalEnergyExact (mI ξ : ℝ) : ℝ :=
+@[expose] noncomputable def stableInternalEnergyExact (mI ξ : ℝ) : ℝ :=
   mI * ((8 * ξ ^ 2 + 8 * ξ + 1) / (2 * (2 * ξ + 1))) * (Real.sqrt ξ - Real.sqrt (ξ + 1)) ^ 2
 
 theorem stableInternalEnergyExact_def (mI ξ : ℝ) :
@@ -173,7 +179,7 @@ theorem stableInternalEnergyExact_def (mI ξ : ℝ) :
 
 /-- Internal energy $U(m_I, \xi) = m_I \frac{3\xi^2 + 3\xi + 1}{2\xi + 1}
 (\sqrt{\xi} - \sqrt{\xi + 1})^2$ in the classically stable phase. -/
-noncomputable def stableInternalEnergy (mI ξ : ℝ) : ℝ :=
+@[expose] noncomputable def stableInternalEnergy (mI ξ : ℝ) : ℝ :=
   mI * ((3 * ξ ^ 2 + 3 * ξ + 1) / (2 * ξ + 1)) * (Real.sqrt ξ - Real.sqrt (ξ + 1)) ^ 2
 
 theorem stableInternalEnergy_def (mI ξ : ℝ) :
@@ -213,7 +219,7 @@ theorem stableInternalEnergy_ne_exact {mI : ℝ} (hmI : mI ≠ 0) :
 
 /-- Chemical potential $\mu(m_I, \xi) = \frac{dU}{d\xi}\frac{d\xi}{dN}$ in the classically
 stable phase. -/
-noncomputable def stableChemPotential (mI ξ : ℝ) : ℝ :=
+@[expose] noncomputable def stableChemPotential (mI ξ : ℝ) : ℝ :=
   -mI * (3 * ξ ^ 2 + 3 * ξ + 1 / 2 -
     ((3 * ξ ^ 2 + 3 * ξ + 1) / (2 * Real.sqrt (ξ * (ξ + 1)))) * (2 * ξ + 1)) *
     (Real.sqrt ξ - Real.sqrt (ξ + 1)) ^ 2
@@ -227,7 +233,7 @@ theorem stableChemPotential_def (mI ξ : ℝ) :
 
 /-- Repaired temperature $T(m_I, \xi) = \frac{2\xi + 1}{4\xi}(U - \mu N)$ in the classically
 stable phase (restoring the factor of $3$ in the denominator $3\sqrt{\xi(\xi + 1)}$). -/
-noncomputable def stableTemperature (mI ξ : ℝ) : ℝ :=
+@[expose] noncomputable def stableTemperature (mI ξ : ℝ) : ℝ :=
   mI * (4 * ξ ^ 2 + 4 * ξ + 1 -
     ((3 * ξ ^ 2 + 3 * ξ + 1) / (3 * Real.sqrt (ξ * (ξ + 1)))) * (2 * ξ + 1)) *
     (3 * (Real.sqrt ξ - Real.sqrt (ξ + 1)) ^ 2 / (8 * ξ))
@@ -241,7 +247,7 @@ theorem stableTemperature_def (mI ξ : ℝ) :
 
 /-- Unrepaired temperature formula omitting the factor of $3$ in the denominator of
 $\frac{3\xi^2 + 3\xi + 1}{\sqrt{\xi(\xi + 1)}}$. -/
-noncomputable def paperTemperatureWrong (mI ξ : ℝ) : ℝ :=
+@[expose] noncomputable def paperTemperatureWrong (mI ξ : ℝ) : ℝ :=
   mI * (4 * ξ ^ 2 + 4 * ξ + 1 -
     ((3 * ξ ^ 2 + 3 * ξ + 1) / Real.sqrt (ξ * (ξ + 1))) * (2 * ξ + 1)) *
     (3 * (Real.sqrt ξ - Real.sqrt (ξ + 1)) ^ 2 / (8 * ξ))
@@ -253,26 +259,26 @@ theorem paperTemperatureWrong_def (mI ξ : ℝ) :
         (3 * (Real.sqrt ξ - Real.sqrt (ξ + 1)) ^ 2 / (8 * ξ)) :=
   rfl
 
-/-- Pressure–volume product $P V(m_I, \xi) = T(m_I, \xi) \ln\frac{2\xi + 2}{2\xi + 1}$ in the
-classically stable phase. -/
-noncomputable def stablePV (mI ξ : ℝ) : ℝ :=
+/-- Pressure–volume product $P V(m_I, \xi) = T(m_I, \xi) \ln\frac{2\xi + 2}{2\xi + 1}$ from the
+defining equation of state (`ed.tex:1045`) with repaired `stableTemperature`. -/
+@[expose] noncomputable def stablePV (mI ξ : ℝ) : ℝ :=
   stableTemperature mI ξ * Real.log ((2 * ξ + 2) / (2 * ξ + 1))
 
 theorem stablePV_def (mI ξ : ℝ) :
     stablePV mI ξ = stableTemperature mI ξ * Real.log ((2 * ξ + 2) / (2 * ξ + 1)) :=
   rfl
 
-/-- Heat product $T S(m_I, \xi) = T(m_I, \xi) S(\xi)$ in the classically stable phase. -/
-noncomputable def stableTS (mI ξ : ℝ) : ℝ :=
+/-- Heat product $T S(m_I, \xi) = T(m_I, \xi) S(\xi)$ with repaired `stableTemperature`. -/
+@[expose] noncomputable def stableTS (mI ξ : ℝ) : ℝ :=
   stableTemperature mI ξ * sqsEntropy ξ
 
 theorem stableTS_def (mI ξ : ℝ) :
     stableTS mI ξ = stableTemperature mI ξ * sqsEntropy ξ :=
   rfl
 
-/-- Helmholtz free energy $F(m_I, \xi) = U(m_I, \xi) - T(m_I, \xi) S(\xi)$ in the classically
-stable phase. -/
-noncomputable def stableHelmholtz (mI ξ : ℝ) : ℝ :=
+/-- Helmholtz free energy $F(m_I, \xi) = U - T S$ from the defining relation (`ed.tex:1053`)
+with repaired `stableTemperature`. -/
+@[expose] noncomputable def stableHelmholtz (mI ξ : ℝ) : ℝ :=
   helmholtzFreeEnergy (stableInternalEnergy mI ξ) (stableTemperature mI ξ) (sqsEntropy ξ)
 
 theorem stableHelmholtz_def (mI ξ : ℝ) :
@@ -280,9 +286,9 @@ theorem stableHelmholtz_def (mI ξ : ℝ) :
       helmholtzFreeEnergy (stableInternalEnergy mI ξ) (stableTemperature mI ξ) (sqsEntropy ξ) :=
   rfl
 
-/-- Gibbs free energy $G(m_I, \xi) = U(m_I, \xi) - T(m_I, \xi) S(\xi) + P V(m_I, \xi)$ in the
-classically stable phase. -/
-noncomputable def stableGibbs (mI ξ : ℝ) : ℝ :=
+/-- Gibbs free energy $G(m_I, \xi) = U - T S + P V$ from the defining relation (`ed.tex:1057`)
+with repaired `stableTemperature`. -/
+@[expose] noncomputable def stableGibbs (mI ξ : ℝ) : ℝ :=
   gibbsFreeEnergy (stableInternalEnergy mI ξ) (stableTemperature mI ξ) (sqsEntropy ξ)
     (stablePV mI ξ)
 
@@ -292,8 +298,9 @@ theorem stableGibbs_def (mI ξ : ℝ) :
         (stablePV mI ξ) :=
   rfl
 
-/-- Enthalpy $H(m_I, \xi) = U(m_I, \xi) + P V(m_I, \xi)$ in the classically stable phase. -/
-noncomputable def stableEnthalpy (mI ξ : ℝ) : ℝ :=
+/-- Enthalpy $H(m_I, \xi) = U + P V$ from the defining relation (`ed.tex:1061`) with repaired
+`stableTemperature`. -/
+@[expose] noncomputable def stableEnthalpy (mI ξ : ℝ) : ℝ :=
   enthalpy (stableInternalEnergy mI ξ) (stablePV mI ξ)
 
 theorem stableEnthalpy_def (mI ξ : ℝ) :
@@ -425,9 +432,10 @@ theorem stableTemperature_eq_ki (mI : ℝ) {ξ : ℝ} (hξ : 0 < ξ) :
   field_simp
   ring
 
-/-- Exact energy–temperature quotient $\frac{U(m_I, \xi)}{T(m_I, \xi)}$ for $\xi > 0$ and
-$m_I \neq 0$. -/
-theorem stableEnergyTempRatio_eq {mI ξ : ℝ} (hmI : mI ≠ 0) (hξ : 0 < ξ) :
+/-- Exact energy–temperature quotient $\frac{U(m_I, \xi)}{T(m_I, \xi)}$ for $\xi > 0$,
+$m_I \neq 0$, and $T(m_I, \xi) \neq 0$. -/
+theorem stableEnergyTempRatio_eq {mI ξ : ℝ} (hmI : mI ≠ 0) (hξ : 0 < ξ)
+    (hT : stableTemperature mI ξ ≠ 0) :
     stableInternalEnergy mI ξ / stableTemperature mI ξ =
       ((8 / 3 : ℝ) * (ξ / (2 * ξ + 1))) /
         ((4 * ξ ^ 2 + 4 * ξ + 1) / (3 * ξ ^ 2 + 3 * ξ + 1) -
@@ -440,6 +448,11 @@ theorem stableEnergyTempRatio_eq {mI ξ : ℝ} (hmI : mI ≠ 0) (hξ : 0 < ξ) :
   have hsub_ne : Real.sqrt ξ - Real.sqrt (ξ + 1) ≠ 0 := by
     have hlt : Real.sqrt ξ < Real.sqrt (ξ + 1) := Real.sqrt_lt_sqrt hξ.le (by linarith)
     linarith
+  have hfac_ne : 4 * ξ ^ 2 + 4 * ξ + 1 -
+      ((3 * ξ ^ 2 + 3 * ξ + 1) / (3 * Real.sqrt (ξ * (ξ + 1)))) * (2 * ξ + 1) ≠ 0 := by
+    intro h0
+    apply hT
+    rw [stableTemperature_def, h0, mul_zero, zero_mul]
   rw [stableInternalEnergy_def, stableTemperature_def]
   field_simp
 
@@ -526,6 +539,29 @@ theorem temperature_factor_three_counterexample :
     have hfac : 0 < 3 * (Real.sqrt (1 / 2 : ℝ) - Real.sqrt (3 / 2 : ℝ)) ^ 2 / (8 * (1 / 2)) := by
       positivity
     nlinarith
+
+/-- Witness at $(m_I, \xi) = (1, \frac{1}{2})$ showing that the expanded Helmholtz expression in
+`ed.tex:1216-1217` (even after restoring the missing factor of $3$ in the denominator) disagrees
+with `stableHelmholtz 1 (1 / 2) = U - T S`, because $\frac{3\xi^2 + 3\xi + 1}{2\xi + 1}$ is
+misplaced inside the second term rather than factored outside the braces. -/
+theorem helmholtz_expanded_mismatch_witness :
+    (1 + 3 * ((2 * (1 / 2 : ℝ) + 1) / (8 * (1 / 2)) * Real.log (2 * (1 / 2) + 1) -
+        ((1 / 2 : ℝ) + 1) / (2 * (1 / 2) + 1)) *
+      ((3 * (1 / 2 : ℝ) ^ 2 + 3 * (1 / 2) + 1) / (2 * (1 / 2) + 1)) *
+      ((4 * (1 / 2 : ℝ) ^ 2 + 4 * (1 / 2) + 1) / (3 * (1 / 2 : ℝ) ^ 2 + 3 * (1 / 2) + 1) -
+        (2 * (1 / 2 : ℝ) + 1) / (3 * Real.sqrt ((1 / 2 : ℝ) * (1 / 2 + 1))))) *
+      (Real.sqrt (1 / 2 : ℝ) - Real.sqrt (1 / 2 + 1)) ^ 2 ≠
+      stableHelmholtz 1 (1 / 2) := by
+  have hsub_pos : 0 < (Real.sqrt (1 / 2 : ℝ) - Real.sqrt (1 / 2 + 1)) ^ 2 := by
+    have hlt : Real.sqrt (1 / 2 : ℝ) < Real.sqrt (1 / 2 + 1) :=
+      Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+    exact sq_pos_of_ne_zero (sub_ne_zero.mpr hlt.ne)
+  rw [stableHelmholtz_def, helmholtzFreeEnergy_def, stableInternalEnergy_def,
+    stableTemperature_def, sqsEntropy_def]
+  intro hEq
+  have hdiff : (5 / 8 : ℝ) * (Real.sqrt (1 / 2 : ℝ) - Real.sqrt (1 / 2 + 1)) ^ 2 = 0 := by
+    linear_combination -hEq
+  exact (mul_ne_zero (by norm_num) hsub_pos.ne') hdiff
 
 /-! ### Section 2: Classical Equilibrium Asymptotics (`ξ → ∞`) and Equipartition -/
 
@@ -704,7 +740,7 @@ theorem tendsto_stableTemperature_atTop (mI : ℝ) :
 
 /-- Classical equipartition limit $\lim_{\xi \to \infty} \frac{U(m_I, \xi)}{T(m_I, \xi)} = 2 =
 \frac{f}{2}$ for $m_I \neq 0$, corresponding to $f = 4$ classical spacetime degrees of
-freedom. -/
+freedom (realizing the Section 1 physical thesis `Conjecture` at `ed.tex:64-66`). -/
 theorem tendsto_stableEnergyTempRatio_atTop {mI : ℝ} (hmI : mI ≠ 0) :
     Filter.Tendsto (fun ξ : ℝ ↦ stableInternalEnergy mI ξ / stableTemperature mI ξ)
       Filter.atTop (nhds (4 / 2 : ℝ)) := by
@@ -1181,7 +1217,8 @@ theorem sqsEntropy_lt_condensate {ξ : ℝ} (hξ : 0 ≤ ξ) (hne : ξ ≠ 1 / 2
   · exact sqsEntropy_strictMonoOn_Icc ⟨hξ, hlt.le⟩ ⟨by norm_num, le_rfl⟩ hlt
   · exact sqsEntropy_strictAntiOn_Ici le_rfl hgt.le hgt
 
-/-- Exact thermodynamic characterization of the Bose condensate state at $\xi = \frac{1}{2}$:
+/-- Exact thermodynamic characterization of the Bose condensate state at $\xi = \frac{1}{2}$
+(Section 6.5, realizing the Section 1 physical thesis `Conjecture` at `ed.tex:64-66`):
 mean occupation number $N = \frac{1}{2}$, condensate mass $m_{\mathrm{cond}} = m_I (2 - \sqrt{3})$,
 entropy $S = \frac{3}{2} - \ln 2$, equation-of-state ratio $\frac{PV}{T} = \ln\frac{3}{2}$,
 internal energy $U = \frac{13}{8}(2 - \sqrt{3})\,m_I$, chemical potential

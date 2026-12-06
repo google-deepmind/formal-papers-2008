@@ -29,8 +29,8 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Formalization of Sections 4.1, 4.2, and 4.3 (through the correlator representations of the
 monodromy and second-quantization matrices) of L. A. Glinka, *"Quantum gravity as the way from
-spacetime to space quantum states thermodynamics"* (`arXiv:0803.1533v1`), proved in Lean with
-standard axioms.
+spacetime to space quantum states thermodynamics"* (`arXiv:0803.1533v1`), proved under standard
+Lean axioms.
 
 ## Main declarations
 
@@ -62,47 +62,47 @@ standard axioms.
 
 ## Source correspondence
 
-- `\label{red}`–`\label{ham2}` (eqs. (270)–(310)): Section 1 below.
-- `\label{c1}`–`\label{qfth}` (eqs. (323)–(393)): Section 2 below.
-- `\label{lgb}`–`\label{field}` (eqs. (408)–(479)): Section 3 below.
-- `\label{gencor}`–`\label{sqxm1}` (eqs. (481)–(578)): Section 4 below.
+- eqs. (56)–(65) (`ed.tex:269-310`): Section 1 below.
+- eqs. (68)–(83) (`ed.tex:322-393`): Section 2 below.
+- eqs. (87)–(100) (`ed.tex:413-470`): Section 3 below.
+- eqs. (108)–(129) (`ed.tex:491-578`): Section 4 below.
 
 ## Formalization Notes
 
-1. **Mass matrix positivity/Hermiticity (`\label{masmat}`, eq. (283))**: The source states that
+1. **Mass matrix positivity/Hermiticity (eq. (59))**: The source states that
    `M^μ_ν = [[0, -1], [-m^2, 0]] ≥ 0` is positively defined. In fact, `massMatrix2 mSq` is
    Hermitian if and only if `mSq = 1` (`massMatrix2_isHermitian_iff`,
    `massMatrix2_not_hermitian`), and even when `mSq = 1` it has eigenvalues `±1` (quadratic form
    `-2` on `(1, 1)`), so `¬ (massMatrix2 mSq).PosSemidef` for every `mSq : ℝ`
    (`massMatrix2_not_posSemidef`).
-2. **Bogoliubov ODE sign (`\label{bcof}`, eq. (418))**: Differentiating `B'(h) = U(h) B(h) = 0`
-   gives `U'(h) = -U(h) A(h)`, whereas eq. (418) sets `(u', v')^T = A(h) (u, v)^T`. Moreover,
+2. **Bogoliubov ODE sign (eq. (88))**: Differentiating `B'(h) = U(h) B(h) = 0`
+   gives `U'(h) = -U(h) A(h)`, whereas eq. (88) sets `(u', v')^T = A(h) (u, v)^T`. Moreover,
    the superfluid ansatz `(u, v) = (e^{iθ} cosh φ, e^{iθ} sinh φ)` satisfies
    `(u', v')^T = [[i θ', φ'], [φ', i θ']] (u, v)^T` (`hasDerivAt_bogoliubovVec`), which cannot
    equal `A(h) (u, v)^T` whenever `m(h) ≠ 0` and `φ(h) ≠ 0`
    (`bogoliubovAnsatz_ne_dynamicalBasisMatrix`).
-3. **Field operator normalization factor (`\label{field}`, eq. (469))**: Computing the matrix
+3. **Field operator normalization factor (eq. (100))**: Computing the matrix
    product `Q(m) G(m, m_I, θ)` (`secondQuantMatrix_mul_monodromyMatrix`) yields `(0, 0)` and
    `(0, 1)` entries `(1 / √(2 m_I)) √(m_I^2 / m^2) e^{∓iθ}`, which is `2` times the coefficient
-   `(1 / (2 √(2 m_I))) √(m_I^2 / m^2) e^{∓iθ}` written in eq. (469)
+   `(1 / (2 √(2 m_I))) √(m_I^2 / m^2) e^{∓iθ}` written in eq. (100)
    (`fieldOperator_factor_discrepancy`).
-4. **Multi-quantum Fock correlator `n!` factor (eqs. (482), (507), (511)–(513), (517))**:
+4. **Multi-quantum Fock correlator `n!` factor (eqs. (104), (114)–(116))**:
    Because `[G_I, G_I^†] = 1 ≠ 0`, `G_I^n (G_I^†)^n ≠ (G_I G_I^†)^n` for `n ≥ 2`. On any Fock
    vacuum state, `⟨0 | G_I^n (G_I^†)^n | 0⟩ = n! ⟨0 | 0⟩`
-   (`fockVacuum_annihilator_pow_mul_creator_pow`), whereas eqs. (511)–(513) omit `n!` (disproved
+   (`fockVacuum_annihilator_pow_mul_creator_pow`), whereas eq. (115) omits `n!` (disproved
    at `n = 2` on `polyFockVacuumState` in `fock_n2_correlator_counterexample`). Consequently,
-   eq. (507) requires a factor of `n!` (`spaceQuantumCorrelator_multi_diag`),
-   eq. (482) fails for `n = 2` (`fieldOperator_sq_vacuum_discrepancy`), and in eq. (517) the
+   eq. (114) requires a factor of `n!` (`spaceQuantumCorrelator_multi_diag`),
+   eq. (104) fails for `n = 2` (`fieldOperator_sq_vacuum_discrepancy`), and in eq. (116) the
    factor `⟨0 | 0⟩^((n'+n)/2)` divides the right-hand side rather than the left-hand side.
-5. **Swapped diagonal coefficients in quadratic Hamiltonian forms (eqs. (309), (345), (353))**:
+5. **Swapped diagonal coefficients in quadratic Hamiltonian forms (eqs. (65), (74), (76))**:
    With `Φ = (Ψ, Π_Ψ)^T`, the quadratic form `α Ψ^2 + δ Π_Ψ^2 + γ Π_Ψ Ψ + β Ψ Π_Ψ` equals
    `(Π_Ψ^2 + m^2 Ψ^2) / 2 + C [Π_Ψ, Ψ]` when `α = m^2 / 2` and `δ = 1 / 2`
-   (`classicalHamiltonian_eq_quadForm`, `algQuadForm_offDiagHamiltonian`), whereas eqs. (309),
-   (345), and (353) swap the diagonal entries to `α = 1 / 2, δ = m^2 / 2`, which disagrees
+   (`classicalHamiltonian_eq_quadForm`, `algQuadForm_offDiagHamiltonian`), whereas eqs. (65),
+   (74), and (76) swap the diagonal entries to `α = 1 / 2, δ = m^2 / 2`, which disagrees
    whenever `m^2 ≠ 1` (`classicalQuadForm_paper_ne`, `paperOffDiagHamiltonianMatrix_ne`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_0803_1533
 
@@ -112,7 +112,7 @@ open scoped Matrix ComplexOrder Matrix.Norms.Elementwise
 
 /-- First-order evolution matrix `[[0, 1], [-m^2, 0]]` for the one-dimensional Klein–Gordon
 system. -/
-def firstOrderEvolutionMatrix (mSq : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] def firstOrderEvolutionMatrix (mSq : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   Matrix.of ![![0, 1], ![-mSq, 0]]
 
 theorem firstOrderEvolutionMatrix_def (mSq : ℝ) :
@@ -152,7 +152,7 @@ theorem firstOrderSystem_iff_matrix_mulVec (ψ π mSq : ℝ → ℝ) (h : ℝ) :
     exact ⟨by simpa using hPi 0, by simpa [neg_mul] using hPi 1⟩
 
 /-- Degenerate `2 × 2` Clifford matrices `Γ^0 = -i I_2` and `Γ^1 = 0`. -/
-def cliffordGamma (μ : Fin 2) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] def cliffordGamma (μ : Fin 2) : Matrix (Fin 2) (Fin 2) ℂ :=
   if μ = 0 then -Complex.I • (1 : Matrix (Fin 2) (Fin 2) ℂ) else 0
 
 theorem cliffordGamma_def (μ : Fin 2) :
@@ -165,7 +165,7 @@ theorem cliffordGamma_def (μ : Fin 2) :
     cliffordGamma 1 = (0 : Matrix (Fin 2) (Fin 2) ℂ) := rfl
 
 /-- Degenerate `(1 + 1)`-dimensional metric tensor `η^{μν} = diag(-1, 0)`. -/
-def degenerateMinkowski2 : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] def degenerateMinkowski2 : Matrix (Fin 2) (Fin 2) ℝ :=
   Matrix.of ![![-1, 0], ![0, 0]]
 
 theorem degenerateMinkowski2_def :
@@ -185,7 +185,7 @@ theorem cliffordGamma_anticomm (μ ν : Fin 2) :
   · simp
 
 /-- Effective `2 × 2` mass matrix `M^μ_ν = [[0, -1], [-m^2, 0]]` in the Dirac-type formulation. -/
-def massMatrix2 (mSq : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] def massMatrix2 (mSq : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   Matrix.of ![![0, -1], ![-(mSq : ℂ), 0]]
 
 theorem massMatrix2_def (mSq : ℝ) :
@@ -238,14 +238,14 @@ theorem massMatrix2_not_posSemidef (mSq : ℝ) :
   linarith
 
 /-- Classical field Hamiltonian `H = (Π_Ψ^2 + m^2 Ψ^2) / 2`. -/
-noncomputable def classicalHamiltonian (mSq ψ π : ℝ) : ℝ :=
+@[expose] noncomputable def classicalHamiltonian (mSq ψ π : ℝ) : ℝ :=
   (π ^ 2 + mSq * ψ ^ 2) / 2
 
 theorem classicalHamiltonian_def (mSq ψ π : ℝ) :
     classicalHamiltonian mSq ψ π = (π ^ 2 + mSq * ψ ^ 2) / 2 := rfl
 
 /-- General classical `2 × 2` quadratic Hamiltonian form `[ψ, π] [[α, β], [γ, δ]] [ψ, π]^T`. -/
-def classicalQuadForm (α β γ δ ψ π : ℝ) : ℝ :=
+@[expose] def classicalQuadForm (α β γ δ ψ π : ℝ) : ℝ :=
   (Matrix.vecMul ![ψ, π] (Matrix.of ![![α, β], ![γ, δ]])) ⬝ᵥ ![ψ, π]
 
 theorem classicalQuadForm_def (α β γ δ ψ π : ℝ) :
@@ -277,7 +277,7 @@ theorem classicalQuadForm_paper_ne {mSq : ℝ} (hm : mSq ≠ 1) :
 /-! ### Section 2: Second Quantization, CCR & Dynamical Basis Evolution -/
 
 /-- Second-quantization transformation matrix `Q(m)` mapping `(G, G^†)^T` to `(Ψ, Π_Ψ)^T`. -/
-noncomputable def secondQuantMatrix (m : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] noncomputable def secondQuantMatrix (m : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   Matrix.of
     ![![((1 / Real.sqrt (2 * |m|) : ℝ) : ℂ), ((1 / Real.sqrt (2 * |m|) : ℝ) : ℂ)],
       ![-Complex.I * Real.sqrt (|m| / 2), Complex.I * Real.sqrt (|m| / 2)]]
@@ -294,7 +294,7 @@ theorem secondQuantMatrix_def (m : ℝ) :
         ![-Complex.I * Real.sqrt (|m| / 2), Complex.I * Real.sqrt (|m| / 2)]] i j := rfl
 
 /-- Inverse second-quantization matrix `Q(m)^{-1}` mapping `(Ψ, Π_Ψ)^T` to `(G, G^†)^T`. -/
-noncomputable def secondQuantMatrixInv (m : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] noncomputable def secondQuantMatrixInv (m : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   Matrix.of
     ![![(Real.sqrt (|m| / 2) : ℂ), Complex.I * ((1 / Real.sqrt (2 * |m|) : ℝ) : ℂ)],
       ![(Real.sqrt (|m| / 2) : ℂ), -Complex.I * ((1 / Real.sqrt (2 * |m|) : ℝ) : ℂ)]]
@@ -374,14 +374,16 @@ theorem secondQuantMatrix_det {m : ℝ} (hm : m ≠ 0) :
   linear_combination 2 * Complex.I * hba
 
 /-- Second-quantized field operator `Ψ = (1 / √(2|m|)) (g + g^†)` in an associative `ℂ`-algebra. -/
-noncomputable def quantField {A : Type*} [Ring A] [Algebra ℂ A] (m : ℝ) (g gDag : A) : A :=
+@[expose] noncomputable def quantField {A : Type*} [Ring A] [Algebra ℂ A]
+    (m : ℝ) (g gDag : A) : A :=
   ((1 / Real.sqrt (2 * |m|) : ℝ) : ℂ) • (g + gDag)
 
 theorem quantField_def {A : Type*} [Ring A] [Algebra ℂ A] (m : ℝ) (g gDag : A) :
     quantField m g gDag = ((1 / Real.sqrt (2 * |m|) : ℝ) : ℂ) • (g + gDag) := rfl
 
 /-- Second-quantized conjugate momentum operator `Π_Ψ = -i √(|m|/2) (g - g^†)`. -/
-noncomputable def quantMomentum {A : Type*} [Ring A] [Algebra ℂ A] (m : ℝ) (g gDag : A) : A :=
+@[expose] noncomputable def quantMomentum {A : Type*} [Ring A] [Algebra ℂ A]
+    (m : ℝ) (g gDag : A) : A :=
   (-Complex.I * Real.sqrt (|m| / 2)) • (g - gDag)
 
 theorem quantMomentum_def {A : Type*} [Ring A] [Algebra ℂ A] (m : ℝ) (g gDag : A) :
@@ -447,7 +449,8 @@ theorem quantHamiltonian_eq {A : Type*} [Ring A] [Algebra ℂ A] {m : ℝ} (hm :
 
 /-- Noncommutative `2 × 2` quadratic form `M_{00} x^2 + M_{01} xy + M_{10} yx + M_{11} y^2` in an
 associative `ℂ`-algebra. -/
-def algQuadForm {A : Type*} [Ring A] [Algebra ℂ A] (M : Matrix (Fin 2) (Fin 2) ℂ) (x y : A) : A :=
+@[expose] def algQuadForm {A : Type*} [Ring A] [Algebra ℂ A]
+    (M : Matrix (Fin 2) (Fin 2) ℂ) (x y : A) : A :=
   M 0 0 • (x * x) + M 0 1 • (x * y) + M 1 0 • (y * x) + M 1 1 • (y * y)
 
 theorem algQuadForm_def {A : Type*} [Ring A] [Algebra ℂ A]
@@ -456,7 +459,7 @@ theorem algQuadForm_def {A : Type*} [Ring A] [Algebra ℂ A]
 
 /-- General off-diagonal quantum Hamiltonian matrix `[[m^2/2, -C], [C, 1/2]]` reproducing
 `(1/2)(Π_Ψ^2 + m^2 Ψ^2) + C [Π_Ψ, Ψ]`. -/
-noncomputable def offDiagHamiltonianMatrix (m : ℝ) (C : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] noncomputable def offDiagHamiltonianMatrix (m : ℝ) (C : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   Matrix.of ![![((m ^ 2 / 2 : ℝ) : ℂ), -C], ![C, (1 / 2 : ℂ)]]
 
 theorem offDiagHamiltonianMatrix_def (m : ℝ) (C : ℂ) :
@@ -502,7 +505,7 @@ theorem paperOffDiagHamiltonianMatrix_ne {m : ℝ} (hm : m ^ 2 ≠ 1) (C : ℂ) 
 
 /-- Derivative matrix of `t ↦ secondQuantMatrixInv (m t)` at `h` when `0 < m h` and
 `HasDerivAt m dm h`. -/
-noncomputable def secondQuantMatrixInvDeriv (m dm : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] noncomputable def secondQuantMatrixInvDeriv (m dm : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   Matrix.of
     ![![((dm / (2 * Real.sqrt (2 * m)) : ℝ) : ℂ),
         -Complex.I * ((dm / (2 * m * Real.sqrt (2 * m)) : ℝ) : ℂ)],
@@ -510,7 +513,7 @@ noncomputable def secondQuantMatrixInvDeriv (m dm : ℝ) : Matrix (Fin 2) (Fin 2
         Complex.I * ((dm / (2 * m * Real.sqrt (2 * m)) : ℝ) : ℂ)]]
 
 /-- Dynamical basis evolution matrix `[[-i m, m'/(2m)], [m'/(2m), i m]]`. -/
-noncomputable def dynamicalBasisMatrix (m dm : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] noncomputable def dynamicalBasisMatrix (m dm : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   Matrix.of
     ![![-Complex.I * m, ((dm / (2 * m) : ℝ) : ℂ)],
       ![((dm / (2 * m) : ℝ) : ℂ), Complex.I * m]]
@@ -607,14 +610,14 @@ theorem hasDerivAt_secondQuantMatrixInv {m : ℝ → ℝ} {dm h : ℝ}
 /-! ### Section 3: Bogoliubov Hyperbolic Transformation & Monodromy Matrix -/
 
 /-- Bosonic Bogoliubov coefficient `u(θ, φ) = exp(i θ) cosh φ`. -/
-noncomputable def bogoliubovU (θ φ : ℝ) : ℂ :=
+@[expose] noncomputable def bogoliubovU (θ φ : ℝ) : ℂ :=
   Complex.exp (Complex.I * θ) * Real.cosh φ
 
 theorem bogoliubovU_def (θ φ : ℝ) :
     bogoliubovU θ φ = Complex.exp (Complex.I * θ) * Real.cosh φ := rfl
 
 /-- Bosonic Bogoliubov coefficient `v(θ, φ) = exp(i θ) sinh φ`. -/
-noncomputable def bogoliubovV (θ φ : ℝ) : ℂ :=
+@[expose] noncomputable def bogoliubovV (θ φ : ℝ) : ℂ :=
   Complex.exp (Complex.I * θ) * Real.sinh φ
 
 theorem bogoliubovV_def (θ φ : ℝ) :
@@ -705,7 +708,7 @@ theorem fourthRoot_sq_div_sq {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
   norm_num
 
 /-- Bogoliubov transformation matrix `U(u, v) = [[u, v], [v^*, u^*]]`. -/
-def bogoliubovMatrix (u v : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] def bogoliubovMatrix (u v : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   Matrix.of ![![u, v], ![star v, star u]]
 
 theorem bogoliubovMatrix_def (u v : ℂ) :
@@ -716,7 +719,7 @@ theorem bogoliubovMatrix_def (u v : ℂ) :
 
 /-- Monodromy matrix `G(m, m_I, θ)` mapping the static initial-data basis to the dynamical
 basis. -/
-noncomputable def monodromyMatrix (m mI θ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] noncomputable def monodromyMatrix (m mI θ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   let r₁ : ℂ := (((mI ^ 2 / m ^ 2 : ℝ) ^ (1 / 4 : ℝ) : ℝ) : ℂ)
   let r₂ : ℂ := (((m ^ 2 / mI ^ 2 : ℝ) ^ (1 / 4 : ℝ) : ℝ) : ℂ)
   Matrix.of
@@ -1007,7 +1010,7 @@ theorem FockVacuumState.state_creator_pow_mul {A : Type*} [Ring A] [Algebra ℂ 
 /-- Concrete Fock vacuum state with vacuum normalization `v : ℂ` on the infinite-dimensional
 polynomial algebra `Module.End ℂ (Polynomial ℂ)`, with `a = d/dX`, `a^† = X · -`, and
 `ω(T) = v · (T 1).coeff 0`. -/
-noncomputable def scaledPolyFockVacuumState (v : ℂ) :
+@[expose] noncomputable def scaledPolyFockVacuumState (v : ℂ) :
     FockVacuumState (Module.End ℂ (Polynomial ℂ)) where
   annihilator := (Polynomial.derivative : Polynomial ℂ →ₗ[ℂ] Polynomial ℂ)
   creator := LinearMap.mulLeft ℂ (Polynomial.X : Polynomial ℂ)
@@ -1031,7 +1034,7 @@ noncomputable def scaledPolyFockVacuumState (v : ℂ) :
     rw [Polynomial.coeff_X_mul_zero, mul_zero]
 
 /-- Unit-normalized Fock vacuum state on `Module.End ℂ (Polynomial ℂ)`. -/
-noncomputable def polyFockVacuumState : FockVacuumState (Module.End ℂ (Polynomial ℂ)) :=
+@[expose] noncomputable def polyFockVacuumState : FockVacuumState (Module.End ℂ (Polynomial ℂ)) :=
   scaledPolyFockVacuumState 1
 
 @[simp] theorem scaledPolyFockVacuumState_annihilator (v : ℂ) :
@@ -1098,7 +1101,7 @@ theorem fockVacuum_annihilator_pow_mul_creator_pow {A : Type*} [Ring A] [Algebra
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [fockVacuum_step, ih, Nat.factorial_succ]
+    rw [fockVacuum_step F, ih, Nat.factorial_succ]
     push_cast; ring
 
 /-- Off-diagonal orthogonality `⟨0 | a^{n'} (a^†)^n | 0⟩ = 0` for `n' ≠ n`. -/
@@ -1143,7 +1146,7 @@ theorem fock_n2_correlator_counterexample :
       polyFockVacuumState.state_annihilator_mul_creator, polyFockVacuumState_state_one]
 
 /-- Field operator as written in the source paper. -/
-noncomputable def paperFieldOperator {A : Type*} [Ring A] [Algebra ℂ A]
+@[expose] noncomputable def paperFieldOperator {A : Type*} [Ring A] [Algebra ℂ A]
     (m : ℝ → ℝ) (mI : ℝ) (θ : ℝ → ℝ) (g gDag : A) (h : ℝ) : A :=
   ((1 / (2 * Real.sqrt (2 * mI)) * Real.sqrt (mI ^ 2 / m h ^ 2) : ℝ) : ℂ) •
     (Complex.exp (-Complex.I * θ h) • g + Complex.exp (Complex.I * θ h) • gDag)
@@ -1211,7 +1214,7 @@ theorem fieldOperator_sq_vacuum_discrepancy {A : Type*} [Ring A] [Algebra ℂ A]
 
 /-- Generalized `(n', n)` space-quantum-state two-point correlator `⟨n', h' | h, n⟩` defined from
 the Fock vacuum expectation value `⟨0 | a^{n'} (a^†)^n | 0⟩`. -/
-noncomputable def spaceQuantumCorrelator {A : Type*} [Ring A] [Algebra ℂ A]
+@[expose] noncomputable def spaceQuantumCorrelator {A : Type*} [Ring A] [Algebra ℂ A]
     (F : FockVacuumState A) (m : ℝ → ℝ) (mI : ℝ) (θ : ℝ → ℝ)
     (n' : ℕ) (h' h : ℝ) (n : ℕ) : ℂ :=
   ((Real.sqrt mI / (2 * Real.sqrt 2) : ℝ) : ℂ) ^ (n' + n) *
@@ -1373,7 +1376,7 @@ theorem spaceQuantumCorrelator_twoPoint_integral {A : Type*} [Ring A] [Algebra �
 
 /-- Monodromy matrix expressed directly in terms of the one-point correlator `c₁ = ⟨1, h | h, 1⟩`
 and phase `θ`. -/
-noncomputable def monodromyMatrixFromCorrelator (c₁ θ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] noncomputable def monodromyMatrixFromCorrelator (c₁ θ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   let q : ℂ := ((c₁ ^ (1 / 4 : ℝ) : ℝ) : ℂ)
   let s : ℂ := ((Real.sqrt c₁ : ℝ) : ℂ)
   Matrix.of
@@ -1429,7 +1432,8 @@ theorem monodromyMatrix_eq_fromCorrelator {A : Type*} [Ring A] [Algebra ℂ A]
 
 /-- Second-quantization matrix expressed directly in terms of `m_I` and the one-point
 correlator `c₁ = ⟨1, h | h, 1⟩`. -/
-noncomputable def secondQuantMatrixFromCorrelator (mI c₁ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+@[expose] noncomputable def secondQuantMatrixFromCorrelator (mI c₁ : ℝ) :
+    Matrix (Fin 2) (Fin 2) ℂ :=
   let q : ℝ := c₁ ^ (1 / 4 : ℝ)
   Matrix.of
     ![![((1 / Real.sqrt (2 * mI) * q : ℝ) : ℂ), ((1 / Real.sqrt (2 * mI) * q : ℝ) : ℂ)],
