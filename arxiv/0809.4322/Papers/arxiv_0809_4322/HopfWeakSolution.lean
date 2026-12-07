@@ -28,7 +28,7 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 # Weak Hopf Solution via Taylor Remainder Estimates
 
 Formalization of the remainder estimate and weak Hopf PDE solution in Section 14
-(`main.tex:2232-2247`, `2069-2075`, `arXiv:0809.4322v1`) of Guy Berger's paper, proved entirely
+(`main.tex:2232-2247`, `2069-2075`, `arXiv:0809.4322v2`) of Guy Berger's paper, proved entirely
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 * `abs_nonstdLog_lt_inv`, `nonstdAbsMoment_lt_inv_of_mem_hopfInternalMomentSet`, and

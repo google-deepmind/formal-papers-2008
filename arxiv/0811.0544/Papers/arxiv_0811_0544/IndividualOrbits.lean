@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nguyen Van Minh, "Asymptotic Behavior of
-   Individual Orbits of Discrete Systems", arXiv:0811.0544 (v1),
+   Individual Orbits of Discrete Systems", arXiv:0811.0544 (v4),
    https://arxiv.org/abs/0811.0544. Original paper copyright (c) 2008 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.Analysis.Complex.Liouville
 # Katznelson–Tzafriri Theorem for Individual Orbits
 
 Section 2.1 (Lemma 2.5 and Theorem 2.1) of Nguyen Van Minh, *Asymptotic Behavior of
-Individual Orbits of Discrete Systems* (`arXiv:0811.0544v1`), generalized over any admissible
+Individual Orbits of Discrete Systems* (`arXiv:0811.0544v4`), generalized over any admissible
 submodule `M` satisfying `ConditionH M` and specialized to `M = c0Submodule X`.
 
 ## Main declarations
@@ -200,7 +200,7 @@ theorem resolvent_shiftQuot_eq_resolvent_liftQuot {B : X →L[ℂ] X}
       (resolvent (shiftQuot M) z (Submodule.Quotient.mk x)), hId,
     resolvent_liftQuot_eq_liftQuot_resolvent M B hzB]
 
-/-- **Lemma 2.5** of `arXiv:0811.0544v1` (generalized to `[ConditionH M]`):
+/-- **Lemma 2.5** of `arXiv:0811.0544v4` (generalized to `[ConditionH M]`):
 if `x` is a bounded solution of `x (n + 1) = B (x n) + y n` with `y ∈ M`, then
 `σ_M(x) ⊆ σ(B) ∩ Γ`. -/
 theorem orbitSpectrum_subset_spectrum_inter_sphere (B : X →L[ℂ] X)
@@ -324,7 +324,7 @@ theorem tendstoRay_sub_one_smul_resolvent_shift_sub_self (q : lp (fun _ : ℕ �
   rw [sub_one_smul_resolvent_shift_sub_self M q hsnorm, sq, mul_smul,
     ← resolventExt_eq_of_norm_ne_one M q hsnorm, hGs]
 
-/-- **Theorem 2.1** of `arXiv:0811.0544v1` (generalized to `[ConditionH M]`):
+/-- **Theorem 2.1** of `arXiv:0811.0544v4` (generalized to `[ConditionH M]`):
 if `σ(B) ∩ Γ ⊆ {1}` and `x` is a bounded solution of `x (n + 1) = B (x n) + y n` with `y ∈ M`,
 then `S x - x ∈ M`. -/
 theorem shift_sub_self_mem_of_spectrum_inter_sphere_subset_one {B : X →L[ℂ] X}
@@ -368,14 +368,14 @@ section C0SpecializationsSection21
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
 
-/-- **Lemma 2.5** of `arXiv:0811.0544v1` for `M = c₀(X)`: if `x` is a bounded
+/-- **Lemma 2.5** of `arXiv:0811.0544v4` for `M = c₀(X)`: if `x` is a bounded
 solution of `x (n + 1) = B (x n) + y n` with `y ∈ c₀(X)`, then `σ_{c₀(X)}(x) ⊆ σ(B) ∩ Γ`. -/
 theorem orbitSpectrum_c0_subset_spectrum_inter_sphere (B : X →L[ℂ] X)
     {x y : lp (fun _ : ℕ ↦ X) ∞} (hsol : IsDifferenceSol B x y) (hy : y ∈ c0Submodule X) :
     orbitSpectrum (c0Submodule X) x ⊆ spectrum ℂ B ∩ Metric.sphere (0 : ℂ) 1 :=
   orbitSpectrum_subset_spectrum_inter_sphere (c0Submodule X) B hsol hy
 
-/-- **Theorem 2.1** of `arXiv:0811.0544v1` for `M = c₀(X)`: if
+/-- **Theorem 2.1** of `arXiv:0811.0544v4` for `M = c₀(X)`: if
 `σ(B) ∩ Γ ⊆ {1}` and `x` is a bounded solution of `x (n + 1) = B (x n) + y n` with
 `y ∈ c₀(X)`, then `lim_{n → ∞} (x (n + 1) - x n) = 0`. -/
 theorem tendsto_sub_atTop_nhds_zero_of_spectrum_inter_sphere_subset_one {B : X →L[ℂ] X}

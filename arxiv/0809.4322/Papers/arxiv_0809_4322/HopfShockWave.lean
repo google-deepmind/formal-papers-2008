@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Formalization of the second half of Section 13 ("Conservation Laws in ${}^*\mathcal{E}(\Omega)$
 and the Hopf Equation") of Guy Berger, "Non-Standard Analysis, Multiplication of Schwartz
-Distributions and Delta-Like Solution of Hopf's Equation" (`arXiv:0809.4322v1`). We analyze the
+Distributions and Delta-Like Solution of Hopf's Equation" (`arXiv:0809.4322v2`). We analyze the
 shock-wave solution $u(x, t) = 2v H(x - vt)$ of Hopf's equation in $\mathcal{D}'(\mathbb{R}^2_+)$,
 its lack of classical regularity across the shock line $x = vt$, its spatial interval integral
 evolution away from and at the shock arrival/departure times (including a formal counterexample

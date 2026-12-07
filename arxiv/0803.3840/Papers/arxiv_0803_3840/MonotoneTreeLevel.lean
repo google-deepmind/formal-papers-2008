@@ -9,8 +9,11 @@ module
 -/
 
 public import PaperLib.Combinatorics.SetFamily.MonotoneLevels
-public import Papers.arxiv_0803_3840.TreePosetBasic
+public import PaperLib.Order.Heyting.PosetComb
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Hasse
 
+import Papers.arxiv_0803_3840.TreePosetBasic
 import Papers.arxiv_0803_3840.TreePosetSaturation
 import Papers.arxiv_0803_3840.TreePosetLeafInterval
 
@@ -18,16 +21,16 @@ import Papers.arxiv_0803_3840.TreePosetLeafInterval
 # Monotone-Level Extremal Number for Tree-Hasse Posets
 
 This module proves the second half of Theorem 1 of Boris Bukh, *Set families
-with a forbidden subposet* (`arXiv:0803.3840v2`): every finite poset $P$ whose Hasse diagram is a
+with a forbidden subposet* (`arXiv:0803.3840v3`): every finite poset $P$ whose Hasse diagram is a
 tree embeds as a weak subposet into the union of any $h(P)$ distinct levels of
 $\mathrm{Mon}(\mathbb{Z})$, and consequently satisfies $l(P) = h(P) - 1$.
 
 ## Main declarations
 
-- `Papers.«arxiv-0803.3840».isWeakSubposet_biUnion_monotoneLevels_of_hasse_isTree`: every finite
+- `Papers.arxiv_0803_3840.isWeakSubposet_biUnion_monotoneLevels_of_hasse_isTree`: every finite
   poset whose Hasse diagram is a tree embeds weakly into the union of any `Order.posetDepth P`
   distinct levels of `Order.EventuallyMonotoneZ`.
-- `Papers.«arxiv-0803.3840».monotoneLevelEx_eq_posetDepth_sub_one`: for every finite poset whose
+- `Papers.arxiv_0803_3840.monotoneLevelEx_eq_posetDepth_sub_one`: for every finite poset whose
   Hasse diagram is a tree, `Order.monotoneLevelEx P = Order.posetDepth P - 1`.
 
 ## Source correspondence
@@ -35,8 +38,8 @@ $\mathrm{Mon}(\mathbb{Z})$, and consequently satisfies $l(P) = h(P) - 1$.
 From `treeposetturan.tex`:
 
 - Theorem 1, second statement (lines 153 and 586–614):
-  `Papers.«arxiv-0803.3840».isWeakSubposet_biUnion_monotoneLevels_of_hasse_isTree`,
-  `Papers.«arxiv-0803.3840».monotoneLevelEx_eq_posetDepth_sub_one`.
+  `Papers.arxiv_0803_3840.isWeakSubposet_biUnion_monotoneLevels_of_hasse_isTree`,
+  `Papers.arxiv_0803_3840.monotoneLevelEx_eq_posetDepth_sub_one`.
 -/
 
 public section

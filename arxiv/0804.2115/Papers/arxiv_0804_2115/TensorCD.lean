@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: L. A. Bokut, Yuqun Chen, Yongshan Chen,
-   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v1,
+   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v2,
    https://arxiv.org/abs/0804.2115, DOI: https://doi.org/10.1016/j.jalgebra.2010.02.021.
    Original paper copyright (c) 2008 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Abel
 # Composition–Diamond Lemma for Tensor Products of Free Algebras
 
 This module formalizes the core Composition–Diamond theory of Section 3 of Bokut, Chen, and Chen
-(`arXiv:0804.2115v1`), establishing the Composition–Diamond Lemma for
+(`arXiv:0804.2115v2`), establishing the Composition–Diamond Lemma for
 `FreeAlgebra k X ⊗[k] FreeAlgebra k Y` over any monomial order on `FreeMonoid X × FreeMonoid Y`
 (Theorem 3.4 and Remark 1), together with explicit irreducible-word bases on the quotient algebras.
 All results are proved under standard Lean axioms.
@@ -46,7 +46,7 @@ All results are proved under standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:0804.2115v1`):
+Corresponds to `main.tex` (`arXiv:0804.2115v2`):
 
 - Section 3 (`main.tex`, lines 322–846): tensor compositions (`IsTensorComposition`,
   `isTensorComposition_lt`), Lemma 3.2 (`equivModLT_of_eq_mul_leadingWord`), Theorem 3.4

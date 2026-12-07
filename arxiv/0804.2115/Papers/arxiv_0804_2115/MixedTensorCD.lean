@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: L. A. Bokut, Yuqun Chen, Yongshan Chen,
-   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v1,
+   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v2,
    https://arxiv.org/abs/0804.2115, DOI: https://doi.org/10.1016/j.jalgebra.2010.02.021.
    Original paper copyright (c) 2008 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -29,7 +29,7 @@ import Mathlib.Tactic.GCongr
 This module formalizes the mixed commutative–noncommutative tensor product `k[X] ⊗ k⟨Y⟩`, the
 Mikhalev–Zolotykh Composition–Diamond Lemma (inclusion `C₁`, overlap `C₂`, and external `C₃`
 compositions), and Theorem 4.6 lifting minimal Gröbner–Shirshov bases from `k[X] ⊗ k⟨Y⟩` to
-`k⟨X⟩ ⊗ k⟨Y⟩` in Section 4 of Bokut, Chen, and Chen (`arXiv:0804.2115v1`). All results are proved
+`k⟨X⟩ ⊗ k⟨Y⟩` in Section 4 of Bokut, Chen, and Chen (`arXiv:0804.2115v2`). All results are proved
 under standard Lean axioms.
 
 ## Main declarations
@@ -52,7 +52,7 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:0804.2115v1`), Section 4,
+Corresponds to `main.tex` (`arXiv:0804.2115v2`), Section 4,
 lines 1041–1316:
 
 - Lines 1041–1055: `mixedTensorAlgEquiv`, `gammaTensorAlgHom`, `deltaTensorLinMap`.

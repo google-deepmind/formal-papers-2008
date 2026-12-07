@@ -23,7 +23,7 @@ import Mathlib.Analysis.Complex.Order
 This module formalizes the abstract operational theory of sequential products on quantum effect
 algebras $\mathcal{E}(H)$ and their extension to positive and self-adjoint operators from Liu
 Weihua and Wu Junde, *The Uniqueness Problem of Sequence Product on Operator Effect Algebra
-$\mathcal{E}(H)$* (`arXiv:0812.0630v1`), under standard Lean axioms:
+$\mathcal{E}(H)$* (`arXiv:0812.0630v3`), under standard Lean axioms:
 
 1. **Operational identities and monotonicity**: zero-product annihilation, right unit identity,
    monotonicity in the second argument, and orthogonality/idempotence for sharp projections.
@@ -65,7 +65,7 @@ $\mathcal{E}(H)$* (`arXiv:0812.0630v1`), under standard Lean axioms:
 
 ## Source correspondence
 
-`main.tex` (`arXiv:0812.0630v1`, Section 2):
+`main.tex` (`arXiv:0812.0630v3`, Section 2):
 * Basic operational identities: `seq_zero`, `zero_seq`, `seq_one`, `seq_monotone_right`,
   `projection_seq_oneSub`, `oneSub_seq_projection`, `projection_seq_self`.
 * Lemma 2.1: `seq_scale_right`.

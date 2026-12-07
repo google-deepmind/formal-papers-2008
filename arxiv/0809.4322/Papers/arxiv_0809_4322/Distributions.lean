@@ -27,7 +27,7 @@ import TauCeti.Analysis.Distribution.SmulLeft
 
 Formalization of the foundational distribution definitions and operations in Section 11
 ("Schwartz Distributions") of Guy Berger, "Non-Standard Analysis, Multiplication of Schwartz
-Distributions and Delta-Like Solution of Hopf's Equation" (`arXiv:0809.4322v1`). We relate
+Distributions and Delta-Like Solution of Hopf's Equation" (`arXiv:0809.4322v2`). We relate
 Mathlib's LF-topological distributions $\mathcal{D}'(\mathbb{R}^d)$ and
 `Distribution.complexPairing` to sequential distributions (`Definition D: distribution`), define
 multi-index differentiation, smooth multiplication, local-integrable embedding, reflection,

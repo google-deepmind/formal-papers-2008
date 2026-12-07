@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Prime-Polarity Counterexample to the Literal Main Embedding Lemma
 
 This module constructs a compiling counterexample to the literal universal-maximal-chain conclusion
-of Lemma 7 in Boris Bukh, *Set families with a forbidden subposet* (`arXiv:0803.3840v2`),
+of Lemma 7 in Boris Bukh, *Set families with a forbidden subposet* (`arXiv:0803.3840v3`),
 under standard Lean axioms.
 
 The literal statement asserts that for every saturated finite poset $P$ of height $k \ge 2$ whose
@@ -42,7 +42,7 @@ of `DoubleFork5` whose four maximal chains all realize marker sets in $\mathcal{
 
 ## Main declarations
 
-All declarations reside in `namespace Papers.«arxiv-0803.3840»`:
+All declarations reside in `namespace Papers.arxiv_0803_3840`:
 
 - `DoubleFork5`: the five-element double-fork poset with `v₁, v₂ < x < y₁, y₂`.
 - `card_doubleFork5`, `posetDepth_doubleFork5`, `isChainSaturated_doubleFork5`,
@@ -55,12 +55,12 @@ All declarations reside in `namespace Papers.«arxiv-0803.3840»`:
 From `treeposetturan.tex`:
 
 - Lemma 7 (lines 428–441): literal statement refuted by
-  `Papers.«arxiv-0803.3840».exists_counterexample_literal_mainlemma`.
+  `Papers.arxiv_0803_3840.exists_counterexample_literal_mainlemma`.
 
 ## Formalization Notes
 
 The literal conclusion of Lemma 7 (lines 428–441 of `treeposetturan.tex`,
-`arXiv:0803.3840v2`) asks for an embedding $\pi : P \to \mathcal{F}$ sending *every* maximal chain
+`arXiv:0803.3840v3`) asks for an embedding $\pi : P \to \mathcal{F}$ sending *every* maximal chain
 of $P$ to the marker set of a chain in $\mathcal{L}$. `exists_counterexample_literal_mainlemma`
 shows that this literal strengthening is false for `DoubleFork5` even under all stated hypotheses.
 -/
@@ -658,7 +658,8 @@ private lemma card_polarityMarkedChains_ge {p m : ℕ} [Fact (Nat.Prime p)]
     have hm1' : (toL σ).2 dfIdx1 = prefixSet σ m := rfl
     have hm2 : (toL σ).2 dfIdx2 = prefixSet σ (m - 1) := rfl
     have hmc : IsMarkedChainIn (Order.posetDepth DoubleFork5) (middleLayers (p ^ 2) m) (toL σ) := by
-      refine ⟨⟨isMaximalBooleanChain_chainOfPerm σ, fun k ↦ ?_, fun k₁ k₂ hk ↦ ?_⟩, fun k ↦ ?_⟩
+      refine isMarkedChainIn_iff.mpr ⟨isMarkedChain_iff.mpr
+        ⟨isMaximalBooleanChain_chainOfPerm σ, fun k ↦ ?_, fun k₁ k₂ hk ↦ ?_⟩, fun k ↦ ?_⟩
       · rcases dfIdx_cases k with rfl | rfl | rfl
         · exact mem_image.mpr ⟨m + 1, mem_range.mpr (by omega), rfl⟩
         · exact mem_image.mpr ⟨m, mem_range.mpr (by omega), rfl⟩
@@ -760,7 +761,8 @@ private lemma no_embedding_into_polarityMarkedChains {p n m : ℕ} [Fact (Nat.Pr
     obtain ⟨hca, hcx, hcb⟩ := hcard_trip ha hb
     obtain ⟨L, hL, hrange⟩ := hπ_chains (dfChain a b) (maximal_chain_doubleFork5 ha hb)
     obtain ⟨hLmc, i, j, h12, hi, h01, hj, hpol⟩ := mem_filter.mp hL
-    have hanti : StrictAnti L.2 := (mem_markedChainsIn.mp hLmc).1.2.2
+    have hanti : StrictAnti L.2 :=
+      (isMarkedChain_iff.mp (isMarkedChainIn_iff.mp (mem_markedChainsIn.mp hLmc)).1).2.2
     have hlt01 : #(L.2 dfIdx1) < #(L.2 dfIdx0) :=
       card_lt_card (hanti (Fin.mk_lt_mk.mpr (by decide)))
     have hlt12 : #(L.2 dfIdx2) < #(L.2 dfIdx1) :=

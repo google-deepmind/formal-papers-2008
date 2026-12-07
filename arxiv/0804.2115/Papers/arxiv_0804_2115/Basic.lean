@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: L. A. Bokut, Yuqun Chen, Yongshan Chen,
-   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v1,
+   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v2,
    https://arxiv.org/abs/0804.2115, DOI: https://doi.org/10.1016/j.jalgebra.2010.02.021.
    Original paper copyright (c) 2008 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -27,7 +27,7 @@ import Mathlib.Tactic.Abel
 
 This module establishes the algebraic carriers, monomial-order framework, leading-word API, and
 normal-word isomorphism for `FreeAlgebra k X ⊗[k] FreeAlgebra k Y` in Sections 2 and 3 of Bokut,
-Chen, and Chen (`arXiv:0804.2115v1`).
+Chen, and Chen (`arXiv:0804.2115v2`).
 
 ## Main declarations
 
@@ -50,7 +50,7 @@ Chen, and Chen (`arXiv:0804.2115v1`).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:0804.2115v1`):
+Corresponds to `main.tex` (`arXiv:0804.2115v2`):
 
 - Section 2 (`main.tex`, lines 204–221): `IsMonomialOrder`, `degLexOrder`, `monoidLeadingWord`,
   `monoidLeadingCoeff`, `IsMonic`.

@@ -28,7 +28,7 @@ import Mathlib.Topology.MetricSpace.Bounded
 
 Formalization of Section 5 ("Non-Standard Numbers") of Guy Berger, "Non-Standard Analysis,
 Multiplication of Schwartz Distributions and Delta-Like Solution of Hopf's Equation"
-(`arXiv:0809.4322v1`), defining ${}^*\mathbb{C}$ (`NonstdComplex d`) and ${}^*\mathbb{R}$
+(`arXiv:0809.4322v2`), defining ${}^*\mathbb{C}$ (`NonstdComplex d`) and ${}^*\mathbb{R}$
 (`NonstdReal d`), lifted complex operations, field and order properties, infinitesimal/finite/large
 sets, the finite subring and maximal ideal of infinitesimals, the canonical infinitesimal
 $\rho = \langle R_\varphi \rangle$, the standard part mapping, and unique asymptotic expansion.

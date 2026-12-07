@@ -1,5 +1,7 @@
 # Super Edge-Graceful Paths
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sylwia Cichacz, Dalibor Froncek, and Wenjie Xu, *Super edge-graceful paths*
 (`arXiv:0804.3640v1`).
 
@@ -43,9 +45,9 @@ additional axioms:
 | Source section / result | Module | Key declarations |
 |:--- |:--- |:--- |
 | Abstract & Section 1 (definitions) and Section 2 (odd path-to-cycle closure & small witnesses) | `PaperLib/Combinatorics/SimpleGraph/SuperEdgeGraceful.lean` | `SimpleGraph.superEdgeGracefulTargetFinset`, `SimpleGraph.inducedVertexLabel`, `SimpleGraph.IsSuperEdgeGracefulLabeling`, `SimpleGraph.IsSuperEdgeGraceful`, `SimpleGraph.isSuperEdgeGraceful_cycleGraph_of_isSuperEdgeGraceful_pathGraph`, `SimpleGraph.isSuperEdgeGraceful_pathGraph_one`, `SimpleGraph.not_isSuperEdgeGraceful_pathGraph_two`, `SimpleGraph.isSuperEdgeGraceful_pathGraph_three`, `SimpleGraph.not_isSuperEdgeGraceful_pathGraph_four` |
-| Section 2 (inverse path labelings, zero-bridge joining, `P_6` and `P_{10}` witnesses) | `Papers/arxiv-0804.3640/Basic.lean` | `pathEdgeEquiv`, `pathEdgeLabelingOfList`, `vertexLabelAt`, `vertexSumList`, `isSuperEdgeGraceful_pathGraph_of_list`, `IsHalfSymmetricTarget`, `isSuperEdgeGraceful_pathGraph_of_inv_join`, `isSuperEdgeGraceful_of_bridge_lists`, `IsInversePathLabeling`, `isSuperEdgeGraceful_pathGraph_six`, `isSuperEdgeGraceful_pathGraph_ten` |
-| Section 2, Theorem 1 (Cases 1–5) | `Papers/arxiv-0804.3640/SmallResidues.lean` | `isSuperEdgeGraceful_pathGraph_four_mul_add_one`, `isSuperEdgeGraceful_pathGraph_four_mul_add_three`, `isSuperEdgeGraceful_pathGraph_eight_mul`, `isSuperEdgeGraceful_pathGraph_eight_mul_add_six`, `isSuperEdgeGraceful_pathGraph_eight_mul_add_four` |
-| Section 2, Theorem 1 (Case 6: `16k + 2`) | `Papers/arxiv-0804.3640/ModSixteenTwo.lean` | `q3Label`, `q4Label`, `modSixteenCaseSixLeftList`, `modSixteenCaseSixRightList`, `isSuperEdgeGraceful_pathGraph_sixteen_mul_add_two` |
-| Section 2, Theorem 1 (Case 7: `16k + 10`) | `Papers/arxiv-0804.3640/ModSixteenTen.lean` | `q5Label`, `q6Label`, `modSixteenCaseSevenLeftList`, `modSixteenCaseSevenRightList`, `isSuperEdgeGraceful_pathGraph_sixteen_mul_add_ten` |
-| Section 2, Theorem 1 & Corollary 2 | `Papers/arxiv-0804.3640/Main.lean` | `isSuperEdgeGraceful_pathGraph_iff`, `isSuperEdgeGraceful_pathGraph_of_ne_two_of_ne_four`, `isSuperEdgeGraceful_cycleGraph_of_odd` |
+| Section 2 (inverse path labelings, zero-bridge joining, `P_6` and `P_{10}` witnesses) | `Papers/arxiv_0804_3640/Basic.lean` | `pathEdgeEquiv`, `pathEdgeLabelingOfList`, `vertexLabelAt`, `vertexSumList`, `isSuperEdgeGraceful_pathGraph_of_list`, `IsHalfSymmetricTarget`, `isSuperEdgeGraceful_pathGraph_of_inv_join`, `isSuperEdgeGraceful_of_bridge_lists`, `IsInversePathLabeling`, `isSuperEdgeGraceful_pathGraph_six`, `isSuperEdgeGraceful_pathGraph_ten` |
+| Section 2, Theorem 1 (Cases 1–5) | `Papers/arxiv_0804_3640/SmallResidues.lean` | `isSuperEdgeGraceful_pathGraph_four_mul_add_one`, `isSuperEdgeGraceful_pathGraph_four_mul_add_three`, `isSuperEdgeGraceful_pathGraph_eight_mul`, `isSuperEdgeGraceful_pathGraph_eight_mul_add_six`, `isSuperEdgeGraceful_pathGraph_eight_mul_add_four` |
+| Section 2, Theorem 1 (Case 6: `16k + 2`) | `Papers/arxiv_0804_3640/ModSixteenTwo.lean` | `q3Label`, `q4Label`, `modSixteenCaseSixLeftList`, `modSixteenCaseSixRightList`, `isSuperEdgeGraceful_pathGraph_sixteen_mul_add_two` |
+| Section 2, Theorem 1 (Case 7: `16k + 10`) | `Papers/arxiv_0804_3640/ModSixteenTen.lean` | `q5Label`, `q6Label`, `modSixteenCaseSevenLeftList`, `modSixteenCaseSevenRightList`, `isSuperEdgeGraceful_pathGraph_sixteen_mul_add_ten` |
+| Section 2, Theorem 1 & Corollary 2 | `Papers/arxiv_0804_3640/Main.lean` | `isSuperEdgeGraceful_pathGraph_iff`, `isSuperEdgeGraceful_pathGraph_of_ne_two_of_ne_four`, `isSuperEdgeGraceful_cycleGraph_of_odd` |
 | Umbrella export | `Papers/arxiv-0804.3640.lean` | Re-exports all paper modules under `Papers.arxiv_0804_3640` |

@@ -8,7 +8,7 @@ import Mathlib.RingTheory.Finiteness.Ideal
 /-!
 # Counterexample to the $v$-Operation Claim for Rings with Zero Divisors
 
-This module provides a counterexample (**Note 2**) to Remark 2.12(1) of Parviz Sahandi,
+This module provides a counterexample to Remark 2.12(1) of Parviz Sahandi,
 *Minimal prime ideals and semistar operations* (`arXiv:0809.1307v2`, submitted `2008-09-08`,
 revised `2008-12-08`, `main.tex`, `lines 462–490`; public domain
 under `https://creativecommons.org/publicdomain/`).
@@ -693,11 +693,11 @@ theorem not_isFinitary_vRingStarOperation_eventConstInt :
 end StarFiniteAndCounterexample
 
 
-/-- Counterexample showing that without the finite-type hypothesis `RingStarOperation.IsFinitary`,
-the minimal-prime finiteness theorem fails for the divisorial operation `vRingStarOperation` on
-commutative rings with zero divisors: there exist a non-domain commutative ring `R` and a
-quasi-$v$-ideal `I` such that every minimal prime over `I` is the radical of a $v$-finite ideal,
-yet `I.minimalPrimes` is infinite. -/
+/-- **Remark 2.12(1)** (`main.tex:484–490`): Counterexample showing that without the finite-type
+hypothesis `RingStarOperation.IsFinitary`, the minimal-prime finiteness theorem fails for the
+divisorial operation `vRingStarOperation` on commutative rings with zero divisors: there exist a
+non-domain commutative ring `R` and a quasi-$v$-ideal `I` such that every minimal prime over `I` is
+the radical of a $v$-finite ideal, yet `I.minimalPrimes` is infinite. -/
 theorem exists_vRingStarOperation_infinite_minimalPrimes :
     ∃ (R : Type) (_ : CommRing R) (I : Ideal R),
       ¬ IsDomain R ∧

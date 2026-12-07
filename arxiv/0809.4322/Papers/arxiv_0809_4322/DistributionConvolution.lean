@@ -21,7 +21,7 @@ import Mathlib.Basic.Real.Basic
 Formalization of `Theorem T: F*phi in E` and distributional derivative commutation for
 convolution in Section 11 ("Schwartz Distributions") of Guy Berger, "Non-Standard Analysis,
 Multiplication of Schwartz Distributions and Delta-Like Solution of Hopf's Equation"
-(`arXiv:0809.4322v1`). We prove directional differentiability
+(`arXiv:0809.4322v2`). We prove directional differentiability
 $\partial_h(F \ast \tau) = F \ast \partial_h \tau$, $C^\infty$-smoothness
 $F \ast \tau \in \mathcal{E}(\mathbb{R}^d)$, multi-index derivative commutation
 $\partial^\alpha(F \ast \tau) = F \ast \partial^\alpha \tau = (\partial^\alpha F) \ast \tau$,

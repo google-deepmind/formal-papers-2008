@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nguyen Van Minh, "Asymptotic Behavior of
-   Individual Orbits of Discrete Systems", arXiv:0811.0544 (v1),
+   Individual Orbits of Discrete Systems", arXiv:0811.0544 (v4),
    https://arxiv.org/abs/0811.0544. Original paper copyright (c) 2008 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Topology.UniformSpace.Cauchy
 # Almost Periodic and Asymptotically Almost Periodic Sequences
 
 Formalization of Section 3 of Nguyen Van Minh, *Asymptotic Behavior of Individual Orbits of
-Discrete Systems* (`arXiv:0811.0544v1`, lines 604–625).
+Discrete Systems* (`arXiv:0811.0544v4`, lines 604–625).
 
 We define the bilateral almost periodic sequence space `AP(ℤ, X)` (`apSubmoduleZ X`) as the norm
 closure in `ℓ^∞(ℤ, X)` of the linear span of unit-circle harmonic modes `(ξ ^ n • y₀)_{n ∈ ℤ}`

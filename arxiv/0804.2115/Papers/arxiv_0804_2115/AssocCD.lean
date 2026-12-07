@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: L. A. Bokut, Yuqun Chen, Yongshan Chen,
-   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v1,
+   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v2,
    https://arxiv.org/abs/0804.2115, DOI: https://doi.org/10.1016/j.jalgebra.2010.02.021.
    Original paper copyright (c) 2008 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -20,7 +20,7 @@ import Mathlib.Algebra.MonoidAlgebra.Support
 
 This module defines the canonical algebra embeddings `embedLeftAlgHom` and `embedRightAlgHom`
 into the tensor product `k[X* × Y*]` and formalizes Lemma 2.1 and Remark 2 of Bokut, Chen, and
-Chen (`arXiv:0804.2115v1`) as the empty-alphabet specialization (`Y = Empty`) of
+Chen (`arXiv:0804.2115v2`) as the empty-alphabet specialization (`Y = Empty`) of
 `tensor_composition_diamond_tfae`. All proofs rely only on standard Lean axioms.
 
 ## Main declarations
@@ -34,7 +34,7 @@ Chen (`arXiv:0804.2115v1`) as the empty-alphabet specialization (`Y = Empty`) of
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:0804.2115v1`):
+Corresponds to `main.tex` (`arXiv:0804.2115v2`):
 Section 2 (lines 256–268) and Section 3 (lines 850–852) for Lemma 2.1 and Remark 2.
 -/
 

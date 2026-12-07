@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: L. A. Bokut, Yuqun Chen, Yongshan Chen,
-   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v1,
+   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v2,
    https://arxiv.org/abs/0804.2115, DOI: https://doi.org/10.1016/j.jalgebra.2010.02.021.
    Original paper copyright (c) 2008 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Abel
 # General Monoid-Algebra Reduction and Word Relative Positions
 
 This module develops the general monoid-algebra reduction machinery and free-monoid word
-classification underlying Section 3 of Bokut, Chen, and Chen (`arXiv:0804.2115v1`). All results
+classification underlying Section 3 of Bokut, Chen, and Chen (`arXiv:0804.2115v2`). All results
 are proved under standard Lean axioms.
 
 ## Main declarations
@@ -40,7 +40,7 @@ are proved under standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:0804.2115v1`):
+Corresponds to `main.tex` (`arXiv:0804.2115v2`):
 
 - Section 3 (`main.tex`, lines 759–846): Lemma 3.3 (`exists_reduction_decomp`) and the general
   reduction steps of Theorem 3.4.

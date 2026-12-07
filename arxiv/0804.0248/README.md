@@ -1,5 +1,7 @@
 # Competition between Transients in the Rate of Approach to a Fixed Point
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Judy Day, Jonathan Rubin, Carson C. Chow
 - **Source**: `arXiv:0804.0248v1` (DOI `10.1137/080718929`, *SIAM Journal on Applied Dynamical Systems*)
 - **Source file**: `Day_Article.tex`

@@ -1,5 +1,7 @@
 # AMS Without 4-Wise Independence on Product Domains (`arXiv:0806.4790`)
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Vladimir Braverman, Kai-Min Chung, Zhenming Liu, Michael Mitzenmacher, and Rafail Ostrovsky, *"AMS Without 4-Wise Independence on Product Domains"* (`arXiv:0806.4790`).
 
 All compiled definitions, worked examples, figures, lemmas, theorems, corollaries, and structural sharpness remarks in `main.tex` are formalized under `namespace Papers.arxiv_0806_4790` and proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s.
@@ -9,7 +11,7 @@ All compiled definitions, worked examples, figures, lemmas, theorems, corollarie
 - **Title**: *AMS Without 4-Wise Independence on Product Domains*
 - **Author(s)**: Vladimir Braverman, Kai-Min Chung, Zhenming Liu, Michael Mitzenmacher, Rafail Ostrovsky
 - **Copyright**: Copyright © 2008 Vladimir Braverman, Kai-Min Chung, Zhenming Liu, Michael Mitzenmacher, Rafail Ostrovsky (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/0806.4790 (`arXiv:0806.4790`)
+- **Source**: https://arxiv.org/abs/0806.4790 (`arXiv:0806.4790v5`)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Formalization of the first half of Section 13 ("Conservation Laws in ${}^*\mathcal{E}(\Omega)$
 and the Hopf Equation") of Guy Berger, "Non-Standard Analysis, Multiplication of Schwartz
-Distributions and Delta-Like Solution of Hopf's Equation" (`arXiv:0809.4322v1`). We establish the
+Distributions and Delta-Like Solution of Hopf's Equation" (`arXiv:0809.4322v2`). We establish the
 equivalence of the conservative PDE form, the quasilinear chain-rule form, and the integral
 conservation law on a non-standard strip $\Omega = (0, L) \times (0, \infty)$ for both holomorphic
 and real-valued smooth fluxes, together with formal counterexamples documenting the holomorphy

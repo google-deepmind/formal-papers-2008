@@ -1,5 +1,7 @@
 # Composition-Diamond Lemma for Tensor Product of Free Algebras
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of L. A. Bokut, Yuqun Chen, and Yongshan Chen, *Composition-Diamond Lemma for Tensor Product of Free Algebras*.
 
 ## Source & Attribution
@@ -7,14 +9,14 @@ Lean 4 formalization of L. A. Bokut, Yuqun Chen, and Yongshan Chen, *Composition
 - **Title**: *Composition-Diamond Lemma for Tensor Product of Free Algebras*
 - **Author(s)**: L. A. Bokut, Yuqun Chen, Yongshan Chen
 - **Copyright**: Copyright © 2008 L. A. Bokut, Yuqun Chen, Yongshan Chen (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/0804.2115 (`arXiv:0804.2115v1`); DOI: https://doi.org/10.1016/j.jalgebra.2010.02.021; Journal of Algebra, 323(2010), 2520-2537.
+- **Source**: https://arxiv.org/abs/0804.2115 (`arXiv:0804.2115v2`); DOI: https://doi.org/10.1016/j.jalgebra.2010.02.021; Journal of Algebra, 323(2010), 2520-2537.
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-This formalization covers all definitions, lemmas, theorems, examples, and remarks in `main.tex` (`arXiv:0804.2115v1`). All declarations reside in `namespace Papers.arxiv_0804_2115`, compile without `sorry`, and rely only on standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no megatheorems or conjecture axioms.
+This formalization covers all definitions, lemmas, theorems, examples, and remarks in `main.tex` (`arXiv:0804.2115v2`). All declarations reside in `namespace Papers.arxiv_0804_2115`, compile without `sorry`, and rely only on standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no megatheorems or conjecture axioms.
 
 See [Formalization Notes](#formalization-notes) below for explicit well-ordering hypotheses and notation clarifications relative to the source preprint.
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: L. A. Bokut, Yuqun Chen, Yongshan Chen,
-   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v1,
+   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v2,
    https://arxiv.org/abs/0804.2115, DOI: https://doi.org/10.1016/j.jalgebra.2010.02.021.
    Original paper copyright (c) 2008 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Abel
 # Intended-Domain Non-Vacuity Witnesses
 
 This module constructs concrete, non-degenerate intended-domain witnesses over `ℚ` verifying that
-the joint hypotheses of the main theorems of Bokut, Chen, and Chen (`arXiv:0804.2115v1`) are
+the joint hypotheses of the main theorems of Bokut, Chen, and Chen (`arXiv:0804.2115v2`) are
 simultaneously inhabited on non-trivial algebras and ideals, with both reducible and irreducible
 words and non-empty middle-monomial sets. All proofs rely only on standard Lean axioms.
 
@@ -54,7 +54,7 @@ words and non-empty middle-monomial sets. All proofs rely only on standard Lean 
 ## Source correspondence
 
 Concrete non-vacuity instantiations of the main theorems of
-`main.tex` (`arXiv:0804.2115v1`):
+`main.tex` (`arXiv:0804.2115v2`):
 
 - Section 3, Theorem 3.4: `isTensorGroebnerShirshovBasis_tensorWitnessSet`, `tensorWitnessBasis`,
   `tensorWitnessTensorBasis`, `tensorWitnessSumBasis`.

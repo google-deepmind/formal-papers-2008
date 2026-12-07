@@ -25,7 +25,7 @@ import TauCeti.Analysis.Distribution.SmulLeft
 Formalization of `Lemma 11.2`, `Lemma 11.3`, and
 `Theorem 11.2` in Section 11 ("Schwartz Distributions") of Guy Berger,
 "Non-Standard Analysis, Multiplication of Schwartz Distributions and Delta-Like Solution of
-Hopf's Equation" (`arXiv:0809.4322v1`). We establish derivative commutation for test-function
+Hopf's Equation" (`arXiv:0809.4322v2`). We establish derivative commutation for test-function
 convolution, uniform convergence $\partial^\alpha(\delta_n \ast \tau) \to \partial^\alpha \tau$
 for $\delta_n \in \mathcal{B}_{n+1}$ (along with a sharp 1-dimensional counterexample
 `erratum_basicSeq_conv_not_tendsto_raw_tau` showing why $\partial^\alpha \tau$ is required on

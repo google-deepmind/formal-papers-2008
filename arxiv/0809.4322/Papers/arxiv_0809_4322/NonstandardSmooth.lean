@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 Formalization of Sections 8 ("Non-Standard Smooth Functions"), 9 ("Internal Sets and Saturation
 Principle in ${}^*\mathcal{E}(\mathbb{R}^d)$"), and 10 ("Weak Equality") of Guy Berger,
 "Non-Standard Analysis, Multiplication of Schwartz Distributions and Delta-Like Solution of Hopf's
-Equation" (`arXiv:0809.4322v1`). We define the internal smooth function space
+Equation" (`arXiv:0809.4322v2`). We define the internal smooth function space
 ${}^*\mathcal{E}(\Omega)$, internal point evaluation and its equivalence-class characterization,
 standard embeddings of $\mathcal{E}(\Omega)$, $\mathcal{D}(\mathbb{R}^d)$, and
 ${}^*\mathcal{S}(\mathbb{R}^d)$, lifted partial and multi-index differentiation,

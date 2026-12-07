@@ -19,17 +19,17 @@ import Mathlib.Data.Finset.Sort
 
 This module provides shared definitions and basic properties of chain-saturated finite posets,
 poset height (`Order.posetDepth`), maximal chains, and order duality for the formalization of
-Boris Bukh, *Set families with a forbidden subposet* (`arXiv:0803.3840v2`).
+Boris Bukh, *Set families with a forbidden subposet* (`arXiv:0803.3840v3`).
 
 ## Main declarations
 
-- `Papers.«arxiv-0803.3840».IsChainSaturated`: a finite poset is saturated (in Bukh's sense) if
+- `Papers.arxiv_0803_3840.IsChainSaturated`: a finite poset is saturated (in Bukh's sense) if
   every maximal chain has cardinality equal to `Order.posetDepth P`.
-- `Papers.«arxiv-0803.3840».exists_strictMono_posetDepth`: realization of `Order.posetDepth P` by
+- `Papers.arxiv_0803_3840.exists_strictMono_posetDepth`: realization of `Order.posetDepth P` by
   a strictly monotone map `Fin (Order.posetDepth P) → P`.
-- `Papers.«arxiv-0803.3840».posetDepth_dual`,
-  `Papers.«arxiv-0803.3840».isChainSaturated_dual_iff`,
-  `Papers.«arxiv-0803.3840».hasse_isTree_dual_iff`: invariance of height, chain-saturation, and
+- `Papers.arxiv_0803_3840.posetDepth_dual`,
+  `Papers.arxiv_0803_3840.isChainSaturated_dual_iff`,
+  `Papers.arxiv_0803_3840.hasse_isTree_dual_iff`: invariance of height, chain-saturation, and
   tree Hasse diagrams under order duality.
 
 ## Source correspondence
@@ -37,7 +37,7 @@ Boris Bukh, *Set families with a forbidden subposet* (`arXiv:0803.3840v2`).
 From `treeposetturan.tex`:
 
 - Definition of saturated poset (p. 4, immediately before Lemma 5):
-  `Papers.«arxiv-0803.3840».IsChainSaturated`.
+  `Papers.arxiv_0803_3840.IsChainSaturated`.
 -/
 
 public section

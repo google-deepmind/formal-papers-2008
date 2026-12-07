@@ -22,7 +22,7 @@ import Mathlib.Order.Zorn
 
 Formalization of Section 3 ("Filters and Ultrafilters") of Guy Berger,
 "Non-Standard Analysis, Multiplication of Schwartz Distributions and Delta-Like Solution of Hopf's
-Equation" (`arXiv:0809.4322v1`). We relate the set-family presentation of filters, free filters,
+Equation" (`arXiv:0809.4322v2`). We relate the set-family presentation of filters, free filters,
 countably incomplete filters, and maximal filters (ultrafilters) to Mathlib's `Filter` and
 `Ultrafilter` and PaperLib's `Filter.IsFree` and `Filter.IsCountablyIncomplete`, formalize the
 fixed and Fréchet filter examples on `ℕ`, and prove existence of free ultrafilters extending free

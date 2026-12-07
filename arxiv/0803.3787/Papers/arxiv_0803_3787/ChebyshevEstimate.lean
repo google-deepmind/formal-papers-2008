@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edmund Landau, "New Proof of the Equation
-   $\sum_{k=1}^\infty \frac{\mu(k)}{k}=0.$", arXiv:0803.3787 (v1),
-   https://arxiv.org/abs/0803.3787v1. Public domain dedication under CC Public Domain
+   $\sum_{k=1}^\infty \frac{\mu(k)}{k}=0.$", arXiv:0803.3787 (v2),
+   https://arxiv.org/abs/0803.3787v2. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
    README.md.
@@ -18,7 +18,7 @@ import Mathlib.Topology.MetricSpace.Basic
 # Chebyshev Error Estimates, Abel Summation, and Prime-Weighted Möbius Limit
 
 Formalization under standard Lean axioms of Section 3 of Edmund Landau's 1899 Berlin dissertation
-(translated by Michael J. Coons, `arXiv:0803.3787v1`), proving that the prime-weighted Möbius sum
+(translated by Michael J. Coons, `arXiv:0803.3787v2`), proving that the prime-weighted Möbius sum
 $h(x) = \sum_{p \le x} \frac{\log p}{p} g(x / p)$ satisfies $\lim_{x \to \infty} h(x) / \log x = 0$.
 
 ## Main declarations
@@ -90,7 +90,7 @@ $h(x) = \sum_{p \le x} \frac{\log p}{p} g(x / p)$ satisfies $\lim_{x \to \infty}
 
 ## Formalization Notes
 
-- In `main.tex` line 237 (`arXiv:0803.3787v1`), the threshold for
+- In `main.tex` line 237 (`arXiv:0803.3787v2`), the threshold for
   deducing $3G - 2 + \frac{2}{3}\delta \le \frac{1}{3}\delta \log x$ is printed with denominator
   $\frac{1}{2}\delta$ as $x \ge e^{(3G - 2 + \frac{2}{3}\delta) / (\frac{1}{2}\delta)}$ rather than
   $\frac{1}{3}\delta$. At $\delta = 3$, $G = 1$ (which satisfies $|\varepsilon(\nu)| \le \delta / 3$

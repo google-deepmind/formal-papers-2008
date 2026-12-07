@@ -31,7 +31,7 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 
 Formalization of the concluding soliton parameter regimes and the remark comparing with Radyna's
 perturbation-theory framework in Section 14 (`main.tex:2300-2351`,
-`arXiv:0809.4322v1`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`,
+`arXiv:0809.4322v2`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`):
 
 ## Main declarations
@@ -52,7 +52,7 @@ perturbation-theory framework in Section 14 (`main.tex:2300-2351`,
 
 ## Formalization notes
 
-Corresponds to Section 14 (`main.tex:2300-2351`, `arXiv:0809.4322v1`), including `Remark 14.1`
+Corresponds to Section 14 (`main.tex:2300-2351`, `arXiv:0809.4322v2`), including `Remark 14.1`
 (`radyna_perturbation_approximation` uses $A(\varepsilon) = 2\varepsilon(v - u_0) / \int \theta^2$
 from `main.tex:2302`).
 -/

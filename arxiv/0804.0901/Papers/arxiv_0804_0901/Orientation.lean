@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Hao Pan and Li-Lu Zhao, "Clique numbers of graphs and irreducible exact m-covers of Z",
-arXiv:0804.0901v1 (2008-04-06), https://arxiv.org/abs/0804.0901. Original paper copyright (c) 2008
+arXiv:0804.0901v3 (2008-04-06), https://arxiv.org/abs/0804.0901. Original paper copyright (c) 2008
 the authors, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -21,7 +21,7 @@ import Mathlib.Order.Prod.Lex.Basic
 
 Formalizes the graph-orientation and triangle-free chromatic preliminaries from Section 2 of
 Hao Pan and Li-Lu Zhao, *Clique numbers of graphs and irreducible exact $m$-covers of $\mathbb{Z}$*
-(`arXiv:0804.0901v1`), `main.tex`:
+(`arXiv:0804.0901v3`), `main.tex`:
 
 1. **Reachable acyclic orientation** (`exists_acyclicOrientation_reachable`, `\label{Di}`):
    every finite connected simple graph with a distinguished root vertex admits an acyclic

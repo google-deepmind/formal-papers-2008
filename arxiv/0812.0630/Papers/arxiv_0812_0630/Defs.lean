@@ -24,7 +24,7 @@ import Mathlib.Analysis.CStarAlgebra.Fuglede
 
 This module formalizes the foundational objects and axioms of sequential operator effect algebras
 from Liu Weihua and Wu Junde, *The Uniqueness Problem of Sequence Product on Operator Effect
-Algebra $\mathcal{E}(H)$* (`arXiv:0812.0630v1`), under standard Lean axioms:
+Algebra $\mathcal{E}(H)$* (`arXiv:0812.0630v3`), under standard Lean axioms:
 
 1. **Quantum effects** `QuantumEffect H` ($\mathcal{E}(H)$): bounded linear operators `A` on a
    complex Hilbert space `H` satisfying `0 ≤ A ≤ 1` in the Loewner order, equipped with partial
@@ -57,7 +57,7 @@ Algebra $\mathcal{E}(H)$* (`arXiv:0812.0630v1`), under standard Lean axioms:
 
 ## Source correspondence
 
-`main.tex` (`arXiv:0812.0630v1`, Section 1):
+`main.tex` (`arXiv:0812.0630v3`, Section 1):
 * Operator effect algebra $\mathcal{E}(H)$ and sharp projections $\mathcal{P}(H)$:
   `QuantumEffect`, `QuantumEffect.oneSub`, `QuantumEffect.scale`, `QuantumEffect.add`,
   `QuantumEffect.IsProjectionEffect`, `QuantumEffect.ofProjection`.

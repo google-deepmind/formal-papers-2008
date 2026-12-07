@@ -25,7 +25,7 @@ import TauCeti.Analysis.InnerProductSpace.NormalOperator
 # The Twisted Lüders Sequential Product on Quantum Effects
 
 This module formalizes Section 4 of Liu Weihua and Wu Junde, *The Uniqueness Problem of Sequence
-Product on Operator Effect Algebra $\mathcal{E}(H)$* (`arXiv:0812.0630v1`), in Lean with standard
+Product on Operator Effect Algebra $\mathcal{E}(H)$* (`arXiv:0812.0630v3`), in Lean with standard
 axioms:
 
 1. **Twisted Lüders products (`parametricTwistedProduct` and `twistedLudersProduct`)**: the
@@ -71,7 +71,7 @@ axioms:
 
 ## Source correspondence
 
-`main.tex` (`arXiv:0812.0630v1`, Section 4):
+`main.tex` (`arXiv:0812.0630v3`, Section 4):
 * Twisted product $A \circ B = A^{1/2} A^i B A^{-i} A^{1/2}$ and $t$-parametric family
   (Remark 1): `parametricTwistedProduct`, `twistedLudersProduct`.
 * Theorem 4.1: `parametricTwistedProduct_add`, `one_parametricTwistedProduct`,

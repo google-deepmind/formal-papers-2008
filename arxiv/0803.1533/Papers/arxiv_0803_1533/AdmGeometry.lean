@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: L. A. Glinka, "Quantum gravity as the way
-   from spacetime to space quantum states thermodynamics", arXiv:0803.1533 (v1),
+   from spacetime to space quantum states thermodynamics", arXiv:0803.1533 (v6),
    https://arxiv.org/abs/0803.1533. Original paper copyright (c) 2008 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -46,7 +46,7 @@ import TauCeti.Analysis.Calculus.FDeriv.Det.Basic
 
 Formalization under standard Lean axioms of Sections 2 and 3 of L. A. Glinka,
 *Quantum gravity as the way from spacetime to space quantum states thermodynamics*
-(`arXiv:0803.1533v1`), covering:
+(`arXiv:0803.1533v6`), covering:
 
 1. **Canonical $3+1$ ADM metric, inverse, determinant, and unit timelike normal**:
    reconstruction of the $4$-dimensional Lorentzian spacetime metric $g_{\mu\nu}$ and its inverse
@@ -107,26 +107,26 @@ Formalization under standard Lean axioms of Sections 2 and 3 of L. A. Glinka,
 
 ## Formalization Notes
 
-1. **Sign of the $4$-metric determinant (eq. (12), `arXiv:0803.1533v1`)**: The source states
+1. **Sign of the $4$-metric determinant (eq. (12), `arXiv:0803.1533v6`)**: The source states
    $g = N^2 h$. In Lorentzian signature $(-,+,+,+)$ with $g_{00} = -N^2 + N_i N^i$, column
    elimination yields $\det g = -N^2 \det h$ (`admMetric4_det`), refuted for $g = N^2 h$ at
    $N = 1$, $N^i = 0$, $h = I_3$ (`admMetric4_det_counterexample`).
 2. **Unit timelike normal vector and covector signs (eqs. (16)–(19),
-   `arXiv:0803.1533v1`)**: The source writes $n^\mu = [-1/N, -N^i/N]$, $n_\mu = [-N, 0]$, and
+   `arXiv:0803.1533v6`)**: The source writes $n^\mu = [-1/N, -N^i/N]$, $n_\mu = [-N, 0]$, and
    $n^\mu n_\mu = 1$. For nonzero shift $N^i \neq 0$, $[-1/N, -N^i/N]$ is not orthogonal to
    constant-time slices since $(g n)_i = -2 N_i / N \neq 0$. Setting $n^\mu = [-1/N, +N^i/N]$
    restores $(g n)_i = 0$ and formal contraction $n^\mu n_\mu = 1$, while metric index lowering
    gives $g_{\mu\nu} n^\nu = [+N, 0] = -n_\mu$ (and $g_{\mu\nu}(-n^\nu) = [-N, 0] = n_\mu$) with
    Lorentzian norm $g_{\mu\nu} n^\mu n^\nu = -1$ (`admMetric4_mulVec_admNormalVec`,
    `admMetric4_quadForm_admNormalVec`, `admNormalVec_paper_not_dual_counterexample`).
-3. **Kinetic contraction sign (eq. (14), `arXiv:0803.1533v1`)**: Contracting
+3. **Kinetic contraction sign (eq. (14), `arXiv:0803.1533v6`)**: Contracting
    the covariant DeWitt metric
    $G_{ijkl} = \frac{1}{2} h^{-1/2}(h_{ik}h_{jl} + h_{il}h_{jk} - h_{ij}h_{kl})$ with
    $\pi^{ij} = \sqrt{h}(h^{ij} K^a_a - K^{ij})$ yields
    $\sqrt{h}\bigl((K^2)^i_i - (K^i_i)^2\bigr)$ (`dewittMetric_contract_momentum`), opposite in sign
    to the $+\sqrt{h}\bigl((K^i_i)^2 - (K^2)^i_i\bigr)$ term written in the Hamiltonian constraint.
 4. **Matrix-inverse variation and reduced Wheeler–DeWitt first-derivative term
-   (eqs. (47)–(54), `arXiv:0803.1533v1`)**: Treating $h^{ij}$ as the entrywise
+   (eqs. (47)–(54), `arXiv:0803.1533v6`)**: Treating $h^{ij}$ as the entrywise
    reciprocal $1/h_{ij}$ omits the off-diagonal and trace-coupled terms in
    $\delta(h^{-1}) = -h^{-1}(\delta h)h^{-1}$ (`inv_entrywise_ne_matrix_inv_counterexample`) and
    drops the first-derivative contribution $h(h^{ij}h^{kl} - h^{il}h^{jk})\psi'(h)$ in

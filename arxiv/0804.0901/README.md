@@ -1,8 +1,10 @@
-# Formalization of `arXiv:0804.0901v1`
+# Formalization of `arXiv:0804.0901v3`
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Complete, `sorry`-free Lean 4 (`v4.36.0`) formalization under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`) of Hao Pan and Li-Lu Zhao, *Clique numbers of
-graphs and irreducible exact $m$-covers of $\mathbb{Z}$* (`arXiv:0804.0901v1`, `2008-04-06`),
+graphs and irreducible exact $m$-covers of $\mathbb{Z}$* (`arXiv:0804.0901v3`, `2008-04-06`),
 from `main.tex`.
 
 ## Source & Attribution
@@ -11,7 +13,7 @@ from `main.tex`.
 - **Authors**: Hao Pan, Li-Lu Zhao
 - **Copyright**: Copyright © 2008 Hao Pan and Li-Lu Zhao (retained by the authors under the source
   license).
-- **Source**: [https://arxiv.org/abs/0804.0901](https://arxiv.org/abs/0804.0901) (`arXiv:0804.0901v1`,
+- **Source**: [https://arxiv.org/abs/0804.0901](https://arxiv.org/abs/0804.0901) (`arXiv:0804.0901v3`,
   `2008-04-06`)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0),
   [https://creativecommons.org/licenses/by/3.0/](https://creativecommons.org/licenses/by/3.0/),
@@ -29,9 +31,9 @@ from `main.tex`.
 ## Formalization Notes
 
 All compiled theorem and lemma statements in `main.tex`
-(`arXiv:0804.0901v1`, `2008-04-06`) hold as stated. One inductive proof step requires adjustment:
+(`arXiv:0804.0901v3`, `2008-04-06`) hold as stated. One inductive proof step requires adjustment:
 
-- **Proof of Lemma 2.1 (`main.tex:157-172`, `arXiv:0804.0901v1`)**:
+- **Proof of Lemma 2.1 (`main.tex:157-172`, `arXiv:0804.0901v3`)**:
   In the inductive step for $|V| > 2$, the proof sets $V' = V \setminus \{v_0\}$ and $G' = G[V']$,
   picks a neighbor $v_1 \in V'$ of $v_0$, and applies the induction hypothesis directly to $G'$ to
   obtain an acyclic orientation $\overrightarrow{G'}$ in which every vertex of $V' \setminus \{v_1\}$

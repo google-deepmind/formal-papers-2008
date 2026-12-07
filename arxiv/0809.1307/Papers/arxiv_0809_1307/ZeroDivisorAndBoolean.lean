@@ -341,9 +341,10 @@ private lemma finite_minimalPrimes_of_isRadical_ne_top {s : RingStarOperation R 
     obtain ⟨P, hP, hPQ⟩ := Ideal.exists_minimalPrimes_le (I := I) (J := Q) hIQ
     exact False.elim (hQ_max.prop.2.2.2 P (hS_mem P hP) hPQ)
 
-/-- **Sahandi's minimal-prime finiteness theorem for rings with zero divisors**: if `s` is
-finitary, `I` is a quasi-`s`-ideal, and every minimal prime ideal over `I` is the radical of an
-ideal whose extension to `K` is `s`-finite, then `I.minimalPrimes` is finite. -/
+/-- **Remark 2.12(1)** (`main.tex:462–490`, Sahandi's minimal-prime finiteness theorem for rings
+with zero divisors): if `s` is finitary, `I` is a quasi-`s`-ideal, and every minimal prime ideal
+over `I` is the radical of an ideal whose extension to `K` is `s`-finite, then `I.minimalPrimes`
+is finite. -/
 theorem ringStar_finite_minimalPrimes_of_forall_eq_radical {s : RingStarOperation R K}
     (hs : s.IsFinitary) {I : Ideal R} (hI : s.IsQuasiIdeal I)
     (hfin : ∀ P ∈ I.minimalPrimes,
@@ -363,9 +364,9 @@ section Specializations
 
 variable {R K : Type*} [CommRing R] [CommRing K] [Algebra R K] [IsFractionRing R K]
 
-/-- Specialization of minimal-prime finiteness to `tRingStarOperation R K`: if `I` is a
-quasi-$t$-ideal and every minimal prime over `I` is the radical of a $t$-finite ideal, then
-`I.minimalPrimes` is finite. -/
+/-- **Remark 2.12(1)** (`main.tex:462–490`): Specialization of minimal-prime finiteness to
+`tRingStarOperation R K`: if `I` is a quasi-$t$-ideal and every minimal prime over `I` is the
+radical of a $t$-finite ideal, then `I.minimalPrimes` is finite. -/
 theorem tRingStarOperation_finite_minimalPrimes_of_isQuasiIdeal
     {I : Ideal R} (hI : (tRingStarOperation R K).IsQuasiIdeal I)
     (hfin : ∀ P ∈ I.minimalPrimes, ∃ L : Ideal R,
@@ -374,7 +375,8 @@ theorem tRingStarOperation_finite_minimalPrimes_of_isQuasiIdeal
   ringStar_finite_minimalPrimes_of_forall_eq_radical
     (isFinitary_tRingStarOperation R K) hI hfin
 
-/-- Specialization of minimal-prime finiteness to `vRingStarOperation R K` when it is finitary. -/
+/-- **Remark 2.12(1)** (`main.tex:462–490`): Specialization of minimal-prime finiteness to
+`vRingStarOperation R K` when it is finitary. -/
 theorem vRingStarOperation_finite_minimalPrimes_of_isQuasiIdeal
     (hv : (vRingStarOperation R K).IsFinitary)
     {I : Ideal R} (hI : (vRingStarOperation R K).IsQuasiIdeal I)
@@ -950,9 +952,9 @@ private lemma eq_finset_sum_basis_of_forall_ge_zero {b : EventConstZModTwo} {N :
     have hiN : i < N := Finset.mem_range.mp hi
     split_ifs <;> simp [show n ≠ i by omega]
 
-/-- Complete classification of minimal prime ideals of `EventConstZModTwo`: every minimal
-prime (in fact every prime ideal) is either a coordinate prime `eventConstCoordPrime i` or the
-limit prime `eventConstLimitPrime`. -/
+/-- **Remark 2.12(2)** (`main.tex:505–514`): Complete classification of minimal prime ideals of
+`EventConstZModTwo`: every minimal prime (in fact every prime ideal) is either a coordinate prime
+`eventConstCoordPrime i` or the limit prime `eventConstLimitPrime`. -/
 theorem minimalPrimes_eventConstZModTwo_eq :
     minimalPrimes EventConstZModTwo = Set.range eventConstCoordPrime ∪ {eventConstLimitPrime} := by
   ext P
@@ -1035,7 +1037,8 @@ theorem eventConstLimitPrime_ne_eventConstCoordPrime (i : ℕ) :
   simp only [↓reduceIte] at hmem
   exact absurd hmem (by decide)
 
-/-- `EventConstZModTwo` has infinitely many minimal prime ideals. -/
+/-- **Remark 2.12(2)** (`main.tex:505–514`): `EventConstZModTwo` has infinitely many minimal prime
+ideals. -/
 theorem infinite_minimalPrimes_eventConstZModTwo :
     (minimalPrimes EventConstZModTwo).Infinite := by
   rw [minimalPrimes_eventConstZModTwo_eq]
@@ -1057,12 +1060,14 @@ theorem eventConstCoordPrime_eq_span (i : ℕ) :
   · subst hni; simp [mem_eventConstCoordPrime_iff.mp ha]
   · simp [hni]
 
-/-- Every coordinate minimal prime `eventConstCoordPrime i` is principal. -/
+/-- **Remark 2.12(2)** (`main.tex:505–514`): Every coordinate minimal prime
+`eventConstCoordPrime i` is principal. -/
 theorem isPrincipal_eventConstCoordPrime (i : ℕ) : (eventConstCoordPrime i).IsPrincipal := by
   rw [eventConstCoordPrime_eq_span i]
   infer_instance
 
-/-- The limit minimal prime `eventConstLimitPrime` is not finitely generated. -/
+/-- **Remark 2.12(2)** (`main.tex:505–514`): The limit minimal prime `eventConstLimitPrime` is
+not finitely generated. -/
 theorem not_fg_eventConstLimitPrime : ¬ eventConstLimitPrime.FG := by
   rintro ⟨S, hS⟩
   have hmem : ∀ s : S, ∃ N : ℕ, ∀ n ≥ N, ((s : EventConstZModTwo) : ℕ → ZMod 2) n = 0 :=
@@ -1096,9 +1101,9 @@ theorem not_exists_fg_radical_eq_eventConstLimitPrime :
   rw [(isRadical_of_eventConstZModTwo J).radical] at hJrad
   exact not_fg_eventConstLimitPrime (hJrad ▸ hJfg)
 
-/-- Among the infinitely many minimal primes of `EventConstZModTwo`,
-`eventConstLimitPrime` is the unique one that is not the radical of a finitely generated
-ideal. -/
+/-- **Remark 2.12(2)** (`main.tex:505–514`): Among the infinitely many minimal primes of
+`EventConstZModTwo`, `eventConstLimitPrime` is the unique one that is not the radical of a
+finitely generated ideal. -/
 theorem not_exists_fg_radical_eq_iff_eq_eventConstLimitPrime
     {P : Ideal EventConstZModTwo} (hP : P ∈ minimalPrimes EventConstZModTwo) :
     (¬ ∃ J : Ideal EventConstZModTwo, J.FG ∧ P = J.radical) ↔ P = eventConstLimitPrime := by

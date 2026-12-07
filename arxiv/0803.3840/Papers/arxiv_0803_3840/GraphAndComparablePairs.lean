@@ -21,40 +21,40 @@ import Mathlib.Data.Fintype.Perm
 # Comparable Set Pairs, Tree Embeddings, and the Height-$2$ Subposet Case
 
 This module formalizes the preliminary section ("Proof idea") of Boris Bukh,
-*Set families with a forbidden subposet* (`arXiv:0803.3840v2`), establishing:
+*Set families with a forbidden subposet* (`arXiv:0803.3840v3`), establishing:
 
 1. **Supersaturation of comparable pairs**: any family $\mathcal{F} \subseteq 2^{[n]}$ of size at
    least $(1 + \varepsilon)\binom{n}{\lfloor n / 2 \rfloor}$ contains at least
    $\frac{1}{10} n \varepsilon |\mathcal{F}|$ strict inclusion pairs $F_1 \subset F_2$ in
-   $\mathcal{F}$ (`Papers.«arxiv-0803.3840».le_card_strictSubsetPairs_of_card_ge`).
+   $\mathcal{F}$ (`Papers.arxiv_0803_3840.le_card_strictSubsetPairs_of_card_ge`).
 2. **Height-$2$ tree-poset embedding**: any finite poset $P$ of height $2$ whose Hasse diagram is a
    tree embeds as a weak subposet into every family $\mathcal{F} \subseteq 2^{[n]}$ ($n \ge 1$) of
    size at least $(1 + 20|P|/n)\binom{n}{\lfloor n / 2 \rfloor}$
-   (`Papers.«arxiv-0803.3840».isWeakSubposet_of_posetDepth_eq_two`), proved via minimum-degree
+   (`Papers.arxiv_0803_3840.isWeakSubposet_of_posetDepth_eq_two`), proved via minimum-degree
    subgraph extraction in the comparability graph and greedy tree extension against linear
    extensions.
 3. **Average-degree tree containment**: every finite tree $T$ admits an explicit average-degree
    threshold $d_0(T)$ above which every finite nonempty simple graph contains a copy of $T$
-   (`Papers.«arxiv-0803.3840».exists_avgDegree_threshold_isContained`), proved by leaf induction
+   (`Papers.arxiv_0803_3840.exists_avgDegree_threshold_isContained`), proved by leaf induction
    without passing to minimum-degree subgraphs.
 
 ## Main declarations
 
-- `Papers.«arxiv-0803.3840».le_card_strictSubsetPairs_of_card_ge`: supersaturation lower bound on
+- `Papers.arxiv_0803_3840.le_card_strictSubsetPairs_of_card_ge`: supersaturation lower bound on
   strict inclusion pairs in $\mathcal{F} \subseteq \mathrm{Finset}\,(\mathrm{Fin}\,n)$.
-- `Papers.«arxiv-0803.3840».isWeakSubposet_of_posetDepth_eq_two`: weak subposet embedding of any
+- `Papers.arxiv_0803_3840.isWeakSubposet_of_posetDepth_eq_two`: weak subposet embedding of any
   finite tree-Hasse poset of height $2$ into dense set families.
-- `Papers.«arxiv-0803.3840».exists_avgDegree_threshold_isContained`: existence of an average-degree
+- `Papers.arxiv_0803_3840.exists_avgDegree_threshold_isContained`: existence of an average-degree
   containment threshold $d_0(T)$ for every finite tree $T$.
 
 ## Source correspondence
 
 From `treeposetturan.tex`:
 
-- Lemma 2: `Papers.«arxiv-0803.3840».le_card_strictSubsetPairs_of_card_ge`.
+- Lemma 2: `Papers.arxiv_0803_3840.le_card_strictSubsetPairs_of_card_ge`.
 - Proof of the $h(P) = 2$ case of Theorem 1:
-  `Papers.«arxiv-0803.3840».isWeakSubposet_of_posetDepth_eq_two`.
-- Proposition 3: `Papers.«arxiv-0803.3840».exists_avgDegree_threshold_isContained`.
+  `Papers.arxiv_0803_3840.isWeakSubposet_of_posetDepth_eq_two`.
+- Proposition 3: `Papers.arxiv_0803_3840.exists_avgDegree_threshold_isContained`.
 -/
 
 public section

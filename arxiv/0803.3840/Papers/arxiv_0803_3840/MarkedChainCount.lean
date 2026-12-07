@@ -19,7 +19,7 @@ import Mathlib.Tactic.Positivity
 # Maximal Boolean Chains, $k$-Marked Chains, and Bukh's Bottleneck Bad-Chain Bound
 
 Maximal-chain and $k$-marked-chain counting on $\mathcal{P}(\mathrm{Fin}\,n)$ for Boris Bukh's
-asymptotic determination of $\mathrm{ex}(n, P)$ for tree-Hasse posets (`arXiv:0803.3840v2`):
+asymptotic determination of $\mathrm{ex}(n, P)$ for tree-Hasse posets (`arXiv:0803.3840v3`):
 
 1. **Maximal Boolean chains**: `IsMaximalBooleanChain M` ($|M| = n + 1$ and chain, or unique set
    of each size $0 \le r \le n$), `maximalBooleanChains n` of size $n!$ with $|F|!(n - |F|)!$
@@ -37,7 +37,7 @@ asymptotic determination of $\mathrm{ex}(n, P)$ for tree-Hasse posets (`arXiv:08
 
 ## Main declarations
 
-All declarations below reside in `namespace Papers.«arxiv-0803.3840»`:
+All declarations below reside in `namespace Papers.arxiv_0803_3840`:
 
 - `IsMaximalBooleanChain`, `isMaximalBooleanChain_def`, `isMaximalBooleanChain_iff`,
   `isMaximalBooleanChain_iff_existsUnique_card`, `IsMaximalBooleanChain.existsUnique_card`,
@@ -80,7 +80,7 @@ line 467 momentarily writes "for some $s$"); parameterizing by `hs : s ≤ k` is
 fixed-$s$ bound.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_0803_3840
 
@@ -233,13 +233,13 @@ def IsMaximalBooleanChain {n : ℕ} (M : Finset (Finset (Fin n))) : Prop :=
 /-- Definitional unfolding of `IsMaximalBooleanChain`. -/
 theorem isMaximalBooleanChain_def {n : ℕ} (M : Finset (Finset (Fin n))) :
     IsMaximalBooleanChain M =
-      Maximal (fun S : Set (Finset (Fin n)) ↦ IsChain (· ⊆ ·) S) (M : Set (Finset (Fin n))) :=
+      Maximal (fun S : Set (Finset (Fin n)) ↦ IsChain (· ⊆ ·) S) (M : Set (Finset (Fin n))) := by
   rfl
 
 /-- Characterization of `IsMaximalBooleanChain`: a family $M \subseteq
 \mathcal{P}(\mathrm{Fin}\,n)$ is a maximal chain if and only if $|M| = n + 1$ and $M$ is a chain
 under subset inclusion. -/
-@[simp, grind =]
+@[grind =]
 theorem isMaximalBooleanChain_iff {n : ℕ} {M : Finset (Finset (Fin n))} :
     IsMaximalBooleanChain M ↔ #M = n + 1 ∧ IsChain (· ⊆ ·) (M : Set (Finset (Fin n))) := by
   have hsub_univ : M ⊆ Icc (∅ : Finset (Fin n)) univ := fun X _ ↦
@@ -338,7 +338,7 @@ def maximalBooleanChains (n : ℕ) : Finset (Finset (Finset (Fin n))) :=
 
 /-- Definitional unfolding of `maximalBooleanChains`. -/
 theorem maximalBooleanChains_def (n : ℕ) :
-    maximalBooleanChains n = Finset.univ.filter IsMaximalBooleanChain :=
+    maximalBooleanChains n = Finset.univ.filter IsMaximalBooleanChain := by
   rfl
 
 /-- Membership characterization for `maximalBooleanChains`. -/
@@ -496,13 +496,15 @@ def IsMarkedChain (n k : ℕ) (L : Finset (Finset (Fin n)) × (Fin k → Finset 
 /-- Definitional unfolding of `IsMarkedChain`. -/
 theorem isMarkedChain_def (n k : ℕ) (L : Finset (Finset (Fin n)) × (Fin k → Finset (Fin n))) :
     IsMarkedChain n k L =
-      (IsMaximalBooleanChain L.1 ∧ (∀ i : Fin k, L.2 i ∈ L.1) ∧ StrictAnti L.2) := rfl
+      (IsMaximalBooleanChain L.1 ∧ (∀ i : Fin k, L.2 i ∈ L.1) ∧ StrictAnti L.2) := by
+  rfl
 
 /-- Characterization of `IsMarkedChain`. -/
-@[simp, grind =]
+@[grind =]
 theorem isMarkedChain_iff {n k : ℕ} {L : Finset (Finset (Fin n)) × (Fin k → Finset (Fin n))} :
     IsMarkedChain n k L ↔
-      IsMaximalBooleanChain L.1 ∧ (∀ i : Fin k, L.2 i ∈ L.1) ∧ StrictAnti L.2 := Iff.rfl
+      IsMaximalBooleanChain L.1 ∧ (∀ i : Fin k, L.2 i ∈ L.1) ∧ StrictAnti L.2 := by
+  exact Iff.rfl
 
 /-- A $k$-marked chain $L = (M, \mu)$ has markers in $\mathcal{F}$ if `IsMarkedChain n k L` holds
 and $\mu(i) \in \mathcal{F}$ for every $i \in \mathrm{Fin}\,k$. -/
@@ -513,13 +515,15 @@ def IsMarkedChainIn {n : ℕ} (k : ℕ) (ℱ : Finset (Finset (Fin n)))
 /-- Definitional unfolding of `IsMarkedChainIn`. -/
 theorem isMarkedChainIn_def {n : ℕ} (k : ℕ) (ℱ : Finset (Finset (Fin n)))
     (L : Finset (Finset (Fin n)) × (Fin k → Finset (Fin n))) :
-    IsMarkedChainIn k ℱ L = (IsMarkedChain n k L ∧ ∀ i : Fin k, L.2 i ∈ ℱ) := rfl
+    IsMarkedChainIn k ℱ L = (IsMarkedChain n k L ∧ ∀ i : Fin k, L.2 i ∈ ℱ) := by
+  rfl
 
 /-- Characterization of `IsMarkedChainIn`. -/
-@[simp, grind =]
+@[grind =]
 theorem isMarkedChainIn_iff {n k : ℕ} {ℱ : Finset (Finset (Fin n))}
     {L : Finset (Finset (Fin n)) × (Fin k → Finset (Fin n))} :
-    IsMarkedChainIn k ℱ L ↔ IsMarkedChain n k L ∧ ∀ i : Fin k, L.2 i ∈ ℱ := Iff.rfl
+    IsMarkedChainIn k ℱ L ↔ IsMarkedChain n k L ∧ ∀ i : Fin k, L.2 i ∈ ℱ := by
+  exact Iff.rfl
 
 /-- The finite collection of all $k$-marked chains in $\mathcal{P}(\mathrm{Fin}\,n)$ whose markers
 belong to $\mathcal{F}$. -/
@@ -532,7 +536,8 @@ noncomputable def markedChainsIn {n : ℕ} (k : ℕ) (ℱ : Finset (Finset (Fin 
 theorem markedChainsIn_def {n : ℕ} (k : ℕ) (ℱ : Finset (Finset (Fin n))) :
     markedChainsIn k ℱ =
       let _ := Classical.decPred (IsMarkedChainIn k ℱ)
-      Finset.univ.filter (IsMarkedChainIn k ℱ) := rfl
+      Finset.univ.filter (IsMarkedChainIn k ℱ) := by
+  rfl
 
 /-- Membership characterization for `markedChainsIn`. -/
 @[simp, grind =]
@@ -548,16 +553,19 @@ def dualMarkedChain {n k : ℕ} (L : Finset (Finset (Fin n)) × (Fin k → Finse
 
 /-- Definitional unfolding of `dualMarkedChain`. -/
 theorem dualMarkedChain_def {n k : ℕ} (L : Finset (Finset (Fin n)) × (Fin k → Finset (Fin n))) :
-    dualMarkedChain L = (L.1ᶜˢ, fun i ↦ (L.2 i.rev)ᶜ) := rfl
+    dualMarkedChain L = (L.1ᶜˢ, fun i ↦ (L.2 i.rev)ᶜ) := by
+  rfl
 
 @[simp, grind =]
 theorem dualMarkedChain_fst {n k : ℕ} (L : Finset (Finset (Fin n)) × (Fin k → Finset (Fin n))) :
-    (dualMarkedChain L).1 = L.1ᶜˢ := rfl
+    (dualMarkedChain L).1 = L.1ᶜˢ := by
+  rfl
 
 @[simp, grind =]
 theorem dualMarkedChain_snd_apply {n k : ℕ}
     (L : Finset (Finset (Fin n)) × (Fin k → Finset (Fin n))) (i : Fin k) :
-    (dualMarkedChain L).2 i = (L.2 i.rev)ᶜ := rfl
+    (dualMarkedChain L).2 i = (L.2 i.rev)ᶜ := by
+  rfl
 
 /-- Applying `dualMarkedChain` twice returns the original $k$-marked chain. -/
 @[simp]
@@ -872,7 +880,8 @@ theorem isTopBottleneck_def {n : ℕ} (m : ℕ) {s k : ℕ} (hs : s ≤ k) (ℱ 
     (top : Fin s → Finset (Fin n)) :
     IsTopBottleneck m hs ℱ 𝓛 top = (∃ S : Finset (Finset (Fin n)), S ⊆ ℱ ∧ #S < m ∧
       ∀ L ∈ 𝓛, (∀ i : Fin s, L.2 (Fin.castLE hs i) = top i) →
-        ∃ j : Fin k, s ≤ (j : ℕ) ∧ L.2 j ∈ S) := rfl
+        ∃ j : Fin k, s ≤ (j : ℕ) ∧ L.2 j ∈ S) := by
+  rfl
 
 /-- Characterization of `IsTopBottleneck`. -/
 @[simp, grind =]
@@ -881,7 +890,8 @@ theorem isTopBottleneck_iff {n m s k : ℕ} {hs : s ≤ k} {ℱ : Finset (Finset
     {top : Fin s → Finset (Fin n)} :
     IsTopBottleneck m hs ℱ 𝓛 top ↔ ∃ S : Finset (Finset (Fin n)), S ⊆ ℱ ∧ #S < m ∧
       ∀ L ∈ 𝓛, (∀ i : Fin s, L.2 (Fin.castLE hs i) = top i) →
-        ∃ j : Fin k, s ≤ (j : ℕ) ∧ L.2 j ∈ S := Iff.rfl
+        ∃ j : Fin k, s ≤ (j : ℕ) ∧ L.2 j ∈ S := by
+  exact Iff.rfl
 
 /-- The subfamily of $k$-marked chains $L \in \mathcal{L}$ whose first $s$ markers do not form an
 $m$-top-bottleneck with respect to $\mathcal{F}$ and $\mathcal{L}$. -/
@@ -899,7 +909,8 @@ theorem goodMarkedChains_def {n : ℕ} (m : ℕ) {s k : ℕ} (hs : s ≤ k) (ℱ
     goodMarkedChains m hs ℱ 𝓛 =
       let _ := Classical.decPred fun L : Finset (Finset (Fin n)) × (Fin k → Finset (Fin n)) ↦
         ¬ IsTopBottleneck m hs ℱ 𝓛 (fun i ↦ L.2 (Fin.castLE hs i))
-      𝓛.filter fun L ↦ ¬ IsTopBottleneck m hs ℱ 𝓛 (fun i ↦ L.2 (Fin.castLE hs i)) := rfl
+      𝓛.filter fun L ↦ ¬ IsTopBottleneck m hs ℱ 𝓛 (fun i ↦ L.2 (Fin.castLE hs i)) := by
+  rfl
 
 /-- Membership characterization for `goodMarkedChains`. -/
 @[simp, grind =]
@@ -926,7 +937,8 @@ theorem badMarkedChains_def {n : ℕ} (m : ℕ) {s k : ℕ} (hs : s ≤ k) (ℱ 
     badMarkedChains m hs ℱ 𝓛 =
       let _ := Classical.decPred fun L : Finset (Finset (Fin n)) × (Fin k → Finset (Fin n)) ↦
         IsTopBottleneck m hs ℱ 𝓛 (fun i ↦ L.2 (Fin.castLE hs i))
-      𝓛.filter fun L ↦ IsTopBottleneck m hs ℱ 𝓛 (fun i ↦ L.2 (Fin.castLE hs i)) := rfl
+      𝓛.filter fun L ↦ IsTopBottleneck m hs ℱ 𝓛 (fun i ↦ L.2 (Fin.castLE hs i)) := by
+  rfl
 
 /-- Membership characterization for `badMarkedChains`. -/
 @[simp, grind =]

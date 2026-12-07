@@ -26,7 +26,7 @@ import Mathlib.Basic.Real.Basic
 Formalization of Section 12 ("Embedding of Schwartz Distributions in
 ${}^*\mathcal{E}(\mathbb{R}^d)$", `main.tex:1696-1831`) of Guy Berger, "Non-Standard Analysis,
 Multiplication of Schwartz Distributions and Delta-Like Solution of Hopf's Equation"
-(`arXiv:0809.4322v1`). We define the canonical linear embedding
+(`arXiv:0809.4322v2`). We define the canonical linear embedding
 $\Sigma : \mathcal{D}'(\mathbb{R}^d) \hookrightarrow {}^*\mathcal{E}(\mathbb{R}^d)$ via
 $\Sigma(T) = \langle T \ast \varphi \rangle$, prove its injectivity (`Lemma 12.1`), show
 that $\Sigma(P) = {}^*P$ on every complex multivariate polynomial $P$ (`Theorem 12.1`,

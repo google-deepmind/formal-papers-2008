@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/0807.1620"
     source_category: "arxiv"
     arxiv: "0807.1620"
+    arxiv_version: "v1"
     submitted_date: "2008-07-10"
     venue: "arXiv math.CO (2008)"
     note: "Staged arXiv version (vN) is not recorded in offline source provenance; per policy, arxiv_version is omitted rather than guessed."

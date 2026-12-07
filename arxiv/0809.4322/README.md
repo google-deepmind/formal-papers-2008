@@ -1,13 +1,15 @@
-# Non-Standard Analysis, Multiplication of Schwartz Distributions and Delta-Like Solution of Hopf's Equation (`arXiv:0809.4322v1`)
+# Non-Standard Analysis, Multiplication of Schwartz Distributions and Delta-Like Solution of Hopf's Equation (`arXiv:0809.4322v2`)
 
-Lean 4 formalization of Guy Berger's preprint *"Non-Standard Analysis, Multiplication of Schwartz Distributions and Delta-Like Solution of Hopf's Equation"* (`arXiv:0809.4322v1`, `main.tex`), organized across 17 modules inside `namespace Papers.arxiv_0809_4322` and re-exported by [`Papers/arxiv-0809.4322.lean`](Papers/arxiv_0809_4322/).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Guy Berger's preprint *"Non-Standard Analysis, Multiplication of Schwartz Distributions and Delta-Like Solution of Hopf's Equation"* (`arXiv:0809.4322v2`, `main.tex`), organized across 17 modules inside `namespace Papers.arxiv_0809_4322` and re-exported by [`Papers/arxiv-0809.4322.lean`](Papers/arxiv_0809_4322/).
 
 ## Source & Attribution
 
 - **Title**: *Non-Standard Analysis, Multiplication of Schwartz Distributions and Delta-Like Solution of Hopf's Equation*
 - **Author(s)**: Guy Berger
 - **Copyright**: Copyright © 2008 Guy Berger (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/0809.4322 (`arXiv:0809.4322v1`); arXiv math.FA (2008)
+- **Source**: https://arxiv.org/abs/0809.4322 (`arXiv:0809.4322v2`); arXiv math.FA (2008)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -16,7 +18,7 @@ Lean 4 formalization of Guy Berger's preprint *"Non-Standard Analysis, Multiplic
 
 - **Axioms**: Every formalized definition, construction, lemma, proposition, theorem, corollary, and counterexample compiles with zero `sorry`s strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no additional `axiom` or `megatheorem` declarations.
 - **Canonical carriers**: Built directly over Mathlib, TauCeti, and PaperLib carriers, including `Field.IsSetOrdering`, `RatFunc`, `LaurentSeries`, `Ultrafilter`, `Filter.Germ`, `Ultrafilter.InternalSet`, `SchwartzMap` (`𝓢(E, F)`), `TestFunction` (`𝓓(Ω, F)`), `Distribution` (`𝓓'(Ω, F)`), and `IntervalIntegral` / Bochner integration.
-- **Formalization notes & statement clarifications**: Five statements in `arXiv:0809.4322v1` require refined hypotheses or adjusted formulas when formalized literally (`Lemma 11.2`, `Theorem 13.1`, `Example 13.1` item `(iii)` and the pairing sign in `Remark 13.2`, `Lemma 14.1`, and the unconstrained integral conservation law in Section 14). For each, this formalization proves both a verified counterexample illustrating the role of the extra assumption and a repaired theorem capturing the intended mathematical result; see [Formalization Notes](#formalization-notes) for exact citations and details.
+- **Formalization notes & statement clarifications**: Five statements in `arXiv:0809.4322v2` require refined hypotheses or adjusted formulas when formalized literally (`Lemma 11.2`, `Theorem 13.1`, `Example 13.1` item `(iii)` and the pairing sign in `Remark 13.2`, `Lemma 14.1`, and the unconstrained integral conservation law in Section 14). For each, this formalization proves both a verified counterexample illustrating the role of the extra assumption and a repaired theorem capturing the intended mathematical result; see [Formalization Notes](#formalization-notes) for exact citations and details.
 - **Perturbation-theory comparison scope**: In Section 14 (`Remark 14.1`, *Connection with Perturbation Theory*, `main.tex:2320–2333`), `radyna_perturbation_approximation` and `radyna_perturbation_approximation_zero_bg` establish the $O(\varepsilon^n)$ perturbation bound using Berger's explicit amplitude scaling $A(\varepsilon) = 2\varepsilon(v - u_0) / \int \theta^2$ (`main.tex:2302`), while `nonstd_uniform_hopf_approximation` establishes the uniform non-standard bound $<\rho^n$ for all $n \in \mathbb{N}$ simultaneously.
 
 ## Module Map
@@ -45,13 +47,13 @@ Submodules in `Papers/arxiv-0809.4322/`:
 
 ## Formalization Notes
 
-This section records the statement clarifications, refined hypotheses, and verified discrepancies identified during formalization of Guy Berger, *"Non-Standard Analysis, Multiplication of Schwartz Distributions and Delta-Like Solution of Hopf's Equation"* (`arXiv:0809.4322v1`, `main.tex`). Every counterexample and repaired statement below is formalized in `namespace Papers.arxiv_0809_4322` and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This section records the statement clarifications, refined hypotheses, and verified discrepancies identified during formalization of Guy Berger, *"Non-Standard Analysis, Multiplication of Schwartz Distributions and Delta-Like Solution of Hopf's Equation"* (`arXiv:0809.4322v2`, `main.tex`). Every counterexample and repaired statement below is formalized in `namespace Papers.arxiv_0809_4322` and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ---
 
 ### 1. Derivative Operator in Uniform Regularization Limit (Lemma 11.2)
 
-- **Compiled location**: Section 11, Lemma 11.2 (`main.tex:1633–1639`, `arXiv:0809.4322v1`).
+- **Compiled location**: Section 11, Lemma 11.2 (`main.tex:1633–1639`, `arXiv:0809.4322v2`).
 - **Source statement**: For $\{\delta_n\}$ a basic sequence and $\tau \in \mathcal{D}(\mathbb{R}^d)$, Lemma 11.2 states *"Also, $\partial^\alpha(\delta_n \ast \tau) \to \tau$ uniformly for every $\alpha \in \mathbb{N}_0^d$."*
 - **Formalization note**: The derivative operator $\partial^\alpha$ is omitted on the right-hand limit: since $\partial^\alpha(\delta_n \ast \tau) = \delta_n \ast \partial^\alpha \tau$, the sequence converges uniformly to $\partial^\alpha \tau$ rather than to $\tau$.
 - **Formal counterexample**: [`Papers.arxiv_0809_4322.erratum_basicSeq_conv_not_tendsto_raw_tau`](Papers/arxiv_0809_4322/DistributionRegularization.lean) constructs an explicit smooth bump $\tau \in \mathcal{D}(\mathbb{R}^1)$ with $\tau(0) = 0$ and $\tau'(0) = 1$, a sequence $\delta_n \in \mathcal{B}_{n+1}$, and multi-index $\alpha = (1)$, proving that $\partial^\alpha(\delta_n \ast \tau)$ does not converge uniformly to $\tau$.
@@ -61,7 +63,7 @@ This section records the statement clarifications, refined hypotheses, and verif
 
 ### 2. Holomorphy vs. $\mathbb{R}$-Smoothness in Conservation Laws (Theorem 13.1)
 
-- **Compiled location**: Section 13, Theorem 13.1 (`main.tex:1842–1859`, `arXiv:0809.4322v1`).
+- **Compiled location**: Section 13, Theorem 13.1 (`main.tex:1842–1859`, `arXiv:0809.4322v2`).
 - **Source statement**: Theorem 13.1 assumes $F \in \mathcal{C}^\infty(\mathbb{C})$ and concludes that $u_t + \left[{}^*F(u)\right]_x = 0$, $u_t + {}^*F'(u) u_x = 0$, and $\frac{d}{dt}\int_a^b u(x,t)\,dx = {}^*F(u(a,t)) - {}^*F(u(b,t))$ are equivalent for all $u \in {}^*\mathcal{E}(\Omega)$.
 - **Formalization note**: Real smoothness $\mathcal{C}^\infty(\mathbb{C})$ on $\mathbb{C} \cong \mathbb{R}^2$ does not imply complex differentiability, whereas `(ii)` and the proof's chain rule $\left[{}^*F(u)\right]_x = {}^*F'(u) u_x$ require $F$ to be holomorphic (entire) on $\mathbb{C}$ (or, in the real setting, $F \in \mathcal{C}^\infty(\mathbb{R}, \mathbb{R})$ with real-valued $u$). For non-holomorphic $\mathbb{R}$-smooth maps such as $F(z) = \Re z$ or $F(z) = \overline{z}$, the complex derivative $F'(z)$ does not exist at any $z \in \mathbb{C}$.
 - **Formal counterexamples**: [`Papers.arxiv_0809_4322.erratum_conservation_laws_nonholomorphic_re`](Papers/arxiv_0809_4322/ConservationLaws.lean) (for $F(z) = \Re z$) and [`Papers.arxiv_0809_4322.erratum_conservation_laws_nonholomorphic_conj`](Papers/arxiv_0809_4322/ConservationLaws.lean) (for $F(z) = \overline{z}$) prove `ContDiff ℝ ∞ F` while showing `∀ z : ℂ, ¬ DifferentiableAt ℂ F z`.
@@ -71,7 +73,7 @@ This section records the statement clarifications, refined hypotheses, and verif
 
 ### 3. Shock-Wave Spatial Integral Formula and Weak-Pairing Sign (Example 13.1 & Remark 13.2)
 
-- **Compiled location**: Section 13, Example 13.1 (*Hopf Equation*) item `(iii)` (`main.tex:2005–2013`) and Remark 13.2 (*Weak Solution*, `main.tex:2030–2032`, `arXiv:0809.4322v1`).
+- **Compiled location**: Section 13, Example 13.1 (*Hopf Equation*) item `(iii)` (`main.tex:2005–2013`) and Remark 13.2 (*Weak Solution*, `main.tex:2030–2032`, `arXiv:0809.4322v2`).
 - **Source statements**:
   1. Example 13.1 item `(iii)` evaluates both $\frac{d}{dt}\int_a^b 2v H(x-vt)\,dx$ and $\frac{1}{2}[u^2(a,t)-u^2(b,t)] = 2v^2[H(a-vt) - H(b-vt)]$ unconditionally as $-2v^2 H(vt - a)$.
   2. The displayed equation in Remark 13.2 (`main.tex:2030–2032`) equates $\iint_\Omega [u\tau_t + F(u)\tau_x]\,dx\,dt$ with $\langle u_t + [F(u)]_x, \tau \rangle$, omitting the integration-by-parts minus sign.
@@ -85,7 +87,7 @@ This section records the statement clarifications, refined hypotheses, and verif
 
 ### 4. Translation Invariance of Moment Identities (Lemma 14.1)
 
-- **Compiled location**: Section 14, Lemma 14.1 (`main.tex:2174–2185`, `arXiv:0809.4322v1`).
+- **Compiled location**: Section 14, Lemma 14.1 (`main.tex:2174–2185`, `arXiv:0809.4322v2`).
 - **Source statement**: Lemma 14.1 assumes for a single fixed $n$ that $\int f^2(x)\,dx \int f(x) x^n\,dx = \int f^2(x) x^n\,dx$, and concludes that $g(x) = f(x - k)$ satisfies $\int g^2(x)\,dx \int g(x) x^n\,dx = \int g^2(x) x^n\,dx$.
 - **Formalization note**: Expanding $(y + k)^n = \sum_{j=0}^n \binom{n}{j} k^{n-j} y^j$ in the proof uses the moment identity for **all** $0 \le j \le n$, not just for $j = n$.
 - **Formal counterexample**: [`Papers.arxiv_0809_4322.erratum_hopfMoment_translate_single_n`](Papers/arxiv_0809_4322/HopfMomentExistence.lean) exhibits an even Schwartz bump $f$ normalized to $\int f = 2$ (so the $n = 1$ identity reduces to $0 = 0$) and translation $k = 1$, for which $(\int g^2)(\int g(x)x\,dx) = 2 \int f^2 \ne \int f^2 = \int g^2(x)x\,dx$ because the $j = 0$ relation fails.
@@ -95,7 +97,7 @@ This section records the statement clarifications, refined hypotheses, and verif
 
 ### 5. Non-Standard Velocities and Decay Control in the Section 14 Conservation Law
 
-- **Compiled location**: Section 14, unnumbered integral conservation law (`main.tex:2248–2299`, `arXiv:0809.4322v1`).
+- **Compiled location**: Section 14, unnumbered integral conservation law (`main.tex:2248–2299`, `arXiv:0809.4322v2`).
 - **Source statement**: States that if $\Theta \in {}^*\mathcal{S}(\mathbb{R})$ satisfies the moment conditions and $\Theta(0) = 0$, then $u(x,t) = u_0 + \frac{A}{\rho}\Theta\bigl(\frac{x-vt}{\rho}\bigr)$ satisfies $\frac{d}{dt}\int_a^b u(x,t)\,dx \overset{\rho}{=} \frac{1}{2}[u^2(a,t) - u^2(b,t)]$ for all $a, b \in \mathbb{R}$, $t > 0$ (with $u_0, A, v \in \mathcal{M}_\rho({}^*\mathbb{R})$).
 - **Formalization note**: Two hypotheses are needed beyond the printed statement:
   1. **Endpoint separation / velocity regime**: Even when $\Theta$ has compact support $[-|\ln\rho|, |\ln\rho|]$, by the intermediate value theorem there exists $y_0 \in {}^*\mathbb{R} \setminus \{0\}$ with $|y_0| \le |\ln\rho|$ (note that $y_0$ may itself be infinitely large) and $\Theta(y_0) = \frac{1}{8|\ln\rho|}$. Since $\rho |\ln\rho|$ is infinitesimal, $y_0 \rho \approx 0$, so the finite non-standard velocity $v = 1 - y_0 \rho \approx 1$ satisfies $a \ne vt$ at $a = 1, t = 1$ while $(a - vt)/\rho = y_0$ lies inside $\operatorname{supp}\Theta$ and $(b - vt)/\rho = \rho^{-1} + y_0 > |\ln\rho|$ lies outside it ($b = 2$). For $u_0 = 0$, the left-hand side $\frac{Av}{\rho}\Theta(y_0) = \frac{2v^2}{\int\Theta^2}\Theta(y_0)$ is linear in $\Theta(y_0)$ whereas the quadratic boundary flux is $O(\Theta(y_0)^2)$, giving a discrepancy bounded below by $\frac{15}{512|\ln\rho|} > \rho$ (violating $\overset{\rho}{=}$ even though $u_0, v, A \in \mathcal{M}_\rho$, $v \in \mathcal{F}$, and $u$ still solves the weak Hopf PDE $\overset{\rho}{\simeq}$).
@@ -110,5 +112,5 @@ This section records the statement clarifications, refined hypotheses, and verif
 
 ### 6. Perturbation-Theory Amplitude Scaling (Remark 14.1)
 
-- **Compiled location**: Section 14, Remark 14.1 (*Connection with Perturbation Theory*, `main.tex:2320–2333`, `arXiv:0809.4322v1`).
+- **Compiled location**: Section 14, Remark 14.1 (*Connection with Perturbation Theory*, `main.tex:2320–2333`, `arXiv:0809.4322v2`).
 - **Formalization note**: Remark 14.1 writes the comparison with M. Radyna's perturbation result as $u(x, t) = \frac{A}{\varepsilon}\Theta_n\bigl(\frac{x-vt}{\varepsilon}\bigr)$ without explicitly substituting the $\varepsilon$-dependent amplitude relation $A(\varepsilon) = \frac{2\varepsilon(v - u_0)}{\int\Theta_n^2\,dy}$ (`main.tex:2302`). In [`Papers.arxiv_0809_4322.radyna_perturbation_approximation`](Papers/arxiv_0809_4322/HopfRegimes.lean) and [`Papers.arxiv_0809_4322.radyna_perturbation_approximation_zero_bg`](Papers/arxiv_0809_4322/HopfRegimes.lean), the classical perturbation approximation is formalized with this exact scaling $A(\varepsilon) = 2\varepsilon(v - u_0)/\int\theta^2$.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: L. A. Glinka, "Quantum gravity as the way
-   from spacetime to space quantum states thermodynamics", arXiv:0803.1533 (v1),
+   from spacetime to space quantum states thermodynamics", arXiv:0803.1533 (v6),
    https://arxiv.org/abs/0803.1533. Original paper copyright (c) 2008 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Formalization of Sections 4.1, 4.2, and 4.3 (through the correlator representations of the
 monodromy and second-quantization matrices) of L. A. Glinka, *"Quantum gravity as the way from
-spacetime to space quantum states thermodynamics"* (`arXiv:0803.1533v1`), proved under standard
+spacetime to space quantum states thermodynamics"* (`arXiv:0803.1533v6`), proved under standard
 Lean axioms.
 
 ## Main declarations

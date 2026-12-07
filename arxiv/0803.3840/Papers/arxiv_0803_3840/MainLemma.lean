@@ -20,14 +20,14 @@ import Papers.arxiv_0803_3840.TreePosetLeafInterval
 # Spanning Marked-Chain Embedding for Saturated Tree-Hasse Posets
 
 This module formalizes the core inductive embedding lemma of Boris Bukh, *Set families with a
-forbidden subposet* (`arXiv:0803.3840v2`), proving that any sufficiently large family $\mathcal{L}$
+forbidden subposet* (`arXiv:0803.3840v3`), proving that any sufficiently large family $\mathcal{L}$
 of $k$-marked chains in a middle-layer, chain-bounded set family
 $\mathcal{F} \subseteq \mathcal{P}(\mathrm{Fin}\,n)$ supports an injective monotone embedding of
 any chain-saturated finite poset $P$ of height $k \ge 2$ whose Hasse diagram is a tree.
 
 ## Main declarations
 
-All declarations below reside in `namespace Papers.«arxiv-0803.3840»`:
+All declarations below reside in `namespace Papers.arxiv_0803_3840`:
 
 - `exists_embedding_spanning_markedChains`: repaired sharp inductive form of Bukh's core embedding
   lemma, yielding an injective monotone map $\pi : P \to \mathcal{F}$ together with a spanning
@@ -44,16 +44,16 @@ All declarations below reside in `namespace Papers.«arxiv-0803.3840»`:
 From `treeposetturan.tex`:
 
 - Lemma 7 (lines 428–555):
-  `Papers.«arxiv-0803.3840».exists_embedding_spanning_markedChains`,
-  `Papers.«arxiv-0803.3840».isWeakSubposet_of_card_markedChains_ge`, and
-  `Papers.«arxiv-0803.3840».exists_embedding_all_maximal_chains_markedChainsIn`.
+  `Papers.arxiv_0803_3840.exists_embedding_spanning_markedChains`,
+  `Papers.arxiv_0803_3840.isWeakSubposet_of_card_markedChains_ge`, and
+  `Papers.arxiv_0803_3840.exists_embedding_all_maximal_chains_markedChainsIn`.
 
 ## Formalization Notes
 
 In Lemma 7 (lines 428–441, specifically lines 439–440), the paper states that every
 maximal chain of the embedded copy of $P$ belongs to $\mathcal{L}$ for an arbitrary subfamily
-$\mathcal{L}$; as documented in `Papers/arxiv-0803.3840/README.md` (`## Formalization Notes`) and
-`Papers/arxiv-0803.3840/MainLemmaCounterexample.lean`, the inductive proof constructs and requires
+$\mathcal{L}$; as documented in `README.md` (`## Formalization Notes`) and
+`Papers/arxiv_0803_3840/MainLemmaCounterexample.lean`, the inductive proof constructs and requires
 only a spanning family of maximal chains in $\mathcal{L}$ (one through every $p \in P$), which
 suffices for all downstream applications and recovers all maximal chains when
 $\mathcal{L} = \mathrm{markedChainsIn}\,k\,\mathcal{F}$.
@@ -134,7 +134,7 @@ private lemma exists_maximalBooleanChain_superset {n : ℕ} {D : Finset (Finset 
     ∃ M : Finset (Finset (Fin n)), D ⊆ M ∧ IsMaximalBooleanChain M := by
   classical
   obtain ⟨M, hDM, hM_max⟩ := exists_maximal_isChain_superset (P := Finset (Fin n)) hD
-  refine ⟨M, hDM, hM_max.1, fun S hS hMS X hXS ↦ ?_⟩
+  refine ⟨M, hDM, (isMaximalBooleanChain_def M).mpr ⟨hM_max.1, fun S hS hMS X hXS ↦ ?_⟩⟩
   let S' : Finset (Finset (Fin n)) := S.toFinset
   have hS'_ch : IsChain (· ≤ ·) (S' : Set (Finset (Fin n))) := by
     simpa [S'] using hS
@@ -166,7 +166,8 @@ private theorem exists_embedding_spanning_markedChains_base {P : Type*} [Partial
   have hfac_pos : (0 : ℝ) < (n.factorial : ℝ) := Nat.cast_pos.mpr (Nat.factorial_pos n)
   have h𝓛_pos : (0 : ℝ) < (#𝓛 : ℝ) := lt_of_lt_of_le (by positivity) hcard
   obtain ⟨L, hL𝓛⟩ := card_pos.mp (Nat.cast_pos.mp h𝓛_pos)
-  obtain ⟨⟨_, _, hL_anti⟩, hL_mem⟩ := h𝓛 L hL𝓛
+  obtain ⟨hL_mc, hL_mem⟩ := isMarkedChainIn_iff.mp (h𝓛 L hL𝓛)
+  obtain ⟨_, _, hL_anti⟩ := isMarkedChain_iff.mp hL_mc
   obtain ⟨f, hf_strict, hf_range⟩ :=
     exists_strictMono_range_eq_of_isChain (C := (Finset.univ : Finset P)) (by simpa using hch)
   have hcard_univ : k = #(Finset.univ : Finset P) := by rw [card_univ]; exact hcardP
@@ -421,7 +422,8 @@ private theorem exists_embedding_spanning_markedChains_step.{u}
   have hM_max : Maximal (fun S : Finset P ↦ IsChain (· ≤ ·) (S : Set P))
       (I ∪ Cpos.map (Function.Embedding.subtype _)) := by
     convert hsplit.2.2
-  have hLu_anti : StrictAnti L_u.2 := (h𝓛 L_u (h𝓛'_sub hLu_mem)).1.2.2
+  have hLu_anti : StrictAnti L_u.2 :=
+    (isMarkedChain_iff.mp (isMarkedChainIn_iff.mp (h𝓛 L_u (h𝓛'_sub hLu_mem))).1).2.2
   have htop := top_markers_eq_image_upper_segment hs_pos hsk hC'_max.1 huC' hπ'_inj hπ'_mono
     hLu_anti hLu_range hCpos_card
   let S : Finset (Finset (Fin n)) := Finset.univ.image π'
@@ -430,7 +432,8 @@ private theorem exists_embedding_spanning_markedChains_step.{u}
     exact hcardP'_lt
   obtain ⟨Lt, hLt_mem, hLt_top, hLt_avoid⟩ :=
     exists_mem_of_mem_goodMarkedChains h𝓛 hLu_mem hS_lt
-  obtain ⟨⟨_, _, hLt_anti⟩, hLt_in_ℱ⟩ := h𝓛 Lt hLt_mem
+  obtain ⟨hLt_mc, hLt_in_ℱ⟩ := isMarkedChainIn_iff.mp (h𝓛 Lt hLt_mem)
+  obtain ⟨_, _, hLt_anti⟩ := isMarkedChain_iff.mp hLt_mc
   have hLt_u : Lt.2 ⟨s - 1, by omega⟩ = π' u' := by
     have h1 := hLt_top ⟨s - 1, by omega⟩
     exact h1.trans htop.1
@@ -735,8 +738,8 @@ theorem exists_embedding_all_maximal_chains_markedChainsIn {P : Type*} [PartialO
     obtain ⟨j, _, rfl⟩ := mem_image.mp (mem_coe.mp hB)
     exact (le_total j i).imp (fun h ↦ hμ_anti.antitone h) (fun h ↦ hμ_anti.antitone h)
   obtain ⟨M, hDM, hM_max⟩ := exists_maximalBooleanChain_superset hD_ch
-  refine ⟨(M, μ), mem_markedChainsIn.mpr ⟨⟨hM_max,
-    fun i ↦ hDM (mem_image_of_mem μ (mem_univ i)), hμ_anti⟩, fun _ ↦ hπ_mem _⟩, ?_⟩
+  refine ⟨(M, μ), mem_markedChainsIn.mpr (isMarkedChainIn_iff.mpr ⟨isMarkedChain_iff.mpr ⟨hM_max,
+    fun i ↦ hDM (mem_image_of_mem μ (mem_univ i)), hμ_anti⟩, fun _ ↦ hπ_mem _⟩), ?_⟩
   ext X
   simp only [Set.mem_range, Set.mem_image]
   constructor

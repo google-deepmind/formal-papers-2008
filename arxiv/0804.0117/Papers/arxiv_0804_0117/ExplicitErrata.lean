@@ -113,18 +113,18 @@ theorem exLam₂_smul_exPsi₁_not_mem_span_zero :
       (u ^ 2 • d₁) • exPsi₁ (0, 0) + (u ^ 2 • d₂) • exPsi₂ (0, 0) := by
     rw [smul_add, smul_assoc, smul_assoc]
   have hclr := op2_row0_cleared_mulVec (0, 0)
-  have hlin : (u ^ 2 • d₁ - op2_00_cleared (0, 0)) • exPsi₁ (0, 0) +
-      (u ^ 2 • d₂ - op2_01_cleared (0, 0)) • exPsi₂ (0, 0) = 0 := by
+  have hlin : (u ^ 2 • d₁ - op2Cleared00 (0, 0)) • exPsi₁ (0, 0) +
+      (u ^ 2 • d₂ - op2Cleared01 (0, 0)) • exPsi₂ (0, 0) = 0 := by
     calc _ = ((u ^ 2 • d₁) • exPsi₁ (0, 0) + (u ^ 2 • d₂) • exPsi₂ (0, 0)) -
-            (op2_00_cleared (0, 0) • exPsi₁ (0, 0) + op2_01_cleared (0, 0) • exPsi₂ (0, 0)) := by
+            (op2Cleared00 (0, 0) • exPsi₁ (0, 0) + op2Cleared01 (0, 0) • exPsi₂ (0, 0)) := by
           rw [sub_smul, sub_smul]; abel
       _ = u ^ 2 • (d₁ • exPsi₁ (0, 0) + d₂ • exPsi₂ (0, 0)) -
             u ^ 2 • (exLam₂ • exPsi₁ (0, 0)) := by rw [hu2_lhs, hclr]
       _ = 0 := by rw [hd, sub_self]
   have hzero := (Fintype.linearIndependent_iff.mp linearIndependent_diffOp2_exPsi_zero)
-    ![u ^ 2 • d₁ - op2_00_cleared (0, 0), u ^ 2 • d₂ - op2_01_cleared (0, 0)] (by
+    ![u ^ 2 • d₁ - op2Cleared00 (0, 0), u ^ 2 • d₂ - op2Cleared01 (0, 0)] (by
       simpa [Fin.sum_univ_two] using hlin)
-  have hd2_eq : u ^ 2 • d₂ = op2_01_cleared (0, 0) := sub_eq_zero.mp (hzero 1)
+  have hd2_eq : u ^ 2 • d₂ = op2Cleared01 (0, 0) := sub_eq_zero.mp (hzero 1)
   have hc := congrArg (fun D : DiffOp2 (0, 0) ↦ germEval (0, 0) (D.coeff 2 0)) hd2_eq
   rw [DiffOp2.coeff_smul_germ, op2_01_cleared_def, coeff_mkOrder2DiffOp_two_zero, map_mul,
     map_pow, hu_eval, zero_pow (by norm_num), zero_mul, germEval_smul, map_mul, germEval_expGerm,

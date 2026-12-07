@@ -30,7 +30,7 @@ import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
 Formalization of Section 4 ("Ultrafilter on $\mathcal{D}(\mathbb{R}^d)$") of Guy Berger,
 "Non-Standard Analysis, Multiplication of Schwartz Distributions and Delta-Like Solution of Hopf's
-Equation" (`arXiv:0809.4322v1`). We define the decreasing sequence of basic sets $\mathcal{B}_n$
+Equation" (`arXiv:0809.4322v2`). We define the decreasing sequence of basic sets $\mathcal{B}_n$
 of symmetric real-valued test functions on $\mathbb{R}^d$ with shrinking support, normalized
 integral, vanishing moments of order $1 \le |\alpha| \le n$, and $L^1$ norm in $[1, 1 + 1/n)$.
 We construct elements of $\mathcal{B}_n$ explicitly via tensor products of Lagrange-weighted

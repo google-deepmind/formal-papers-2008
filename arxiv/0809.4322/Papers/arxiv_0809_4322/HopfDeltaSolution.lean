@@ -31,7 +31,7 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 # Non-Standard Delta-Like Solution of Hopf's Equation
 
 Formalization of the non-standard analysis part of Section 14 ("Generalized Delta-like Solution of
-the Hopf Equation", `arXiv:0809.4322v1`) of Guy Berger's paper, proved under standard Lean axioms
+the Hopf Equation", `arXiv:0809.4322v2`) of Guy Berger's paper, proved under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`):
 
 * `nonstdHopfMomentSet m`: the non-standard extension ${}^*S_m \subseteq

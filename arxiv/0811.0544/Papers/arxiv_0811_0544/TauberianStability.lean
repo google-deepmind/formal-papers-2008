@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nguyen Van Minh, "Asymptotic Behavior of
-   Individual Orbits of Discrete Systems", arXiv:0811.0544 (v1),
+   Individual Orbits of Discrete Systems", arXiv:0811.0544 (v4),
    https://arxiv.org/abs/0811.0544. Original paper copyright (c) 2008 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import TauCeti.Analysis.Complex.Laurent.Series
 # Tauberian Stability Theorems for Individual Orbits
 
 Section 2.2 (Theorem 2.8, Remark 2.9, and Theorem 2.10) of Nguyen Van Minh,
-*Asymptotic Behavior of Individual Orbits of Discrete Systems* (`arXiv:0811.0544v1`), generalized
+*Asymptotic Behavior of Individual Orbits of Discrete Systems* (`arXiv:0811.0544v4`), generalized
 over any admissible submodule `M` satisfying `ConditionH M` and specialized to `M = c0Submodule X`.
 
 ## Main declarations
@@ -389,7 +389,7 @@ private lemma removable_singularity_of_ball_nhds (q : lp (fun _ : ℕ ↦ X) ∞
       resolventExt_eq_of_norm_ne_one M q hwnorm]
 
 /-- First-order pole eigenvector property (cf. Taylor 1958, Theorem 5.8-A; Yosida 1977, Theorem 3,
-cited in Theorem 2.8 of `arXiv:0811.0544v1`): if `ξ₀ ∈ σ_M(q)` is an isolated point of `σ_M(q)`,
+cited in Theorem 2.8 of `arXiv:0811.0544v4`): if `ξ₀ ∈ σ_M(q)` is an isolated point of `σ_M(q)`,
 then `ξ₀` is an eigenvalue of `\bar S` with a nonzero eigenvector `w₀ ∈ \mathcal{M}_q`. -/
 theorem exists_eigenvector_of_isolated_orbitSpectrumQuot (q : lp (fun _ : ℕ ↦ X) ∞ ⧸ M)
     {ξ₀ : ℂ} (hξ₀ : ξ₀ ∈ orbitSpectrumQuot M q) (hiso : IsIsolatedPointInSpectrum M q ξ₀) :
@@ -492,7 +492,7 @@ theorem exists_isolated_point_of_isClosed_countable_nonempty {K : Set ℂ}
   · rintro rfl
     exact ⟨Metric.mem_ball_self hρpos, y.2⟩
 
-/-- **Theorem 2.8** of `arXiv:0811.0544v1` (generalized to `[ConditionH M]`):
+/-- **Theorem 2.8** of `arXiv:0811.0544v4` (generalized to `[ConditionH M]`):
 if `σ_M(x)` is countable and `\lim_{λ ↓ ξ₀} (λ - ξ₀) R(λ, \bar S) \bar x = 0` for every
 `ξ₀ ∈ σ_M(x)`, then `x ∈ M`. -/
 theorem mem_of_countable_orbitSpectrum (x : lp (fun _ : ℕ ↦ X) ∞)
@@ -517,7 +517,7 @@ theorem mem_of_countable_orbitSpectrum (x : lp (fun _ : ℕ ↦ X) ∞)
       (orbitSpectrum_subset_sphere M x hξ₀) hρpos hρsub (hray ξ₀ hξ₀)
   exact hnotMem ((mem_orbitSpectrum_iff M).mp hξ₀)
 
-/-- **Remark 2.9** of `arXiv:0811.0544v1`: alternative derivation of Theorem 2.1 from
+/-- **Remark 2.9** of `arXiv:0811.0544v4`: alternative derivation of Theorem 2.1 from
 Lemma 2.5, Lemma 2.2, and Theorem 2.8. -/
 theorem shift_sub_self_mem_of_spectrum_inter_sphere_subset_one_via_tauberian {B : X →L[ℂ] X}
     (hspec : spectrum ℂ B ∩ Metric.sphere (0 : ℂ) 1 ⊆ {1})
@@ -544,7 +544,7 @@ theorem shift_sub_self_mem_of_spectrum_inter_sphere_subset_one_via_tauberian {B 
   rw [hd_mk]
   exact tendstoRay_sub_one_smul_resolvent_shift_sub_self M q hq_spec
 
-/-- **Theorem 2.10** of `arXiv:0811.0544v1` (generalized to `[ConditionH M]`):
+/-- **Theorem 2.10** of `arXiv:0811.0544v4` (generalized to `[ConditionH M]`):
 if `σ(B) ∩ Γ` is countable, `x` is a bounded solution of `x (n + 1) = B (x n) + y n` with `y ∈ M`,
 and `\lim_{λ ↓ ξ₀} (λ - ξ₀) R(λ, \bar S) \bar x = 0` for every `ξ₀ ∈ σ(B) ∩ Γ`, then `x ∈ M`. -/
 theorem mem_of_countable_spectrum_inter_sphere {B : X →L[ℂ] X}
@@ -563,7 +563,7 @@ section C0SpecializationsSection22
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
 
-/-- **Theorem 2.8** of `arXiv:0811.0544v1` for `M = c₀(X)`: if
+/-- **Theorem 2.8** of `arXiv:0811.0544v4` for `M = c₀(X)`: if
 `σ_{c₀(X)}(x)` is countable and `\lim_{λ ↓ ξ₀} (λ - ξ₀) R(λ, \bar S) \bar x = 0` for every
 `ξ₀ ∈ σ_{c₀(X)}(x)`, then `lim_{n → ∞} x n = 0`. -/
 theorem tendsto_atTop_nhds_zero_of_countable_orbitSpectrum (x : lp (fun _ : ℕ ↦ X) ∞)
@@ -574,7 +574,7 @@ theorem tendsto_atTop_nhds_zero_of_countable_orbitSpectrum (x : lp (fun _ : ℕ 
     Tendsto (fun n : ℕ ↦ x n) atTop (𝓝 0) :=
   mem_c0Submodule_iff.mp (mem_of_countable_orbitSpectrum (c0Submodule X) x hcount hray)
 
-/-- **Theorem 2.10** of `arXiv:0811.0544v1` for `M = c₀(X)`: if
+/-- **Theorem 2.10** of `arXiv:0811.0544v4` for `M = c₀(X)`: if
 `σ(B) ∩ Γ` is countable, `x` is a bounded solution of `x (n + 1) = B (x n) + y n` with
 `y ∈ c₀(X)`, and `\lim_{λ ↓ ξ₀} (λ - ξ₀) R(λ, \bar S) \bar x = 0` for every `ξ₀ ∈ σ(B) ∩ Γ`,
 then `lim_{n → ∞} x n = 0`. -/

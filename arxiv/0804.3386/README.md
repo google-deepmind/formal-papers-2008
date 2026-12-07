@@ -1,5 +1,7 @@
 # Uncountable Graphs and Invariant Measures on the Set of Universal Countable Graphs
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of F. V. Petrov and A. M. Vershik, *"Uncountable Graphs and Invariant Measures on the Set of Universal Countable Graphs"* (`arXiv:0804.3386v3`, source manuscript dated `30.06.09`).
 
 ## Formalization Notes
@@ -19,7 +21,7 @@ Both claims fail when $m$ is nondegenerate (`IsOpenPosMeasure m`) yet possesses 
 
 #### Compiling Counterexample & Adjusted formulation
 
-- **Witness** (`Papers/arxiv-0804.3386/ContinuousGraphs.lean`): `atomicMixedMeasure` defines the Borel measure $\frac{1}{2}\mathcal{N}(0, 1) + \frac{1}{2}\delta_0$ on $\mathbb{R}$, proved to be a probability measure (`isProbabilityMeasure_atomicMixedMeasure`) and positive on all nonempty open sets (`isOpenPosMeasure_atomicMixedMeasure`), while having an atom at $0$ (`not_nullSingletonClass_atomicMixedMeasure`).
+- **Witness** (`Papers/arxiv_0804_3386/ContinuousGraphs.lean`): `atomicMixedMeasure` defines the Borel measure $\frac{1}{2}\mathcal{N}(0, 1) + \frac{1}{2}\delta_0$ on $\mathbb{R}$, proved to be a probability measure (`isProbabilityMeasure_atomicMixedMeasure`) and positive on all nonempty open sets (`isOpenPosMeasure_atomicMixedMeasure`), while having an atom at $0$ (`not_nullSingletonClass_atomicMixedMeasure`).
 - **Counterexample theorem**: `counterexample_theorem4_corollary1_atomic` proves that for **every** topological graph $T$ on $\mathbb{R}$, pushing forward `Measure.infinitePi (fun _ ↦ atomicMixedMeasure)` along `vertexMap T.edgeSet` gives measure `0` both to `{G | G.IsCountablyUniversal}` and to `{G | G.IsCountablyUniversalCliqueFree s}` for every $s \ge 3$. Concrete instances on the paper's Section 3 graphs (`shiftUniversalGraph`, `shiftTriangleFreeGraph`, `cliqueFreeTopGraph s hs`) are verified in `InvariantMeasures.lean` (`counterexample_shiftUniversal_atomic`, `counterexample_shiftTriangleFree_atomic`, `counterexample_cliqueFreeTopGraph_atomic`).
 - **Formalization**: Adding the atomlessness hypothesis `[NullSingletonClass m]` (matching Definition 2) yields the true statements formalized in `theorem4_universal`, `theorem4_clique_free`, `corollary1_universal`, `corollary1_clique_free`, and `corollary1_triangle_free`.
 

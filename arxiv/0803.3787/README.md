@@ -1,14 +1,16 @@
-# Formalization of *New Proof of the Equation $\sum_{k=1}^\infty \frac{\mu(k)}{k} = 0$* (`arXiv:0803.3787v1`)
+# Formalization of *New Proof of the Equation $\sum_{k=1}^\infty \frac{\mu(k)}{k} = 0$* (`arXiv:0803.3787v2`)
 
-This directory contains a Lean 4 formalization of Edmund Landau's 1899 Berlin doctoral dissertation (*Neuer Beweis der Gleichung $\sum \mu(k)/k = 0$*, Friedrich-Wilhelms University in Berlin, 15 July 1899), translated into English by Michael J. Coons (`arXiv:0803.3787v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+This directory contains a Lean 4 formalization of Edmund Landau's 1899 Berlin doctoral dissertation (*Neuer Beweis der Gleichung $\sum \mu(k)/k = 0$*, Friedrich-Wilhelms University in Berlin, 15 July 1899), translated into English by Michael J. Coons (`arXiv:0803.3787v2`).
 
 ## Formalization Notes
 
-Source formalized: Edmund Landau (1899), *New Proof of the Equation $\sum_{k=1}^\infty \frac{\mu(k)}{k}=0.$*, translated into English by Michael J. Coons, `arXiv:0803.3787v1`.
+Source formalized: Edmund Landau (1899), *New Proof of the Equation $\sum_{k=1}^\infty \frac{\mu(k)}{k}=0.$*, translated into English by Michael J. Coons, `arXiv:0803.3787v2`.
 
-### 1. Section 3 (`main.tex` line 237, `arXiv:0803.3787v1`): Exponential Threshold Denominator $\frac{1}{2}\delta$ vs. $\frac{1}{3}\delta$
+### 1. Section 3 (`main.tex` line 237, `arXiv:0803.3787v2`): Exponential Threshold Denominator $\frac{1}{2}\delta$ vs. $\frac{1}{3}\delta$
 
-- **Source location**: `main.tex`, line 237 (`arXiv:0803.3787v1`, Section 3, between Equations (19) and (20)).
+- **Source location**: `main.tex`, line 237 (`arXiv:0803.3787v2`, Section 3, between Equations (19) and (20)).
 - **Printed statement**: After establishing $|h(x)| \le 3G - 2 + \frac{2}{3}\delta + \frac{2}{3}\delta \log x$, the text writes:
   > *"thus for all $x \ge e^{\frac{3G - 2 + \frac{2}{3}\delta}{\frac{1}{2}\delta}}$, we have $3G - 2 + \frac{2}{3}\delta \le \frac{1}{3}\delta \log x$, so that $|h(x)| \le \frac{1}{3}\delta \log x + \frac{2}{3}\delta \log x = \delta \log x$."*
 - **Mathematical note**: Taking logarithms of $x \ge e^{(3G - 2 + \frac{2}{3}\delta)/(\frac{1}{2}\delta)}$ yields $3G - 2 + \frac{2}{3}\delta \le \frac{1}{2}\delta \log x$ rather than $\frac{1}{3}\delta \log x$; the denominator $\frac{1}{2}\delta$ is a typographical slip for $\frac{1}{3}\delta$. Because $3G - 2 + \frac{2}{3}\delta > 0$ for all $G \ge 1$ and $\delta > 0$, equality at $x = e^{(3G - 2 + \frac{2}{3}\delta)/(\frac{1}{2}\delta)}$ always violates $3G - 2 + \frac{2}{3}\delta \le \frac{1}{3}\delta \log x$.
@@ -20,14 +22,14 @@ Source formalized: Edmund Landau (1899), *New Proof of the Equation $\sum_{k=1}^
 - **Title**: *New Proof of the Equation $\sum_{k=1}^\infty \frac{\mu(k)}{k}=0.$*
 - **Author(s)**: Edmund Landau (English translation by Michael J. Coons)
 - **Copyright**: Dedicated to the public domain under Creative Commons Public Domain Dedication and Certification (`Translation © M. J. Coons 2007.`).
-- **Source**: https://arxiv.org/abs/0803.3787 (`arXiv:0803.3787v1`); arXiv `math.HO` (2008)
+- **Source**: https://arxiv.org/abs/0803.3787 (`arXiv:0803.3787v2`); arXiv `math.HO` (2008)
 - **Source Paper License**: Creative Commons Public Domain Dedication and Certification (https://creativecommons.org/licenses/publicdomain/)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (see https://creativecommons.org/licenses/publicdomain/).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope & Foundations
 
-All mathematical definitions, identities, quantitative inequalities, and asymptotic limits across the Introduction and Sections 1–4 of `arXiv:0803.3787v1` are formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero custom or external axioms:
+All mathematical definitions, identities, quantitative inequalities, and asymptotic limits across the Introduction and Sections 1–4 of `arXiv:0803.3787v2` are formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero custom or external axioms:
 
 - **External input proved from foundational libraries**: Landau's proof takes as its single analytic input the Prime Number Theorem of Hadamard (1896) and de la Vallée Poussin (1896) in Chebyshev form, $\lim_{x \to \infty} \vartheta(x) / x = 1$. In this formalization, `Papers.arxiv_0803_3787.tendsto_theta_div_atTop` is proved unconditionally under standard Lean axioms from `ArithmeticFunction.theta_isEquivalent_id` (which specializes the Prime Ideal Theorem over $\mathbb{Q}$).
 - **Ordered partial sums vs. unconditional summability**: Following Landau's explicit definition (`main.tex` line 148), $\sum_{k=1}^\infty \frac{\mu(k)}{k} = 0$ is formalized via convergence of ordered partial sums $\lim_{x \to \infty} \sum_{k=1}^{\lfloor x \rfloor} \frac{\mu(k)}{k} = 0$ (`tendsto_moebiusRecipSum_atTop`, `tendsto_sum_Icc_floor_moebius_div_atTop`) and $\lim_{N \to \infty} \sum_{k=1}^N \frac{\mu(k)}{k} = 0$ (`tendsto_sum_Icc_moebius_div_atTop`, `tendsto_sum_range_moebius_div_atTop`). In addition, `not_summable_moebius_div` proves that $k \mapsto \mu(k) / k$ is not unconditionally (absolutely) summable in $\mathbb{R}$, confirming that the series converges conditionally rather than absolutely.

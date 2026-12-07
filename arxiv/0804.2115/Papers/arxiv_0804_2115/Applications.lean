@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: L. A. Bokut, Yuqun Chen, Yongshan Chen,
-   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v1,
+   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v2,
    https://arxiv.org/abs/0804.2115, DOI: https://doi.org/10.1016/j.jalgebra.2010.02.021.
    Original paper copyright (c) 2008 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Abel
 /-!
 # Applications of the Tensor Composition–Diamond Lemma
 
-This module formalizes Example 4.1 and Example 4.2 of Bokut, Chen, and Chen (`arXiv:0804.2115v1`).
+This module formalizes Example 4.1 and Example 4.2 of Bokut, Chen, and Chen (`arXiv:0804.2115v2`).
 All proofs rely only on standard Lean axioms.
 
 ## Main declarations
@@ -41,7 +41,7 @@ All proofs rely only on standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:0804.2115v1`):
+Corresponds to `main.tex` (`arXiv:0804.2115v2`):
 Section 4 (lines 860–876) for Example 4.1; Section 4 (lines 879–886) for Example 4.2.
 -/
 

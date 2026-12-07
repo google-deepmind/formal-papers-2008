@@ -1,5 +1,7 @@
 # A Set-Valued Framework for Birth-and-Growth Process (`arXiv:0805.3912v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Giacomo Aletti, Enea G. Bongiorno, and Vincenzo Capasso,
 *"A set-valued framework for birth-and-growth process"* (`arXiv:0805.3912v1`,
 DOI `10.1051/ps/2010009`). Every definition, proposition, lemma, theorem, corollary,

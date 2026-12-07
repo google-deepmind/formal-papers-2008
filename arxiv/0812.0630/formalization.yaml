@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/0812.0630"
     source_category: "arxiv"
     arxiv: "0812.0630"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2008-12-02"
     updated_date: "2009-04-22"
     doi: "10.1088/1751-8113/42/18/185206"

@@ -25,7 +25,7 @@ with Matrix Coefficients* (`arXiv:0804.0117v1`), proves the global division-free
 relation for `exLam₂ • exPsi₁ p₀`, and verifies the eigenfunction equations for `D(λ₁)` and
 `D(λ₂)`:
 
-* `op2_00_cleared`, `op2_01_cleared`, and `op2_row0_cleared_mulVec`: global division-free cleared
+* `op2Cleared00`, `op2Cleared01`, and `op2_row0_cleared_mulVec`: global division-free cleared
   relation for `exLam₂ • exPsi₁ p₀` valid at all `p₀ : ℂ × ℂ` (including `(0, 0)`);
 * `exOp₁`, `exOp₂`, `exOp₃`, `exOp₄`: the four commuting `2 × 2` matrix differential operators
   `D(λ₁), D(λ₂), D(λ₃), D(λ₄)` (incorporating the repaired coefficients in `[D(λ₂)]₂₂`,
@@ -85,7 +85,7 @@ private lemma lam2_r2_poly {R : Type*} [CommRing R] (X Y z₁ w₁ z₂ w₂ : R
 /-! ### Global Cleared Identity for `exLam₂ • exPsi₁ p₀` -/
 
 /-- Cleared `(1, 1)` entry of `(e^x - e^y)^2 D(λ₂)` defined for all `p₀ : ℂ × ℂ`. -/
-def op2_00_cleared (p₀ : ℂ × ℂ) : DiffOp2 p₀ :=
+def op2Cleared00 (p₀ : ℂ × ℂ) : DiffOp2 p₀ :=
   let X := expGerm p₀ 1 0
   let u := X - expGerm p₀ 0 1
   let XY := X * expGerm p₀ 0 1
@@ -93,12 +93,12 @@ def op2_00_cleared (p₀ : ℂ × ℂ) : DiffOp2 p₀ :=
     (-(1 / 4 : ℂ) • XY) (-(1 / 4 : ℂ) • XY) 0
 
 /-- Cleared `(1, 2)` entry of `(e^x - e^y)^2 D(λ₂)` defined for all `p₀ : ℂ × ℂ`. -/
-def op2_01_cleared (p₀ : ℂ × ℂ) : DiffOp2 p₀ :=
+def op2Cleared01 (p₀ : ℂ × ℂ) : DiffOp2 p₀ :=
   let XY := expGerm p₀ 1 0 * expGerm p₀ 0 1
   mkOrder2DiffOp p₀ ((1 / 16 : ℂ) • XY) ((1 / 8 : ℂ) • XY) ((1 / 16 : ℂ) • XY) 0 0 0
 
 theorem op2_00_cleared_def (p₀ : ℂ × ℂ) :
-    op2_00_cleared p₀ =
+    op2Cleared00 p₀ =
       mkOrder2DiffOp p₀ ((1 / 8 : ℂ) • (expGerm p₀ 1 0 * (expGerm p₀ 1 0 - expGerm p₀ 0 1))) 0
         (-(1 / 8 : ℂ) • (expGerm p₀ 1 0 * (expGerm p₀ 1 0 - expGerm p₀ 0 1)))
         (-(1 / 4 : ℂ) • (expGerm p₀ 1 0 * expGerm p₀ 0 1))
@@ -106,7 +106,7 @@ theorem op2_00_cleared_def (p₀ : ℂ × ℂ) :
   (rfl)
 
 theorem op2_01_cleared_def (p₀ : ℂ × ℂ) :
-    op2_01_cleared p₀ =
+    op2Cleared01 p₀ =
       mkOrder2DiffOp p₀ ((1 / 16 : ℂ) • (expGerm p₀ 1 0 * expGerm p₀ 0 1))
         ((1 / 8 : ℂ) • (expGerm p₀ 1 0 * expGerm p₀ 0 1))
         ((1 / 16 : ℂ) • (expGerm p₀ 1 0 * expGerm p₀ 0 1)) 0 0 0 :=
@@ -133,12 +133,12 @@ theorem isUnit_ofNat_germ (p₀ : ℂ × ℂ) (n : ℕ) [hn : n.AtLeastTwo] :
   exact Nat.cast_ne_zero.mpr (Nat.ne_of_gt (lt_trans Nat.zero_lt_one hn.prop))
 
 /-- Global cleared identity valid at every `p₀ : ℂ × ℂ` (including `(0, 0)`):
-`op2_00_cleared p₀ • exPsi₁ p₀ + op2_01_cleared p₀ • exPsi₂ p₀ = u^2 • (exLam₂ • exPsi₁ p₀)`. -/
+`op2Cleared00 p₀ • exPsi₁ p₀ + op2Cleared01 p₀ • exPsi₂ p₀ = u^2 • (exLam₂ • exPsi₁ p₀)`. -/
 theorem op2_row0_cleared_mulVec (p₀ : ℂ × ℂ) :
-    op2_00_cleared p₀ • exPsi₁ p₀ + op2_01_cleared p₀ • exPsi₂ p₀ =
+    op2Cleared00 p₀ • exPsi₁ p₀ + op2Cleared01 p₀ • exPsi₂ p₀ =
       ((expGerm p₀ 1 0 - expGerm p₀ 0 1) ^ 2) • (exLam₂ • exPsi₁ p₀) := by
   rw [exLam₂_def]
-  refine cleared_row1_eq p₀ (op2_00_cleared p₀) (op2_01_cleared p₀) _ _ _ _ _ _ _ _ _ _ _ _
+  refine cleared_row1_eq p₀ (op2Cleared00 p₀) (op2Cleared01 p₀) _ _ _ _ _ _ _ _ _ _ _ _
     (op2_00_cleared_def p₀) (op2_01_cleared_def p₀) ((expGerm p₀ 1 0 - expGerm p₀ 0 1) ^ 2)
     2 le_rfl exLam₂Num satisfiesGluingIdN_exLam₂Num fun z₁ w₁ z₂ w₂ ↦ ?_
   have h16 := lam2_r1_poly (expGerm p₀ 1 0) (expGerm p₀ 0 1)

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: L. A. Bokut, Yuqun Chen, Yongshan Chen,
-   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v1,
+   "Composition-Diamond Lemma for Tensor Product of Free Algebras", arXiv:0804.2115v2,
    https://arxiv.org/abs/0804.2115, DOI: https://doi.org/10.1016/j.jalgebra.2010.02.021.
    Original paper copyright (c) 2008 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -29,7 +29,7 @@ import TauCeti.RingTheory.MvPolynomial.MonomialOrder
 
 This module proves Lemmas 4.3–4.4 and Theorem 4.5 (the Eisenbud–Peeva–Sturmfels lifting theorem
 from minimal commutative Gröbner bases to associative Gröbner–Shirshov bases) in Section 4 of
-Bokut, Chen, and Chen (`arXiv:0804.2115v1`), building on the commutative-to-noncommutative bridge
+Bokut, Chen, and Chen (`arXiv:0804.2115v2`), building on the commutative-to-noncommutative bridge
 in `Papers.arxiv_0804_2115.CommutativeBridge`.
 
 ## Main declarations
@@ -46,7 +46,7 @@ in `Papers.arxiv_0804_2115.CommutativeBridge`.
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:0804.2115v1`), Section 4,
+Corresponds to `main.tex` (`arXiv:0804.2115v2`), Section 4,
 lines 920–1038 (Lemmas 4.3–4.4 and Theorem 4.5). All proofs rely only on standard Lean axioms.
 -/
 

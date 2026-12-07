@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Edmund Landau, "New Proof of the Equation
-   $\sum_{k=1}^\infty \frac{\mu(k)}{k}=0.$", arXiv:0803.3787 (v1),
-   https://arxiv.org/abs/0803.3787v1. Public domain dedication under CC Public Domain
+   $\sum_{k=1}^\infty \frac{\mu(k)}{k}=0.$", arXiv:0803.3787 (v2),
+   https://arxiv.org/abs/0803.3787v2. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
    README.md.
@@ -22,7 +22,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Order
 # Prime-Power Decomposition of the Logarithmically Weighted Möbius Sum
 
 Formalization under standard Lean axioms of Section 2 of Edmund Landau's 1899 Berlin
-dissertation (translated by Michael J. Coons, `arXiv:0803.3787v1`).
+dissertation (translated by Michael J. Coons, `arXiv:0803.3787v2`).
 
 By expanding $\log k = \sum_{p \mid k} \log p$ for squarefree $k$ in the logarithmically weighted
 Möbius reciprocal sum $f(x) = \sum_{k=1}^{\lfloor x \rfloor} \frac{\mu(k) \log k}{k}$ and applying

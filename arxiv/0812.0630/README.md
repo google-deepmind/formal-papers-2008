@@ -1,18 +1,20 @@
 # The Uniqueness Problem of Sequence Product on Operator Effect Algebra $\mathcal{E}(H)$
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *The Uniqueness Problem of Sequence Product on Operator Effect Algebra $\varepsilon (H)$*
 - **Author(s)**: Liu Weihua, Wu Junde
 - **Copyright**: Copyright © 2008 Liu Weihua, Wu Junde (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/0812.0630 (`arXiv:0812.0630v1`); DOI: https://doi.org/10.1088/1751-8113/42/18/185206; J. Phys. A: Math. Theor. 42 (2009), 185206-185215
+- **Source**: https://arxiv.org/abs/0812.0630 (`arXiv:0812.0630v3`); DOI: https://doi.org/10.1088/1751-8113/42/18/185206; J. Phys. A: Math. Theor. 42 (2009), 185206-185215
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This formalization covers all definitions, lemmas, theorems, corollaries, and the negative resolution of Gudder's Problem 1.1 in Liu Weihua and Wu Junde's *The Uniqueness Problem of Sequence Product on Operator Effect Algebra $\mathcal{E}(H)$* (`arXiv:0812.0630v1`), proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This formalization covers all definitions, lemmas, theorems, corollaries, and the negative resolution of Gudder's Problem 1.1 in Liu Weihua and Wu Junde's *The Uniqueness Problem of Sequence Product on Operator Effect Algebra $\mathcal{E}(H)$* (`arXiv:0812.0630v3`), proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 - **General Hilbert spaces** (`[NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]`): Quantum effects $\mathcal{E}(H)$ (`QuantumEffect H`), sharp projections $\mathcal{P}(H)$ (`IsProjectionEffect`), the generalized Lüders sequential product $A \circ_L B = A^{1/2} B A^{1/2}$ (`ludersProduct`), all abstract properties of sequential products in Section 2 (Lemmas 2.1–2.6 and the real-linear self-adjoint extension in Theorem 2.7), the Borel complex-power functional calculus $A^z$ and range/kernel projections $P_0, P_1$, and Theorem 4.1 verifying axioms `(S1)–(S3)` for the twisted sequential product $A \circ B = A^{1/2} A^i B A^{-i} A^{1/2}$ (as well as the one-parameter family $A^{1/2} A^{it} B A^{-it} A^{1/2}$ of Remark 1) hold without any finite-dimensionality hypothesis.
 - **Two-dimensional Hilbert spaces** (`Module.finrank ℂ H = 2`): Section 3 proves Lemma 3.1 (agreement of every sequential product with $E B E$ on sharp projections), Corollary 3.2 (agreement on scalar multiples $aE$ for $a \in [0, 1]$), and Theorem 3.2 (existence of a phase $\theta \in \mathbb{R}$ scaling off-diagonal entries by $e^{\pm i\theta}$), while Section 4 proves Corollary 4.4 giving the explicit matrix form with $\theta = \ln(a^2) - \ln(b^2)$.

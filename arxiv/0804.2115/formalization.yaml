@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-0804.2115"
-  description: "Lean 4 formalization of \"Composition-Diamond Lemma for Tensor Product of Free Algebras\" (arXiv:0804.2115v1)."
+  description: "Lean 4 formalization of \"Composition-Diamond Lemma for Tensor Product of Free Algebras\" (arXiv:0804.2115v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/0804.2115"
     source_category: "arxiv"
     arxiv: "0804.2115"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     doi: "10.1016/j.jalgebra.2010.02.021"
     venue: "Journal of Algebra, 323(2010), 2520-2537."
 

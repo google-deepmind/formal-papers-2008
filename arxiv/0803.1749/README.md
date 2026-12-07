@@ -1,5 +1,7 @@
 # An Isomorphism Between the Completion of an Algebra and Its Carathéodory Extension (`arXiv:0803.1749v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Jun Tanaka, *An isomorphism between the completion of an Algebra and its Caratheodory Extension* (`arXiv:0803.1749v1`, 2008-03-12), based on the staged source `main.tex`. All main isometry and $\sigma$-algebra isomorphism theorems are formalized explicitly in the **finite-measure regime** ($\mu(X) < \infty$, `[Fact (μ Set.univ ≠ ∞)]`); the preprint's proposed extension to arbitrary $\sigma$-finite measures with $\mu(X) = \infty$ is formally refuted in [`Errata.lean`](Papers/arxiv_0803_1749/Errata.lean) (see `## Formalization Notes`).
 
 ## Source & Attribution

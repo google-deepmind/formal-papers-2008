@@ -26,14 +26,14 @@ import Papers.arxiv_0803_3840.MonotoneTreeLevel
 # Theorem 1: Extremal Asymptotic and Monotone-Level Number for Tree-Hasse Posets
 
 This module establishes the main theorem (Theorem 1) of Boris Bukh,
-*Set families with a forbidden subposet* (`arXiv:0803.3840v2`), under standard Lean axioms:
+*Set families with a forbidden subposet* (`arXiv:0803.3840v3`), under standard Lean axioms:
 if $P$ is a finite poset whose Hasse diagram $H(P)$ is a tree, then
 $$\mathrm{ex}(P, n) = (h(P) - 1)\binom{n}{\lfloor n / 2 \rfloor}\bigl(1 + O(1 / n)\bigr)$$
 and $l(P) = h(P) - 1$, confirming Bukh's middle-levels poset conjecture for all tree-Hasse posets.
 
 ## Main declarations
 
-All declarations below reside in `namespace Papers.«arxiv-0803.3840»`:
+All declarations below reside in `namespace Papers.arxiv_0803_3840`:
 
 - `isWeakSubposet_of_isChainSaturated_eventually`: quantitative upper bound for chain-saturated
   tree-Hasse posets of height $h(P) \ge 2$ via Chernoff truncation, supersaturated $k$-marked
@@ -52,14 +52,14 @@ All declarations below reside in `namespace Papers.«arxiv-0803.3840»`:
 From `treeposetturan.tex`:
 
 - Theorem 1 (lines 147–154 and lines 557–585):
-  `Papers.«arxiv-0803.3840».isWeakSubposet_of_isChainSaturated_eventually`,
-  `Papers.«arxiv-0803.3840».satisfiesBukhConjecture_of_hasse_isTree`,
-  `Papers.«arxiv-0803.3840».treePoset_posetEx_asymptotic_and_monotoneLevelEx`.
+  `Papers.arxiv_0803_3840.isWeakSubposet_of_isChainSaturated_eventually`,
+  `Papers.arxiv_0803_3840.satisfiesBukhConjecture_of_hasse_isTree`,
+  `Papers.arxiv_0803_3840.treePoset_posetEx_asymptotic_and_monotoneLevelEx`.
 
 ## Formalization Notes
 
 Theorem 1 itself holds unconditionally as stated; the proof invokes the repaired spanning-chain
-version of Lemma 7 from `Papers.«arxiv-0803.3840».MainLemma` (whose weak-subposet corollary is
+version of Lemma 7 from `Papers.arxiv_0803_3840.MainLemma` (whose weak-subposet corollary is
 unaffected by the literal maximal-chain discrepancy documented in `MainLemmaCounterexample.lean`).
 -/
 

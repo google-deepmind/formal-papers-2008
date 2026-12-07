@@ -26,9 +26,9 @@ Formalization of Sections 1 and 2 of Parviz Sahandi, *Minimal prime ideals and s
 
 All declarations live in `namespace Papers.arxiv_0809_1307`:
 
-- **Section 1 & Note 1**:
-  - `semistarMinimalPrimes_subset_minimalPrimes_idealClosure`
-  - `exists_not_semistarMinimalPrimes_subset_minimalPrimes_idealClosure`
+- **Section 1**:
+  - `starMin`, `starMin_def`, `mem_starMin_iff`, `starMin_bot`,
+    `starMin_subset_minimalPrimes_idealClosure`, `starMin_eq_minimalPrimes_of_isQuasiIdeal`
 - **Section 2 — Radical quasi-$\star$-ideals & overring ideals (Lemma 2.1 & Remark 2.2)**:
   - `isQuasiIdeal_radical`
   - `idealInOneSubalgebra`, `idealInOneSubalgebra_def`, `mem_idealInOneSubalgebra_iff`,
@@ -40,49 +40,53 @@ All declarations live in `namespace Papers.arxiv_0809_1307`:
   - `tSemistarOperation_finite_minimalPrimes_of_isQuasiIdeal`
   - `finite_minimalPrimes_of_isNoetherianRing_subalgebra`
 - **Section 2 — Stable operations & $\star$-Noetherian domains (Lemma 2.7 & Corollaries 2.8–2.9)**:
-  - `semistarMinimalPrimes_eq_minimalPrimes_idealClosure_of_isStable`
-  - `comap_radical_idealInOneSubalgebra_eq_sInf_semistarMinimalPrimes`
-  - `comap_radical_idealInOneSubalgebra_eq_sInf_semistarMinimalPrimes_of_isFinitary`
-  - `finite_semistarMinimalPrimes_of_isStable`, `finite_semistarMinimalPrimes_of_isFinitary`
+  - `starMin_eq_minimalPrimes_idealClosure_of_isStable`
+  - `comap_radical_idealInOneSubalgebra_eq_sInf_starMin`
+  - `finite_starMin_of_isStable`
   - `IsSemistarNoetherian`, `isSemistarNoetherian_def`, `isSemistarNoetherian_iff`,
-    `IsSemistarNoetherian.isSemistarFinite`, `IsSemistarNoetherian.finite_semistarMinimalPrimes`
+    `IsSemistarNoetherian.isSemistarFinite`, `IsSemistarNoetherian.finite_starMin`
 - **Joint intended-domain non-vacuity witnesses**:
   - `exists_nonNoetherian_theorem_gh_witness`,
     `exists_nonNoetherian_subalgebra_minimalPrimes_witness`
+- **Comparison with `PaperLib`'s `SemistarOperation.semistarMinimalPrimes`** (poset-minimal
+  quasi-$\star$-primes containing `I`, distinct from Sahandi's `starMin`):
+  - `semistarMinimalPrimes_subset_minimalPrimes_idealClosure`,
+    `semistarMinimalPrimes_eq_minimalPrimes_idealClosure_of_isStable`,
+    `comap_radical_idealInOneSubalgebra_eq_sInf_semistarMinimalPrimes`,
+    `comap_radical_idealInOneSubalgebra_eq_sInf_semistarMinimalPrimes_of_isFinitary`,
+    `finite_semistarMinimalPrimes_of_isStable`, `finite_semistarMinimalPrimes_of_isFinitary`,
+    `IsSemistarNoetherian.finite_semistarMinimalPrimes`,
+    `exists_not_semistarMinimalPrimes_subset_minimalPrimes_idealClosure`
 
 ## Source correspondence
 
-- **Section 1 (Note 1)**: `semistarMinimalPrimes_subset_minimalPrimes_idealClosure`,
-  `exists_not_semistarMinimalPrimes_subset_minimalPrimes_idealClosure`.
+- **Section 1**: `starMin`, `starMin_bot`, `starMin_subset_minimalPrimes_idealClosure`,
+  `starMin_eq_minimalPrimes_of_isQuasiIdeal`.
 - **Lemma 2.1**: `isQuasiIdeal_radical`.
 - **Remark 2.2**: `idealInOneSubalgebra`, `comap_radical_idealInOneSubalgebra`.
 - **Theorem 2.3**: `finite_minimalPrimes_of_forall_eq_radical`.
 - **Corollary 2.4**: `finite_minimalPrimes_of_forall_eq_radical_fg`.
 - **Corollary 2.5**: `tSemistarOperation_finite_minimalPrimes_of_isQuasiIdeal`.
 - **Corollary 2.6**: `finite_minimalPrimes_of_isNoetherianRing_subalgebra`.
-- **Lemma 2.7**: `semistarMinimalPrimes_eq_minimalPrimes_idealClosure_of_isStable`,
-  `comap_radical_idealInOneSubalgebra_eq_sInf_semistarMinimalPrimes`.
-- **Corollary 2.8**: `finite_semistarMinimalPrimes_of_isStable`.
+- **Lemma 2.7**: `starMin_eq_minimalPrimes_idealClosure_of_isStable`,
+  `comap_radical_idealInOneSubalgebra_eq_sInf_starMin`.
+- **Corollary 2.8**: `finite_starMin_of_isStable`.
 - **Corollary 2.9**: `IsSemistarNoetherian`, `IsSemistarNoetherian.isSemistarFinite`,
-  `IsSemistarNoetherian.finite_semistarMinimalPrimes`.
+  `IsSemistarNoetherian.finite_starMin`.
 
 ## Formalization notes
 
-- **Section 1 minimal-prime inclusion**: Section 1 claims without a finite-type assumption that
-  $\star$-$\mathrm{Min}(I) \subseteq \mathrm{Min}(I^\star \cap R)$ for every ideal $I$. This
-  inclusion fails for general (semi)star operations: on $R = W[X]$ where
-  $W = (\mathrm{HahnSeries.valuation}\ \mathbb{Q}\ \mathbb{Q}).\mathrm{integer}$, taking
-  $P = \mathfrak{m}_W[X] + (X)$, $I = (C(t))$, and
-  $E^\star = (\bigcap_{E \le c \cdot \mathrm{map}(P)} c \cdot \mathrm{map}(P)) \cap E^v$,
-  $\star$ is a `(semi)star` operation with $P \in \star$-$\mathrm{Min}(I)$ while
-  $I^\star \cap R = I$ has unique minimal prime $\mathfrak{m}_W[X] < P$. Under `s.IsFinitary`,
-  the inclusion (in fact equality) holds
-  (`semistarMinimalPrimes_subset_minimalPrimes_idealClosure`).
 - **Lemma 2.7 & Corollaries 2.8–2.9**: The paper states Lemma 2.7 and Corollary 2.8 with
-  `IsStable`, $I \ne (0)$, and $I^\star \cap R \ne R$, and Corollary 2.9 with `IsStable`; under
-  `IsFinitary`, all three conclusions already hold without `IsStable` or the nondegeneracy
-  hypotheses `I ≠ ⊥` and `s.idealClosure I ≠ ⊤` (the stability variants also omit `I ≠ ⊥` and
-  `s.idealClosure I ≠ ⊤`).
+  `IsStable`, `I ≠ (0)`, and `I⋆ ∩ R ≠ R`, and Corollary 2.9 with `IsStable` (and prints `D`
+  for `R` at line 389). Lemma 2.7 genuinely requires `s.IsStable` and `s.IsFinitary`; Lemma 2.7
+  and Corollary 2.8 hold without the nondegeneracy restrictions `I ≠ ⊥` and `s.idealClosure I ≠ ⊤`,
+  and Corollary 2.9 holds even without `s.IsStable` or `s.IsFinitary`.
+- **Comparison with `SemistarOperation.semistarMinimalPrimes`**: Sahandi's $\star$-$\mathrm{Min}(I)$
+  is `starMin s I = { P ∈ I.minimalPrimes | s.IsQuasiIdeal P }` (`main.tex:195–196, 343–344`),
+  for which `starMin_subset_minimalPrimes_idealClosure` holds unconditionally. For `PaperLib`'s
+  poset-minimal definition `s.semistarMinimalPrimes I`, the corresponding inclusion fails without
+  `s.IsFinitary` (`exists_not_semistarMinimalPrimes_subset_minimalPrimes_idealClosure`), while
+  equality with `(s.idealClosure I).minimalPrimes` holds for every finitary `s` without stability.
 -/
 
 public section
@@ -97,15 +101,55 @@ section Section1AndLemma21AndRemark22
 
 variable {R K : Type*} [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- For a finitary semistar operation `s`, every minimal quasi-$\star$-prime over `I` is a minimal
-prime over `s.idealClosure I`. -/
+/-- **Section 1** (`main.tex:195–196, 343–344`): Sahandi's $\star$-$\mathrm{Min}(I)$, the set of
+quasi-$\star$-prime ideals minimal over `I`. This differs in general from
+`SemistarOperation.semistarMinimalPrimes s I` (minimal elements of the poset of quasi-$\star$-primes
+containing `I`). -/
+def starMin (s : SemistarOperation R K) (I : Ideal R) : Set (Ideal R) :=
+  { P ∈ I.minimalPrimes | s.IsQuasiIdeal P }
+
+/-- Definitional unfolding of `starMin`. -/
+theorem starMin_def (s : SemistarOperation R K) (I : Ideal R) :
+    starMin s I = { P ∈ I.minimalPrimes | s.IsQuasiIdeal P } := by rfl
+
+@[simp, grind =] theorem mem_starMin_iff {s : SemistarOperation R K} {I P : Ideal R} :
+    P ∈ starMin s I ↔ P ∈ I.minimalPrimes ∧ s.IsQuasiIdeal P := by rfl
+
+/-- **Section 1** (`main.tex:197–198`): For the identity semistar operation `⊥ = d`,
+`starMin ⊥ I = I.minimalPrimes`. -/
+theorem starMin_bot (I : Ideal R) : starMin (⊥ : SemistarOperation R K) I = I.minimalPrimes := by
+  ext P
+  refine ⟨fun hP ↦ hP.1, fun hP ↦ ⟨hP, SemistarOperation.isQuasiIdeal_iff_le.mpr fun x hx ↦ ?_⟩⟩
+  rw [SemistarOperation.mem_idealClosure_iff, SemistarOperation.bot_apply] at hx
+  obtain ⟨y, hyP, hyx⟩ := Submodule.mem_map.mp hx
+  exact IsFractionRing.injective R K hyx ▸ hyP
+
+/-- **Section 1** (`main.tex:198–199`): Unconditionally (without assuming `s.IsFinitary`), every
+quasi-$\star$-prime minimal over `I` is a minimal prime over `s.idealClosure I`. -/
+theorem starMin_subset_minimalPrimes_idealClosure (s : SemistarOperation R K) (I : Ideal R) :
+    starMin s I ⊆ (s.idealClosure I).minimalPrimes := by
+  rintro P ⟨hPmin, hPq⟩
+  refine ⟨⟨hPmin.isPrime,
+    (s.idealClosure_mono hPmin.le).trans_eq (SemistarOperation.isQuasiIdeal_iff.mp hPq)⟩,
+    fun Q ⟨hQp, hIcQ⟩ hQP ↦ hPmin.2 ⟨hQp, (s.le_idealClosure I).trans hIcQ⟩ hQP⟩
+
+/-- **Section 1** (`main.tex:199–202`): For a finitary semistar operation `s` and a
+quasi-$\star$-ideal `I`, `starMin s I = I.minimalPrimes`. -/
+theorem starMin_eq_minimalPrimes_of_isQuasiIdeal {s : SemistarOperation R K} (hs : s.IsFinitary)
+    {I : Ideal R} (hI : s.IsQuasiIdeal I) :
+    starMin s I = I.minimalPrimes := by
+  ext P
+  exact ⟨fun hP ↦ hP.1, fun hP ↦ ⟨hP, SemistarOperation.IsQuasiIdeal.of_mem_minimalPrimes hs hI hP⟩⟩
+
+/-- Comparison lemma for `PaperLib`'s `s.semistarMinimalPrimes`: when `s` is finitary,
+`s.semistarMinimalPrimes I ⊆ (s.idealClosure I).minimalPrimes`. -/
 theorem semistarMinimalPrimes_subset_minimalPrimes_idealClosure
     {s : SemistarOperation R K} (hs : s.IsFinitary) (I : Ideal R) :
     s.semistarMinimalPrimes I ⊆ (s.idealClosure I).minimalPrimes :=
   (SemistarOperation.semistarMinimalPrimes_eq_minimalPrimes_idealClosure_of_isFinitary hs I).subset
 
-/-- For a finitary semistar operation `s`, the radical of every quasi-$\star$-ideal `I` is again
-a quasi-$\star$-ideal. -/
+/-- **Lemma 2.1** (`main.tex:213–216`): For a finitary semistar operation `s`, the
+radical of every quasi-$\star$-ideal `I` is again a quasi-$\star$-ideal. -/
 theorem isQuasiIdeal_radical {s : SemistarOperation R K} (hs : s.IsFinitary) {I : Ideal R}
     (hI : s.IsQuasiIdeal I) : s.IsQuasiIdeal I.radical := by
   refine SemistarOperation.isQuasiIdeal_iff_le.mpr fun x hx ↦ ?_
@@ -117,8 +161,8 @@ theorem isQuasiIdeal_radical {s : SemistarOperation R K} (hs : s.IsFinitary) {I 
   rw [← SemistarOperation.isQuasiIdeal_iff.mp hP_q]
   exact s.idealClosure_mono hrad_le hx
 
-/-- For an ideal `I : Ideal R`, the extension $I^\star$ viewed as an ideal of the overring
-`s.oneSubalgebra` ($R^\star$). -/
+/-- **Remark 2.2** (`main.tex:226–234`): For an ideal `I : Ideal R`, the extension $I^\star$
+viewed as an ideal of the overring `s.oneSubalgebra` ($R^\star$). -/
 @[expose] def idealInOneSubalgebra (s : SemistarOperation R K) (I : Ideal R) :
     Ideal s.oneSubalgebra where
   carrier := { a : s.oneSubalgebra | (a : K) ∈ s (Submodule.map (Algebra.linearMap R K) I) }
@@ -150,8 +194,8 @@ theorem comap_radical_idealInOneSubalgebra_eq (s : SemistarOperation R K) (I : I
       (s.idealClosure I).radical := by
   rw [Ideal.comap_radical, comap_idealInOneSubalgebra]
 
-/-- When `I` is a quasi-$\star$-ideal, contracting $\sqrt{I^\star}$ to `R` recovers
-$\sqrt{I}$. -/
+/-- **Remark 2.2** (`main.tex:226–234`): When `I` is a quasi-$\star$-ideal, contracting
+$\sqrt{I^\star}$ to `R` recovers $\sqrt{I}$. -/
 theorem comap_radical_idealInOneSubalgebra {s : SemistarOperation R K} {I : Ideal R}
     (hI : s.IsQuasiIdeal I) :
     (idealInOneSubalgebra s I).radical.comap (algebraMap R s.oneSubalgebra) = I.radical := by
@@ -427,9 +471,9 @@ private lemma finite_minimalPrimes_of_isRadical {s : SemistarOperation R K} (hs 
     exact False.elim (hQ𝒜.2.2.2 P ⟨[⟨P, hPmin⟩], by simp, by simp⟩
       (s.mono (Submodule.map_mono hPQ)))
 
-/-- Let `s` be a finitary semistar operation and `I` a quasi-$\star$-ideal of `R`. If every
-minimal prime ideal of `I` is the radical of a $\star$-finite ideal, then `I.minimalPrimes` is
-finite. -/
+/-- **Theorem 2.3** (`main.tex:238–242`): Let `s` be a finitary semistar operation
+and `I` a quasi-$\star$-ideal of `R`. If every minimal prime ideal of `I` is the radical of a
+$\star$-finite ideal, then `I.minimalPrimes` is finite. -/
 theorem finite_minimalPrimes_of_forall_eq_radical
     {s : SemistarOperation R K} (hs : s.IsFinitary) {I : Ideal R} (hI : s.IsQuasiIdeal I)
     (hfin : ∀ P ∈ I.minimalPrimes,
@@ -448,8 +492,9 @@ end MainTheorem
 
 section Corollaries24And26
 
-/-- Gilmer–Heinzer / Anderson theorem: if every minimal prime ideal of an ideal `I` of an integral
-domain `R` is the radical of a finitely generated ideal, then `I.minimalPrimes` is finite. -/
+/-- **Corollary 2.4** (`main.tex:308–313`, Gilmer–Heinzer / Anderson): if every minimal prime
+ideal of an ideal `I` of an integral domain `R` is the radical of a finitely generated ideal, then
+`I.minimalPrimes` is finite. -/
 theorem finite_minimalPrimes_of_forall_eq_radical_fg {R : Type*} [CommRing R] [IsDomain R]
     {I : Ideal R} (hfin : ∀ P ∈ I.minimalPrimes, ∃ L : Ideal R, L.FG ∧ P = L.radical) :
     I.minimalPrimes.Finite := by
@@ -473,8 +518,9 @@ section Corollary25
 
 variable {R K : Type*} [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- If `I` is a quasi-$t$-ideal of `R` such that every minimal prime ideal of `I` is the radical
-of a $t$-finite ideal, then `I.minimalPrimes` is finite. -/
+/-- **Corollary 2.5** (`main.tex:320–323`): If `I` is a quasi-$t$-ideal of `R` such that every
+minimal prime ideal of `I` is the radical of a $t$-finite ideal, then `I.minimalPrimes` is
+finite. -/
 theorem tSemistarOperation_finite_minimalPrimes_of_isQuasiIdeal {I : Ideal R}
     (hI : (tSemistarOperation R K).IsQuasiIdeal I)
     (hfin : ∀ P ∈ I.minimalPrimes,
@@ -543,9 +589,9 @@ private lemma ofSubalgebra_map_ideal {R K : Type*} [CommRing R] [IsDomain R] [Fi
       Submodule.subset_span (Submodule.mem_map_of_mem hr)
   exact ⟨fun hx ↦ hle1 hx, fun hx ↦ hle2 hx⟩
 
-/-- If `R` has a Noetherian overring `S : Subalgebra R K` and `I` is an ideal of `R` contracted
-from `S` (`(I.map (algebraMap R S)).comap (algebraMap R S) = I`), then `I.minimalPrimes` is
-finite. -/
+/-- **Corollary 2.6** (`main.tex:325–328`): If `R` has a Noetherian overring `S : Subalgebra R K`
+and `I` is an ideal of `R` contracted from `S`
+(`(I.map (algebraMap R S)).comap (algebraMap R S) = I`), then `I.minimalPrimes` is finite. -/
 theorem finite_minimalPrimes_of_isNoetherianRing_subalgebra {R K : Type*} [CommRing R]
     [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K] {S : Subalgebra R K}
     [IsNoetherianRing S] {I : Ideal R}
@@ -582,14 +628,13 @@ section StabilityAndNoetherian
 
 variable {R K : Type*} [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- For a stable finitary semistar operation `s` and an ideal `I : Ideal R`, the minimal
-quasi-$\star$-primes over `I` coincide with the minimal primes over `s.idealClosure I` (this
-equality already holds for every finitary `s` and every `I` by
-`SemistarOperation.semistarMinimalPrimes_eq_minimalPrimes_idealClosure_of_isFinitary`). -/
-theorem semistarMinimalPrimes_eq_minimalPrimes_idealClosure_of_isStable
+/-- **Lemma 2.7** (`main.tex:346–352`): For a stable finitary semistar operation `s` and an ideal
+`I : Ideal R`, Sahandi's $\star$-$\mathrm{Min}(I)$ (`starMin s I`) coincides with the minimal primes
+over `s.idealClosure I`. -/
+theorem starMin_eq_minimalPrimes_idealClosure_of_isStable
     {s : SemistarOperation R K} (hs : s.IsFinitary) (hst : s.IsStable) (I : Ideal R) :
-    s.semistarMinimalPrimes I = (s.idealClosure I).minimalPrimes := by
-  refine le_antisymm (semistarMinimalPrimes_subset_minimalPrimes_idealClosure hs I) fun P hP ↦ ?_
+    starMin s I = (s.idealClosure I).minimalPrimes := by
+  refine le_antisymm (starMin_subset_minimalPrimes_idealClosure s I) fun P hP ↦ ?_
   have hPp : P.IsPrime := hP.isPrime
   have hPq : s.IsQuasiIdeal P :=
     SemistarOperation.IsQuasiIdeal.of_mem_minimalPrimes hs (s.idealClosure_isQuasiIdeal I) hP
@@ -600,60 +645,33 @@ theorem semistarMinimalPrimes_eq_minimalPrimes_idealClosure_of_isStable
   have hIcQ : s.idealClosure I ≤ Q :=
     (s.idealClosure_mono hQmin.le).trans_eq (SemistarOperation.isQuasiIdeal_iff.mp hQq)
   have hQP_eq : Q = P := le_antisymm hQP (hP.2 ⟨hQmin.isPrime, hIcQ⟩ hQP)
-  rw [SemistarOperation.mem_semistarMinimalPrimes_iff]
-  exact ⟨⟨hPp, hQP_eq ▸ hQq, hIP⟩, fun Q' ⟨hQ'p, hQ'q, hIQ'⟩ hQ'P ↦
-    hP.2 ⟨hQ'p, (s.idealClosure_mono hIQ').trans_eq
-      (SemistarOperation.isQuasiIdeal_iff.mp hQ'q)⟩ hQ'P⟩
+  exact ⟨hQP_eq ▸ hQmin, hPq⟩
 
-/-- Contraction of $\sqrt{I^\star}$ equals $\sqrt{I^\star \cap R}$ and
-$\bigcap \star$-$\mathrm{Min}(I)$ for every finitary semistar operation `s` and every ideal `I`.
--/
-theorem comap_radical_idealInOneSubalgebra_eq_sInf_semistarMinimalPrimes_of_isFinitary
-    {s : SemistarOperation R K} (hs : s.IsFinitary) (I : Ideal R) :
-    (idealInOneSubalgebra s I).radical.comap (algebraMap R s.oneSubalgebra) =
-        (s.idealClosure I).radical ∧
-      (s.idealClosure I).radical = sInf (s.semistarMinimalPrimes I) := by
-  refine ⟨comap_radical_idealInOneSubalgebra_eq s I, ?_⟩
-  rw [SemistarOperation.semistarMinimalPrimes_eq_minimalPrimes_idealClosure_of_isFinitary hs I,
-    Ideal.sInf_minimalPrimes]
-
-/-- For a stable finitary semistar operation `s` and an ideal `I : Ideal R`, contracting
-$\sqrt{I^\star}$ to `R` equals both `(s.idealClosure I).radical` and
-`sInf (s.semistarMinimalPrimes I)`. -/
-theorem comap_radical_idealInOneSubalgebra_eq_sInf_semistarMinimalPrimes
+/-- **Lemma 2.7** (`main.tex:346–352`): For a stable finitary semistar operation `s` and an ideal
+`I : Ideal R`, contracting $\sqrt{I^\star}$ to `R` equals both `(s.idealClosure I).radical` and
+`sInf (starMin s I)`. -/
+theorem comap_radical_idealInOneSubalgebra_eq_sInf_starMin
     {s : SemistarOperation R K} (hs : s.IsFinitary) (hst : s.IsStable) (I : Ideal R) :
     (idealInOneSubalgebra s I).radical.comap (algebraMap R s.oneSubalgebra) =
         (s.idealClosure I).radical ∧
-      (s.idealClosure I).radical = sInf (s.semistarMinimalPrimes I) := by
+      (s.idealClosure I).radical = sInf (starMin s I) := by
   refine ⟨comap_radical_idealInOneSubalgebra_eq s I, ?_⟩
-  rw [semistarMinimalPrimes_eq_minimalPrimes_idealClosure_of_isStable hs hst I,
-    Ideal.sInf_minimalPrimes]
+  rw [starMin_eq_minimalPrimes_idealClosure_of_isStable hs hst I, Ideal.sInf_minimalPrimes]
 
-/-- For any finitary semistar operation `s` and any ideal `I : Ideal R`, if every minimal
-quasi-$\star$-prime over `I` is the radical of a $\star$-finite ideal, then
-`s.semistarMinimalPrimes I` is finite. -/
-theorem finite_semistarMinimalPrimes_of_isFinitary
-    {s : SemistarOperation R K} (hs : s.IsFinitary) {I : Ideal R}
-    (hfin : ∀ P ∈ s.semistarMinimalPrimes I,
-      ∃ L : Ideal R, s.IsSemistarFinite (Submodule.map (Algebra.linearMap R K) L) ∧ P = L.radical) :
-    (s.semistarMinimalPrimes I).Finite := by
-  rw [SemistarOperation.semistarMinimalPrimes_eq_minimalPrimes_idealClosure_of_isFinitary
-    hs I] at hfin ⊢
-  exact finite_minimalPrimes_of_forall_eq_radical hs (s.idealClosure_isQuasiIdeal I) hfin
-
-/-- For a stable finitary semistar operation `s` and an ideal `I : Ideal R`, if every minimal
-quasi-$\star$-prime over `I` is the radical of a $\star$-finite ideal, then
-`s.semistarMinimalPrimes I` is finite. -/
-theorem finite_semistarMinimalPrimes_of_isStable
+/-- **Corollary 2.8** (`main.tex:365–370`): For a stable finitary semistar operation `s` and an
+ideal `I : Ideal R`, if every quasi-$\star$-prime minimal over `I` is the radical of a
+$\star$-finite ideal, then `starMin s I` is finite. -/
+theorem finite_starMin_of_isStable
     {s : SemistarOperation R K} (hs : s.IsFinitary) (hst : s.IsStable) {I : Ideal R}
-    (hfin : ∀ P ∈ s.semistarMinimalPrimes I,
+    (hfin : ∀ P ∈ starMin s I,
       ∃ L : Ideal R, s.IsSemistarFinite (Submodule.map (Algebra.linearMap R K) L) ∧ P = L.radical) :
-    (s.semistarMinimalPrimes I).Finite := by
-  rw [semistarMinimalPrimes_eq_minimalPrimes_idealClosure_of_isStable hs hst I] at hfin ⊢
+    (starMin s I).Finite := by
+  rw [starMin_eq_minimalPrimes_idealClosure_of_isStable hs hst I] at hfin ⊢
   exact finite_minimalPrimes_of_forall_eq_radical hs (s.idealClosure_isQuasiIdeal I) hfin
 
-/-- A domain `R` is *$\star$-Noetherian* (`IsSemistarNoetherian s`) if the poset of
-quasi-$\star$-ideals satisfies the ascending chain condition (`WellFoundedGT`). -/
+/-- **Section 2** (`main.tex:379–381`): A domain `R` is *$\star$-Noetherian*
+(`IsSemistarNoetherian s`) if the poset of quasi-$\star$-ideals satisfies the ascending chain
+condition (`WellFoundedGT`). -/
 def IsSemistarNoetherian (s : SemistarOperation R K) : Prop :=
   WellFoundedGT { I : Ideal R // s.IsQuasiIdeal I }
 
@@ -703,8 +721,63 @@ theorem IsSemistarNoetherian.isSemistarFinite {s : SemistarOperation R K}
   rw [← hMeqI, SemistarOperation.isSemistarFinite_iff]
   exact ⟨Submodule.map (Algebra.linearMap R K) F, Submodule.FG.map _ hFFG, hMF⟩
 
-/-- Picozza's theorem: if `s` is a stable finitary semistar operation on a $\star$-Noetherian
-domain `R`, then `s.semistarMinimalPrimes I` is finite for every `I : Ideal R`. -/
+/-- **Corollary 2.9** (`main.tex:387–390`, Picozza): if `s` is a stable finitary semistar
+operation on a $\star$-Noetherian domain `R`, then `starMin s I` is finite for every
+`I : Ideal R`. -/
+theorem IsSemistarNoetherian.finite_starMin {s : SemistarOperation R K}
+    (hs : s.IsFinitary) (hst : s.IsStable) (hnoeth : IsSemistarNoetherian s) (I : Ideal R) :
+    (starMin s I).Finite :=
+  finite_starMin_of_isStable hs hst fun P hP ↦
+    ⟨P, hnoeth.isSemistarFinite hP.2, hP.1.isPrime.isRadical.radical.symm⟩
+
+/-- Comparison lemma for `PaperLib`'s `s.semistarMinimalPrimes` (which equals
+`(s.idealClosure I).minimalPrimes` for every finitary `s`, even without `hst`). -/
+theorem semistarMinimalPrimes_eq_minimalPrimes_idealClosure_of_isStable
+    {s : SemistarOperation R K} (hs : s.IsFinitary) (hst : s.IsStable) (I : Ideal R) :
+    s.semistarMinimalPrimes I = (s.idealClosure I).minimalPrimes := by
+  have _ := hst
+  exact SemistarOperation.semistarMinimalPrimes_eq_minimalPrimes_idealClosure_of_isFinitary hs I
+
+/-- Comparison lemma for `PaperLib`'s `s.semistarMinimalPrimes`: contraction of $\sqrt{I^\star}$
+equals `(s.idealClosure I).radical` and `sInf (s.semistarMinimalPrimes I)` for finitary `s`. -/
+theorem comap_radical_idealInOneSubalgebra_eq_sInf_semistarMinimalPrimes_of_isFinitary
+    {s : SemistarOperation R K} (hs : s.IsFinitary) (I : Ideal R) :
+    (idealInOneSubalgebra s I).radical.comap (algebraMap R s.oneSubalgebra) =
+        (s.idealClosure I).radical ∧
+      (s.idealClosure I).radical = sInf (s.semistarMinimalPrimes I) := by
+  refine ⟨comap_radical_idealInOneSubalgebra_eq s I, ?_⟩
+  rw [SemistarOperation.semistarMinimalPrimes_eq_minimalPrimes_idealClosure_of_isFinitary hs I,
+    Ideal.sInf_minimalPrimes]
+
+/-- Comparison lemma for `PaperLib`'s `s.semistarMinimalPrimes` with `IsStable`. -/
+theorem comap_radical_idealInOneSubalgebra_eq_sInf_semistarMinimalPrimes
+    {s : SemistarOperation R K} (hs : s.IsFinitary) (hst : s.IsStable) (I : Ideal R) :
+    (idealInOneSubalgebra s I).radical.comap (algebraMap R s.oneSubalgebra) =
+        (s.idealClosure I).radical ∧
+      (s.idealClosure I).radical = sInf (s.semistarMinimalPrimes I) := by
+  have _ := hst
+  exact comap_radical_idealInOneSubalgebra_eq_sInf_semistarMinimalPrimes_of_isFinitary hs I
+
+/-- Comparison lemma for `PaperLib`'s `s.semistarMinimalPrimes` under `s.IsFinitary`. -/
+theorem finite_semistarMinimalPrimes_of_isFinitary
+    {s : SemistarOperation R K} (hs : s.IsFinitary) {I : Ideal R}
+    (hfin : ∀ P ∈ s.semistarMinimalPrimes I,
+      ∃ L : Ideal R, s.IsSemistarFinite (Submodule.map (Algebra.linearMap R K) L) ∧ P = L.radical) :
+    (s.semistarMinimalPrimes I).Finite := by
+  rw [SemistarOperation.semistarMinimalPrimes_eq_minimalPrimes_idealClosure_of_isFinitary
+    hs I] at hfin ⊢
+  exact finite_minimalPrimes_of_forall_eq_radical hs (s.idealClosure_isQuasiIdeal I) hfin
+
+/-- Comparison lemma for `PaperLib`'s `s.semistarMinimalPrimes` with `IsStable`. -/
+theorem finite_semistarMinimalPrimes_of_isStable
+    {s : SemistarOperation R K} (hs : s.IsFinitary) (hst : s.IsStable) {I : Ideal R}
+    (hfin : ∀ P ∈ s.semistarMinimalPrimes I,
+      ∃ L : Ideal R, s.IsSemistarFinite (Submodule.map (Algebra.linearMap R K) L) ∧ P = L.radical) :
+    (s.semistarMinimalPrimes I).Finite := by
+  have _ := hst
+  exact finite_semistarMinimalPrimes_of_isFinitary hs hfin
+
+/-- Comparison lemma for `PaperLib`'s `s.semistarMinimalPrimes` on $\star$-Noetherian domains. -/
 theorem IsSemistarNoetherian.finite_semistarMinimalPrimes {s : SemistarOperation R K}
     (hs : s.IsFinitary) (hst : s.IsStable) (hnoeth : IsSemistarNoetherian s) (I : Ideal R) :
     (s.semistarMinimalPrimes I).Finite := by
@@ -754,14 +827,10 @@ private lemma mem_hahnRatInteger_of_forall_maximalIdeal_mul {z : HahnSeries ℚ 
     z ∈ HahnW := by
   by_contra hznot
   rw [Valuation.mem_integer_iff, not_le] at hznot
-  have hz0 : z ≠ 0 := by
-    rintro rfl
-    rw [map_zero] at hznot
-    exact not_lt_of_ge zero_le_one hznot
+  have hz0 : z ≠ 0 := by rintro rfl; rw [map_zero] at hznot; exact not_lt_of_ge zero_le_one hznot
   rw [HahnSeries.valuation_eq_exp_neg_order hz0, ← WithZero.exp_zero, WithZero.exp_lt_exp] at hznot
   let q : ℚ := -z.order / 2
-  have hq_pos : 0 < q := by dsimp [q]; linarith
-  let m : HahnW := ⟨HahnSeries.single q (1 : ℚ), single_mem_hahnRatInteger hq_pos.le⟩
+  let m : HahnW := ⟨HahnSeries.single q (1 : ℚ), single_mem_hahnRatInteger (by dsimp [q]; linarith)⟩
   have hm_max : m ∈ IsLocalRing.maximalIdeal HahnW := by
     rw [mem_maximalIdeal_hahnRatInteger_iff]
     change HahnSeries.valuation ℚ ℚ (HahnSeries.single q (1 : ℚ)) < 1
@@ -769,8 +838,8 @@ private lemma mem_hahnRatInteger_of_forall_maximalIdeal_mul {z : HahnSeries ℚ 
     dsimp [q]; linarith
   have hzm : HahnSeries.valuation ℚ ℚ (z * (m : HahnSeries ℚ ℚ)) ≤ 1 := hz m hm_max
   rw [Valuation.map_mul, HahnSeries.valuation_eq_exp_neg_order hz0] at hzm
-  change WithZero.exp (-z.order) *
-      HahnSeries.valuation ℚ ℚ (HahnSeries.single q (1 : ℚ)) ≤ 1 at hzm
+  change WithZero.exp (-z.order) * HahnSeries.valuation ℚ ℚ (HahnSeries.single q (1 : ℚ)) ≤ 1
+    at hzm
   rw [HahnSeries.valuation_single _ one_ne_zero, ← WithZero.exp_add, ← WithZero.exp_zero,
     WithZero.exp_le_exp] at hzm
   dsimp [q] at hzm; linarith
@@ -999,92 +1068,6 @@ private lemma hahnPoly_one_mem_of_le_smul {J : Ideal HahnPoly}
     _ = algebraMap HahnPoly HahnPolyFrac h₀ := by
         rw [hb_eq, _root_.map_mul, mul_div_cancel_left₀ _ haK0]
 
-private lemma vSemistarFun_map_hahnPolyQ :
-    (1 : HahnPolyFrac) ∈ vSemistarOperation HahnPoly HahnPolyFrac
-      (Submodule.map (Algebra.linearMap HahnPoly HahnPolyFrac) hahnPolyQ) := by
-  let F := HahnSeries ℚ ℚ
-  let polyMap := Polynomial.mapRingHom (algebraMap HahnW F)
-  have hpolyInj : Function.Injective polyMap :=
-    Polynomial.map_injective _ (Valuation.integer.integers _).hom_inj
-  rw [vSemistarOperation_apply, vSemistarFun_def, Submodule.mem_iInf]
-  intro c
-  rw [Submodule.mem_iInf]
-  intro hc
-  refine hahnPoly_one_mem_of_le_smul (hahnPolyI_le_hahnPolyQ (Ideal.mem_span_singleton_self _))
-    (fun a b h ha0 hmul hh n ↦ mem_hahnRatInteger_of_forall_maximalIdeal_mul fun m hm ↦ ?_) hc
-  obtain ⟨rm, hrm⟩ := hmul (Polynomial.C m) (Ideal.mem_map_of_mem _ hm)
-  have hF : polyMap a * (h * Polynomial.C (m : F)) = polyMap a * polyMap rm := by
-    calc polyMap a * (h * Polynomial.C (m : F))
-        = (polyMap a * h) * Polynomial.C (m : F) := by ring
-      _ = polyMap b * Polynomial.C ((algebraMap HahnW F) m) := by rw [← hh]; rfl
-      _ = polyMap (b * Polynomial.C m) := by
-        simp only [polyMap, Polynomial.coe_mapRingHom, Polynomial.map_mul, Polynomial.map_C]
-      _ = polyMap (a * rm) := by rw [hrm]
-      _ = polyMap a * polyMap rm := RingHom.map_mul polyMap a rm
-  have haF : polyMap a ≠ 0 := (map_ne_zero_iff polyMap hpolyInj).mpr ha0
-  have heq_rm := congrArg (fun p : Polynomial F ↦ p.coeff n) (mul_left_cancel₀ haF hF)
-  rw [Polynomial.coeff_mul_C] at heq_rm
-  rw [heq_rm]
-  simp only [polyMap, Polynomial.coe_mapRingHom, Polynomial.coeff_map]
-  exact (rm.coeff n).2
-
-end HahnPolyInfrastructure
-
-section Note1Counterexample
-
-private lemma smul_inf_eq_of_ne_zero {R K : Type*} [CommRing R] [Field K] [Algebra R K]
-    {c : K} (hc : c ≠ 0) (A B : Submodule R K) :
-    c • (A ⊓ B) = (c • A) ⊓ (c • B) := by
-  refine le_antisymm (le_inf (smul_mono_right c inf_le_left) (smul_mono_right c inf_le_right))
-    fun z ⟨hzA, hzB⟩ ↦ (Submodule.mem_smul_iff_inv_mul_mem hc).mpr
-      ⟨(Submodule.mem_smul_iff_inv_mul_mem hc).mp hzA,
-        (Submodule.mem_smul_iff_inv_mul_mem hc).mp hzB⟩
-
-private noncomputable def note1Fun (E : Submodule HahnPoly HahnPolyFrac) :
-    Submodule HahnPoly HahnPolyFrac :=
-  let mapP := Submodule.map (Algebra.linearMap HahnPoly HahnPolyFrac) hahnPolyP
-  (⨅ (c : HahnPolyFrac) (_ : E ≤ c • mapP), c • mapP) ⊓ vSemistarOperation HahnPoly HahnPolyFrac E
-
-private noncomputable def note1SemistarOp : SemistarOperation HahnPoly HahnPolyFrac where
-  toClosureOperator := ClosureOperator.mk' note1Fun
-    (fun _ _ hEF ↦ inf_le_inf (iInf₂_mono' fun c hc ↦ ⟨c, hEF.trans hc, le_rfl⟩)
-      ((vSemistarOperation HahnPoly HahnPolyFrac).mono hEF))
-    (fun E ↦ le_inf (le_iInf₂ fun _ hc ↦ hc)
-      ((vSemistarOperation HahnPoly HahnPolyFrac).le_self E))
-    (fun E ↦ inf_le_inf
-      (le_iInf₂ fun c hc ↦ iInf₂_le c ((inf_le_left : note1Fun E ≤ _).trans (iInf₂_le c hc)))
-      (((vSemistarOperation HahnPoly HahnPolyFrac).mono inf_le_right).trans_eq
-        ((vSemistarOperation HahnPoly HahnPolyFrac).idempotent E)))
-  map_bot' :=
-    le_bot_iff.mp (inf_le_right.trans_eq (vSemistarOperation HahnPoly HahnPolyFrac).map_bot)
-  map_smul' x E := by
-    let mapP := Submodule.map (Algebra.linearMap HahnPoly HahnPolyFrac) hahnPolyP
-    let s1 : Submodule HahnPoly HahnPolyFrac → Submodule HahnPoly HahnPolyFrac :=
-      fun A ↦ ⨅ (c : HahnPolyFrac) (_ : A ≤ c • mapP), c • mapP
-    change note1Fun (x • E) = x • note1Fun E
-    by_cases hx : x = 0
-    · have hbot : note1Fun ⊥ = ⊥ :=
-        le_bot_iff.mp (inf_le_right.trans_eq (vSemistarOperation HahnPoly HahnPolyFrac).map_bot)
-      rw [hx, zero_smul, Submodule.zero_eq_bot, hbot, zero_smul, Submodule.zero_eq_bot]
-    · have hle : ∀ (a : HahnPolyFrac) (_ : a ≠ 0) (A : Submodule HahnPoly HahnPolyFrac),
-          a • s1 A ≤ s1 (a • A) := fun a ha A ↦ le_iInf₂ fun y hy ↦ by
-        have hAy : A ≤ (a⁻¹ * y) • mapP := fun z hz ↦ by
-          simpa only [← mul_smul, inv_mul_cancel₀ ha, one_smul] using
-            Submodule.smul_mem_pointwise_smul (a • z) a⁻¹ (y • mapP)
-              (hy (Submodule.smul_mem_pointwise_smul z a A hz))
-        calc a • s1 A ≤ a • ((a⁻¹ * y) • mapP) := smul_mono_right a (iInf₂_le (a⁻¹ * y) hAy)
-          _ = y • mapP := by rw [← mul_smul, mul_inv_cancel_left₀ ha]
-      have hs1 : s1 (x • E) = x • s1 E := by
-        refine le_antisymm ?_ (hle x hx E)
-        have hinv := hle x⁻¹ (inv_ne_zero hx) (x • E)
-        rw [← mul_smul, inv_mul_cancel₀ hx, one_smul] at hinv
-        calc s1 (x • E) = x • (x⁻¹ • s1 (x • E)) := by
-              rw [← mul_smul, mul_inv_cancel₀ hx, one_smul]
-          _ ≤ x • s1 E := smul_mono_right x hinv
-      change s1 (x • E) ⊓ vSemistarOperation HahnPoly HahnPolyFrac (x • E) =
-        x • (s1 E ⊓ vSemistarOperation HahnPoly HahnPolyFrac E)
-      rw [hs1, (vSemistarOperation HahnPoly HahnPolyFrac).map_smul x E, smul_inf_eq_of_ne_zero hx]
-
 private lemma hahnPolyI_isQuasiIdeal_of_isSemistar
     {s : SemistarOperation (Polynomial (HahnSeries.valuation ℚ ℚ).integer)
       (FractionRing (Polynomial (HahnSeries.valuation ℚ ℚ).integer))}
@@ -1102,25 +1085,99 @@ private lemma hahnPolyI_isQuasiIdeal_of_isSemistar
   obtain ⟨p, hpI, hfp⟩ := Submodule.mem_map.mp hr
   exact IsFractionRing.injective R K hfp ▸ hpI
 
-/-- Counterexample showing that without `s.IsFinitary`, the inclusion
-`s.semistarMinimalPrimes I ⊆ (s.idealClosure I).minimalPrimes` can fail even when `s` is a
-`(semi)star` operation (`s.IsSemistar`). -/
+private lemma vSemistarFun_map_hahnPolyQ :
+    (1 : HahnPolyFrac) ∈ vSemistarOperation HahnPoly HahnPolyFrac
+      (Submodule.map (Algebra.linearMap HahnPoly HahnPolyFrac) hahnPolyQ) := by
+  let F := HahnSeries ℚ ℚ; let polyMap := Polynomial.mapRingHom (algebraMap HahnW F)
+  have hpolyInj : Function.Injective polyMap :=
+    Polynomial.map_injective _ (Valuation.integer.integers _).hom_inj
+  rw [vSemistarOperation_apply, vSemistarFun_def, Submodule.mem_iInf]
+  intro c; rw [Submodule.mem_iInf]; intro hc
+  refine hahnPoly_one_mem_of_le_smul (hahnPolyI_le_hahnPolyQ (Ideal.mem_span_singleton_self _))
+    (fun a b h ha0 hmul hh n ↦ mem_hahnRatInteger_of_forall_maximalIdeal_mul fun m hm ↦ ?_) hc
+  obtain ⟨rm, hrm⟩ := hmul (Polynomial.C m) (Ideal.mem_map_of_mem _ hm)
+  have hF : polyMap a * (h * Polynomial.C (m : F)) = polyMap a * polyMap rm := by
+    calc polyMap a * (h * Polynomial.C (m : F)) = (polyMap a * h) * Polynomial.C (m : F) := by ring
+      _ = polyMap b * Polynomial.C ((algebraMap HahnW F) m) := by rw [← hh]; rfl
+      _ = polyMap (b * Polynomial.C m) := by
+        simp only [polyMap, Polynomial.coe_mapRingHom, Polynomial.map_mul, Polynomial.map_C]
+      _ = polyMap (a * rm) := by rw [hrm]
+      _ = polyMap a * polyMap rm := RingHom.map_mul polyMap a rm
+  have haF : polyMap a ≠ 0 := (map_ne_zero_iff polyMap hpolyInj).mpr ha0
+  have heq := congrArg (fun p : Polynomial F ↦ p.coeff n) (mul_left_cancel₀ haF hF)
+  rw [Polynomial.coeff_mul_C] at heq; rw [heq]
+  simp only [polyMap, Polynomial.coe_mapRingHom, Polynomial.coeff_map]; exact (rm.coeff n).2
+
+end HahnPolyInfrastructure
+
+section SemistarMinimalPrimesSeparation
+
+private noncomputable def sepStarFun (E : Submodule HahnPoly HahnPolyFrac) :
+    Submodule HahnPoly HahnPolyFrac :=
+  let mapP := Submodule.map (Algebra.linearMap HahnPoly HahnPolyFrac) hahnPolyP
+  (⨅ (c : HahnPolyFrac) (_ : E ≤ c • mapP), c • mapP) ⊓ vSemistarOperation HahnPoly HahnPolyFrac E
+
+private noncomputable def sepStarOp : SemistarOperation HahnPoly HahnPolyFrac where
+  toClosureOperator := ClosureOperator.mk' sepStarFun
+    (fun _ _ hEF ↦ inf_le_inf (iInf₂_mono' fun c hc ↦ ⟨c, hEF.trans hc, le_rfl⟩)
+      ((vSemistarOperation HahnPoly HahnPolyFrac).mono hEF))
+    (fun E ↦ le_inf (le_iInf₂ fun _ hc ↦ hc) ((vSemistarOperation HahnPoly HahnPolyFrac).le_self E))
+    (fun E ↦ inf_le_inf
+      (le_iInf₂ fun c hc ↦ iInf₂_le c ((inf_le_left : sepStarFun E ≤ _).trans (iInf₂_le c hc)))
+      (((vSemistarOperation HahnPoly HahnPolyFrac).mono inf_le_right).trans_eq
+        ((vSemistarOperation HahnPoly HahnPolyFrac).idempotent E)))
+  map_bot' :=
+    le_bot_iff.mp (inf_le_right.trans_eq (vSemistarOperation HahnPoly HahnPolyFrac).map_bot)
+  map_smul' x E := by
+    let mapP := Submodule.map (Algebra.linearMap HahnPoly HahnPolyFrac) hahnPolyP
+    let s1 : Submodule HahnPoly HahnPolyFrac → Submodule HahnPoly HahnPolyFrac :=
+      fun A ↦ ⨅ (c : HahnPolyFrac) (_ : A ≤ c • mapP), c • mapP
+    change sepStarFun (x • E) = x • sepStarFun E
+    by_cases hx : x = 0
+    · have hbot : sepStarFun ⊥ = ⊥ :=
+        le_bot_iff.mp (inf_le_right.trans_eq (vSemistarOperation HahnPoly HahnPolyFrac).map_bot)
+      rw [hx, zero_smul, Submodule.zero_eq_bot, hbot, zero_smul, Submodule.zero_eq_bot]
+    · have hle : ∀ (a : HahnPolyFrac) (_ : a ≠ 0) (A : Submodule HahnPoly HahnPolyFrac),
+          a • s1 A ≤ s1 (a • A) := fun a ha A ↦ le_iInf₂ fun y hy ↦ by
+        have hAy : A ≤ (a⁻¹ * y) • mapP := fun z hz ↦ by
+          simpa only [← mul_smul, inv_mul_cancel₀ ha, one_smul] using
+            Submodule.smul_mem_pointwise_smul (a • z) a⁻¹ (y • mapP)
+              (hy (Submodule.smul_mem_pointwise_smul z a A hz))
+        calc a • s1 A ≤ a • ((a⁻¹ * y) • mapP) := smul_mono_right a (iInf₂_le (a⁻¹ * y) hAy)
+          _ = y • mapP := by rw [← mul_smul, mul_inv_cancel_left₀ ha]
+      have hs1 : s1 (x • E) = x • s1 E := le_antisymm (by
+        have hinv := hle x⁻¹ (inv_ne_zero hx) (x • E)
+        rw [← mul_smul, inv_mul_cancel₀ hx, one_smul] at hinv
+        calc s1 (x • E) = x • (x⁻¹ • s1 (x • E)) := by rw [← mul_smul, mul_inv_cancel₀ hx, one_smul]
+          _ ≤ x • s1 E := smul_mono_right x hinv) (hle x hx E)
+      have hsmul_inf : x • (s1 E ⊓ vSemistarOperation HahnPoly HahnPolyFrac E) =
+          (x • s1 E) ⊓ (x • vSemistarOperation HahnPoly HahnPolyFrac E) :=
+        le_antisymm (le_inf (smul_mono_right x inf_le_left) (smul_mono_right x inf_le_right))
+          fun z ⟨hzA, hzB⟩ ↦ (Submodule.mem_smul_iff_inv_mul_mem hx).mpr
+            ⟨(Submodule.mem_smul_iff_inv_mul_mem hx).mp hzA,
+              (Submodule.mem_smul_iff_inv_mul_mem hx).mp hzB⟩
+      change s1 (x • E) ⊓ vSemistarOperation HahnPoly HahnPolyFrac (x • E) =
+        x • (s1 E ⊓ vSemistarOperation HahnPoly HahnPolyFrac E)
+      rw [hs1, (vSemistarOperation HahnPoly HahnPolyFrac).map_smul x E, hsmul_inf]
+
+/-- Comparison lemma separating `PaperLib`'s `s.semistarMinimalPrimes I` from Sahandi's
+`starMin s I`: unlike `starMin_subset_minimalPrimes_idealClosure` (which holds unconditionally),
+without `s.IsFinitary` the inclusion `s.semistarMinimalPrimes I ⊆ (s.idealClosure I).minimalPrimes`
+can fail even when `s.IsSemistar`. -/
 theorem exists_not_semistarMinimalPrimes_subset_minimalPrimes_idealClosure :
     ∃ (R : Type) (_ : CommRing R) (_ : IsDomain R)
       (K : Type) (_ : Field K) (_ : Algebra R K) (_ : IsFractionRing R K)
       (s : SemistarOperation R K) (I : Ideal R),
       s.IsSemistar ∧ ¬ (s.semistarMinimalPrimes I ⊆ (s.idealClosure I).minimalPrimes) := by
   classical
-  let s := note1SemistarOp
+  let s := sepStarOp
   have hs_star : s.IsSemistar := by
     rw [SemistarOperation.isSemistar_iff]
-    refine le_antisymm ?_ (s.le_self 1)
-    change note1Fun 1 ≤ 1
-    exact inf_le_right.trans_eq vSemistarOperation_one_eq_one
+    exact le_antisymm (inf_le_right.trans_eq vSemistarOperation_one_eq_one) (s.le_self 1)
   have hP_q : s.IsQuasiIdeal hahnPolyP := by
     refine SemistarOperation.isQuasiIdeal_iff_le.mpr fun r hr ↦ ?_
     rw [SemistarOperation.mem_idealClosure_iff] at hr
-    have h1 : note1Fun (Submodule.map (Algebra.linearMap HahnPoly HahnPolyFrac) hahnPolyP) ≤
+    have h1 : sepStarFun (Submodule.map (Algebra.linearMap HahnPoly HahnPolyFrac) hahnPolyP) ≤
         (1 : HahnPolyFrac) • Submodule.map (Algebra.linearMap HahnPoly HahnPolyFrac) hahnPolyP :=
       inf_le_left.trans (iInf₂_le (1 : HahnPolyFrac) (by rw [one_smul]))
     rw [one_smul] at h1
@@ -1130,37 +1187,25 @@ theorem exists_not_semistarMinimalPrimes_subset_minimalPrimes_idealClosure :
   have hQ_not_q : ¬ s.IsQuasiIdeal hahnPolyQ := by
     intro hQq
     have hX_s : algebraMap HahnPoly HahnPolyFrac Polynomial.X ∈
-        note1Fun (Submodule.map (Algebra.linearMap HahnPoly HahnPolyFrac) hahnPolyQ) := by
+        sepStarFun (Submodule.map (Algebra.linearMap HahnPoly HahnPolyFrac) hahnPolyQ) := by
       refine Submodule.mem_inf.mpr ⟨?_, ?_⟩
-      · rw [Submodule.mem_iInf]
-        intro c
-        rw [Submodule.mem_iInf]
-        intro hc
-        have hP_le_one :
-            Submodule.map (Algebra.linearMap HahnPoly HahnPolyFrac) hahnPolyP ≤
-              (1 : Submodule HahnPoly HahnPolyFrac) :=
+      · rw [Submodule.mem_iInf]; intro c; rw [Submodule.mem_iInf]; intro hc
+        have hP_le_one : Submodule.map (Algebra.linearMap HahnPoly HahnPolyFrac) hahnPolyP ≤
+            (1 : Submodule HahnPoly HahnPolyFrac) :=
           (Submodule.map_mono le_top).trans (by rw [Submodule.map_top, Submodule.one_eq_range])
         have h1c : (1 : HahnPolyFrac) ∈ c • (1 : Submodule HahnPoly HahnPolyFrac) := by
           have hv1 := vSemistarFun_map_hahnPolyQ
           rw [vSemistarOperation_apply, vSemistarFun_def, Submodule.mem_iInf] at hv1
           exact (Submodule.mem_iInf _).mp (hv1 c) (hc.trans (smul_mono_right c hP_le_one))
-        have hc0 : c ≠ 0 := by
-          rintro rfl
-          rw [zero_smul, Submodule.zero_eq_bot, Submodule.mem_bot] at h1c
-          exact one_ne_zero h1c
+        have hc0 : c ≠ 0 := by rintro rfl; simp at h1c
         obtain ⟨r, hr⟩ := Submodule.mem_one.mp ((Submodule.mem_smul_iff_inv_mul_mem hc0).mp h1c)
         refine (Submodule.mem_smul_iff_inv_mul_mem hc0).mpr ?_
+        have hr' : c⁻¹ * (1 : HahnPolyFrac) = algebraMap HahnPoly HahnPolyFrac r := by
+          simpa only [Algebra.algebraMap_eq_smul_one, smul_eq_mul, mul_one] using hr.symm
         have hmul : c⁻¹ * algebraMap HahnPoly HahnPolyFrac Polynomial.X =
             algebraMap HahnPoly HahnPolyFrac (Polynomial.X * r) := by
-          have hr' : c⁻¹ * (1 : HahnPolyFrac) = algebraMap HahnPoly HahnPolyFrac r := by
-            simpa only [Algebra.algebraMap_eq_smul_one, smul_eq_mul, mul_one] using hr.symm
-          calc c⁻¹ * algebraMap HahnPoly HahnPolyFrac Polynomial.X
-              = (c⁻¹ * (1 : HahnPolyFrac)) * algebraMap HahnPoly HahnPolyFrac Polynomial.X := by
-                  rw [mul_one]
-            _ = algebraMap HahnPoly HahnPolyFrac r *
-                  algebraMap HahnPoly HahnPolyFrac Polynomial.X := by rw [hr']
-            _ = algebraMap HahnPoly HahnPolyFrac (Polynomial.X * r) := by
-                  rw [_root_.map_mul, mul_comm]
+          have hmul' := congrArg (· * algebraMap HahnPoly HahnPolyFrac Polynomial.X) hr'
+          simpa only [mul_one, _root_.map_mul, mul_comm] using hmul'
         rw [hmul]
         exact Submodule.mem_map_of_mem
           (hahnPolyP.mul_mem_right r (Ideal.mem_sup_right (Ideal.mem_span_singleton_self _)))
@@ -1179,8 +1224,7 @@ theorem exists_not_semistarMinimalPrimes_subset_minimalPrimes_idealClosure :
       fun P' ⟨hP'p, hP'q, hIP'⟩ hP'P ↦ ?_⟩
     have hQP' := hahnPolyQ_le_of_isPrime_of_hahnPolyI_le hP'p hIP'
     by_contra hnot
-    have hQP'_ne : P' ≠ hahnPolyQ := fun h ↦ hQ_not_q (h ▸ hP'q)
-    have hP'Q_lt : hahnPolyQ < P' := hQP'.lt_of_ne hQP'_ne.symm
+    have hP'Q_lt : hahnPolyQ < P' := hQP'.lt_of_ne fun h ↦ hQ_not_q (h ▸ hP'q)
     obtain ⟨f0, hf0P', hf0Q⟩ := IsConcreteLE.exists_of_lt hP'Q_lt
     have hex : ∃ n : ℕ, ∃ f : HahnPoly, f.natDegree = n ∧ f ∈ P' ∧ f ∉ hahnPolyQ :=
       ⟨f0.natDegree, f0, rfl, hf0P', hf0Q⟩
@@ -1210,7 +1254,7 @@ theorem exists_not_semistarMinimalPrimes_subset_minimalPrimes_idealClosure :
   exact hahnPolyQ_lt_hahnPolyP.not_ge
     (hP_min_I.2 ⟨hahnPolyQ_isPrime, hahnPolyI_le_hahnPolyQ⟩ hahnPolyQ_lt_hahnPolyP.le)
 
-end Note1Counterexample
+end SemistarMinimalPrimesSeparation
 
 section Witnesses
 
@@ -1294,22 +1338,15 @@ theorem exists_nonNoetherian_theorem_gh_witness :
 
 end Witnesses
 
-
 section Corollary26Witness
 
 private def intAddXRatPolySubring : Subring (Polynomial ℚ) where
   carrier := { f : Polynomial ℚ | ∃ n : ℤ, f.coeff 0 = n }
-  mul_mem' := by
-    rintro a b ⟨m, hm⟩ ⟨n, hn⟩
-    exact ⟨m * n, by rw [Polynomial.mul_coeff_zero, hm, hn, Int.cast_mul]⟩
+  mul_mem' := by rintro a b ⟨m, hm⟩ ⟨n, hn⟩; exact ⟨m * n, by simp [hm, hn]⟩
   one_mem' := ⟨1, by simp⟩
-  add_mem' := by
-    rintro a b ⟨m, hm⟩ ⟨n, hn⟩
-    exact ⟨m + n, by rw [Polynomial.coeff_add, hm, hn, Int.cast_add]⟩
+  add_mem' := by rintro a b ⟨m, hm⟩ ⟨n, hn⟩; exact ⟨m + n, by simp [hm, hn]⟩
   zero_mem' := ⟨0, by simp⟩
-  neg_mem' := by
-    rintro a ⟨m, hm⟩
-    exact ⟨-m, by rw [Polynomial.coeff_neg, hm, Int.cast_neg]⟩
+  neg_mem' := by rintro a ⟨m, hm⟩; exact ⟨-m, by simp [hm]⟩
 
 private lemma isFractionRing_intAddXRatPoly :
     IsFractionRing intAddXRatPolySubring (FractionRing (Polynomial ℚ)) := by
@@ -1320,8 +1357,7 @@ private lemma isFractionRing_intAddXRatPoly :
   have : FaithfulSMul R K := (faithfulSMul_iff_algebraMap_injective R K).mpr hinj
   refine IsFractionRing.of_field R K fun z ↦ ?_
   obtain ⟨a, b, _, rfl⟩ := IsFractionRing.div_surjective (Polynomial ℚ) z
-  refine ⟨⟨Polynomial.X * a, ⟨0, by simp⟩⟩,
-    ⟨Polynomial.X * b, ⟨0, by simp⟩⟩, ?_⟩
+  refine ⟨⟨Polynomial.X * a, ⟨0, by simp⟩⟩, ⟨Polynomial.X * b, ⟨0, by simp⟩⟩, ?_⟩
   have hXK0 : algebraMap (Polynomial ℚ) K Polynomial.X ≠ 0 :=
     (map_ne_zero_iff _ (IsFractionRing.injective (Polynomial ℚ) K)).mpr Polynomial.X_ne_zero
   change algebraMap (Polynomial ℚ) K a / algebraMap (Polynomial ℚ) K b =
@@ -1343,8 +1379,7 @@ theorem exists_nonNoetherian_subalgebra_minimalPrimes_witness :
   let K := FractionRing (Polynomial ℚ)
   have : IsFractionRing R K := isFractionRing_intAddXRatPoly
   let f : Polynomial ℚ →ₐ[R] K :=
-    { toRingHom := algebraMap (Polynomial ℚ) K
-      commutes' := fun _ ↦ rfl }
+    { toRingHom := algebraMap (Polynomial ℚ) K, commutes' := fun _ ↦ rfl }
   let S : Subalgebra R K := f.range
   let heq : Polynomial ℚ ≃+* S :=
     RingEquiv.ofBijective (f.rangeRestrict : Polynomial ℚ →+* S)
@@ -1404,27 +1439,22 @@ theorem exists_nonNoetherian_subalgebra_minimalPrimes_witness :
         (Nat.pow_lt_pow_right (by decide) (Nat.lt_succ_self D))
       exact_mod_cast hnat
     have hk0 : k ≠ 0 := by
-      rintro rfl
-      rw [Int.cast_zero, mul_eq_zero] at hk
+      rintro rfl; rw [Int.cast_zero, mul_eq_zero] at hk
       rcases hk with h0 | h0
       · exact (one_div_ne_zero (pow_ne_zero _ (by norm_num))) h0
-      · have hD0 : (0 : ℚ) < D := by exact_mod_cast hDpos
-        linarith
+      · exact hDpos.ne' (Nat.cast_eq_zero.mp h0)
     have hk1 : (1 : ℚ) ≤ |(k : ℚ)| := by
       have hk_abs : (1 : ℤ) ≤ |k| := Int.one_le_abs hk0
       exact_mod_cast hk_abs
     have hlt1 : |(1 / (2 : ℚ) ^ (D + 1)) * (D : ℚ)| < 1 := by
       rw [abs_of_pos (by positivity), one_div, inv_mul_lt_one₀ (by positivity)]
       exact hpow_le
-    rw [hk] at hlt1
-    linarith
+    rw [hk] at hlt1; linarith
   have hnot_noeth : ¬ IsNoetherianRing R := fun _ ↦ hI_not_fg (IsNoetherian.noetherian I)
   have hI0 : I ≠ ⊥ := fun hbot ↦ by
-    have hX_mem : (⟨Polynomial.X, ⟨0, by simp⟩⟩ : R) ∈ I := by
-      change Polynomial.X.coeff 0 = (0 : ℚ)
-      exact Polynomial.coeff_X_zero
-    rw [hbot, Ideal.mem_bot, Subtype.ext_iff] at hX_mem
-    exact Polynomial.X_ne_zero hX_mem
+    have hX : (⟨Polynomial.X, ⟨0, by simp⟩⟩ : R) ∈ I := by
+      change Polynomial.X.coeff 0 = 0; exact Polynomial.coeff_X_zero
+    rw [hbot, Ideal.mem_bot, Subtype.ext_iff] at hX; exact Polynomial.X_ne_zero hX
   have hItop : I ≠ ⊤ := fun htop ↦ by
     have h1 : (1 : R) ∈ I := htop ▸ Submodule.mem_top
     change (1 : Polynomial ℚ).coeff 0 = 0 at h1; simp at h1
@@ -1447,14 +1477,11 @@ theorem exists_nonNoetherian_subalgebra_minimalPrimes_witness :
       apply IsFractionRing.injective (Polynomial ℚ) K
       have hval := congrArg Subtype.val hgS
       have hL : (algebraMap R S p : K) = algebraMap (Polynomial ℚ) K p.1 := rfl
-      rw [Subalgebra.coe_mul, hheq, hheq, ← map_mul] at hval
-      rw [← hL, hval]
-    change p.1.coeff 0 = 0
-    rw [hpeq, Polynomial.coeff_X_mul_zero]
+      rw [Subalgebra.coe_mul, hheq, hheq, ← map_mul] at hval; rw [← hL, hval]
+    change p.1.coeff 0 = 0; rw [hpeq, Polynomial.coeff_X_mul_zero]
   exact ⟨R, inferInstance, inferInstance, K, inferInstance, inferInstance, inferInstance,
     S, inferInstance, I, hnot_noeth, hI0, hItop, hI_not_fg, hcomap⟩
 
 end Corollary26Witness
-
 
 end Papers.arxiv_0809_1307

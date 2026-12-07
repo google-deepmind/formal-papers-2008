@@ -24,7 +24,7 @@ import TauCeti.Analysis.InnerProductSpace.NormalOperator
 # Characterization of Sequential Products on Two-Dimensional Hilbert Spaces
 
 This module formalizes Section 3 of Liu Weihua and Wu Junde, *The Uniqueness Problem of Sequence
-Product on Operator Effect Algebra $\mathcal{E}(H)$* (`arXiv:0812.0630v1`), in Lean with
+Product on Operator Effect Algebra $\mathcal{E}(H)$* (`arXiv:0812.0630v3`), in Lean with
 standard axioms:
 
 1. **Sharp projections on $\mathbb{C}^2$ (Lemma 3.1)**: every sequential product on a
@@ -48,7 +48,7 @@ standard axioms:
 
 ## Source correspondence
 
-`main.tex` (`arXiv:0812.0630v1`, Section 3):
+`main.tex` (`arXiv:0812.0630v3`, Section 3):
 * Lemma 3.1: `projection_seq_eq_mul_of_finrank_two`, `projection_seq_eq_luders_of_finrank_two`.
 * Corollary 3.2: `coe_scale_projection_seq_eq_of_finrank_two`,
   `scale_projection_seq_eq_luders_of_finrank_two`.

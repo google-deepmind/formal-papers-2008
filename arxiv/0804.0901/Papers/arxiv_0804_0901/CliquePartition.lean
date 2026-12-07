@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Hao Pan and Li-Lu Zhao, "Clique numbers of graphs and irreducible exact m-covers of Z",
-arXiv:0804.0901v1 (2008-04-06), https://arxiv.org/abs/0804.0901. Original paper copyright (c) 2008
+arXiv:0804.0901v3 (2008-04-06), https://arxiv.org/abs/0804.0901. Original paper copyright (c) 2008
 the authors, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -19,7 +19,7 @@ import Mathlib.Data.Fintype.Pi
 
 Formalizes the main graph-theoretic construction and theorems from Sections 1 and 2 of Hao Pan and
 Li-Lu Zhao, *Clique numbers of graphs and irreducible exact $m$-covers of $\mathbb{Z}$*
-(`arXiv:0804.0901v1`), `main.tex`:
+(`arXiv:0804.0901v3`), `main.tex`:
 
 - `vertexLayerAt` / `vertexLayer` / `expandedGraph`: the recursive graph construction $G^{(m)}$
   built from a finite connected triangle-free non-`k`-colorable graph `K` with a reachable acyclic

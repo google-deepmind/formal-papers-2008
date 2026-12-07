@@ -29,7 +29,7 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 # Integral Conservation Law and Non-Standard Velocity Analysis
 
 Formalization of Section 14's integral conservation law (`main.tex:2248-2299`,
-`arXiv:0809.4322v1`), proved under standard Lean axioms (`propext`, `Classical.choice`,
+`arXiv:0809.4322v2`), proved under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`):
 
 ## Main declarations
@@ -53,7 +53,7 @@ Formalization of Section 14's integral conservation law (`main.tex:2248-2299`,
 
 ## Formalization notes
 
-* `main.tex:2248-2299` (`arXiv:0809.4322v1`) states vanishing of both sides for all
+* `main.tex:2248-2299` (`arXiv:0809.4322v2`) states vanishing of both sides for all
   $a, b \in \mathbb{R}$, $t > 0$ assuming only $\Theta \in {}^*\mathcal{S}$ and $\Theta(0) = 0$.
   For finite non-standard $v = 1 - y_0\rho$ ($|y_0| \le |\ln \rho|$), $(a - vt)/\rho = y_0$ can
   lie inside $\mathrm{supp}(\Theta)$ so the two sides differ by $\ge 15/(512|\ln \rho|) > \rho$.

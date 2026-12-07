@@ -1,5 +1,7 @@
 # Formalization of `arXiv:0804.0117v1`: Commutative Rings of Two-Variable Matrix Differential Operators
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *On a Commutative Ring of Two Variable Differential Operators with Matrix Coefficients*
@@ -23,7 +25,7 @@ This directory contains a Lean 4 formalization of A. E. Mironov, *"On a Commutat
 
 ## Module Map
 
-Root export module: [`../arxiv-0804.0117.lean`](Papers/arxiv_0804_0117/).
+All 15 modules live under [`Papers/arxiv_0804_0117/`](Papers/arxiv_0804_0117/) and are imported directly (no umbrella root module).
 
 | Module | Paper Section | Key Contents |
 | :--- | :--- | :--- |
@@ -99,4 +101,4 @@ This formalization documents four mathematical discrepancies between the compile
   $$\frac{9e^x-3e^{2x-y}+5e^y+e^{2y-x}}{e^x-e^y}\partial_y$$
   with denominator `e^x - e^y`.
 - **Disproof**: Defining `Papers.arxiv_0804_0117.paperOp4` literally from `main.tex:831–856`, `Papers.arxiv_0804_0117.paperOp4_ne_eigen_at_log2` proves at `p₀ = (Complex.log 2, 0)` that `paperOp4 p₀ log2_exp_ne` fails `D(λ₄) ψ = λ₄ ψ`.
-- **Repair**: The denominator in the `∂_y` term should be `e^y - e^x` (equivalently, negating that coefficient relative to `e^x - e^y`), matching the `∂_x` term and verified by `Papers.arxiv_0804_0117.exOp₄_mulVec`, `Papers.arxiv_0804_0117.exOp₄_eq_exBaEigenOpAlgHom`, `Papers.arxiv_0804_0117.exOp_commute`, and `Papers.arxiv_0804_0117.nonvacuous_explicitExample_log2`.
+- **Repair**: The denominator in the `∂_y` term should be `e^y - e^x` (equivalently, negating that coefficient relative to `e^x - e^y`, opposite in sign to the `∂_x` term's denominator `e^x - e^y`, analogous to `[D(λ₂)]₂₁` and `[D(λ₃)]₂₁`), verified by `Papers.arxiv_0804_0117.exOp₄_mulVec`, `Papers.arxiv_0804_0117.exOp₄_eq_exBaEigenOpAlgHom`, `Papers.arxiv_0804_0117.exOp_commute`, and `Papers.arxiv_0804_0117.nonvacuous_explicitExample_log2`.

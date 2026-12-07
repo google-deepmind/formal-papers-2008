@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nguyen Van Minh, "Asymptotic Behavior of
-   Individual Orbits of Discrete Systems", arXiv:0811.0544 (v1),
+   Individual Orbits of Discrete Systems", arXiv:0811.0544 (v4),
    https://arxiv.org/abs/0811.0544. Original paper copyright (c) 2008 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -31,7 +31,7 @@ import TauCeti.Analysis.Complex.Laurent.Series
 
 Local holomorphic extension, orbit spectrum `σ_M(x)`, Carleman `(w² + r²)` Cauchy estimates,
 Lemma 2.2, and Lemma 2.3 for Nguyen Van Minh, *Asymptotic Behavior of Individual Orbits of
-Discrete Systems* (`arXiv:0811.0544v1`), generalized cleanly over any `[ConditionH M]`.
+Discrete Systems* (`arXiv:0811.0544v4`), generalized cleanly over any `[ConditionH M]`.
 
 ## Main declarations
 
@@ -705,7 +705,7 @@ private theorem inv_abs_one_sub_exp_le {t : ℝ} (ht0 : t ≠ 0) (ht1 : |t| ≤ 
   rw [← one_div, div_le_div_iff₀ (abs_pos.mpr hne) hpos]
   linarith
 
-/-- **Lemma 2.2** of `arXiv:0811.0544v1`: If `ξ₀ ∈ Γ` is an isolated singular
+/-- **Lemma 2.2** of `arXiv:0811.0544v4`: If `ξ₀ ∈ Γ` is an isolated singular
 point of `g(λ) := R(λ, \bar S) q`, then `ξ₀` is either a removable singularity or a pole of first
 order — equivalently, `λ ↦ (λ - ξ₀) • resolventExt M q λ` extends holomorphically across `ξ₀`
 to a neighborhood of `ξ₀`. -/
@@ -918,7 +918,7 @@ theorem isolated_singularity_pole_order_le_one (q : lp (fun _ : ℕ ↦ X) ∞ �
   change _ = (Q lam)⁻¹ • H lam
   rw [hQval, inv_div]
 
-/-- **Lemma 2.3** of `arXiv:0811.0544v1`: If `ξ₀ ∈ Γ` is an isolated singular
+/-- **Lemma 2.3** of `arXiv:0811.0544v4`: If `ξ₀ ∈ Γ` is an isolated singular
 point of `λ ↦ R(λ, \bar S) q` satisfying `\lim_{λ ↓ ξ₀} (λ - ξ₀) R(λ, \bar S) q = 0`, then
 `ξ₀` is a removable singularity (so `ξ₀ ∉ orbitSpectrumQuot M q`). -/
 theorem removable_singularity_of_tendstoRay (q : lp (fun _ : ℕ ↦ X) ∞ ⧸ M) {ξ₀ : ℂ}

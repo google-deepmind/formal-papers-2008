@@ -54,7 +54,7 @@ of Ramnik Arora's note (`arXiv:0803.3106v1`) on Chen, Kominers, and Sinnott (`ar
   `generalizedEqFourLhs_uniform`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_0803_3106
 

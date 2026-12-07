@@ -14,13 +14,13 @@ public import Papers.arxiv_0803_3840.TreePosetBasic
 # Saturation of Finite Posets with Tree Hasse Diagrams
 
 This module formalizes Lemma 5 of Boris Bukh, *Set families with a forbidden
-subposet* (`arXiv:0803.3840v2`): every finite poset whose Hasse diagram is a tree embeds as an
+subposet* (`arXiv:0803.3840v3`): every finite poset whose Hasse diagram is a tree embeds as an
 induced subposet into a chain-saturated finite poset of the same height whose Hasse diagram is
 also a tree.
 
 ## Main declarations
 
-- `Papers.«arxiv-0803.3840».exists_saturated_tree_poset_orderEmbedding`: Bukh's saturation
+- `Papers.arxiv_0803_3840.exists_saturated_tree_poset_orderEmbedding`: Bukh's saturation
   embedding lemma for finite posets with tree Hasse diagrams.
 
 ## Source correspondence
@@ -28,7 +28,7 @@ also a tree.
 From `treeposetturan.tex`:
 
 - Lemma 5 (lines 322–365):
-  `Papers.«arxiv-0803.3840».exists_saturated_tree_poset_orderEmbedding`.
+  `Papers.arxiv_0803_3840.exists_saturated_tree_poset_orderEmbedding`.
 -/
 
 public section

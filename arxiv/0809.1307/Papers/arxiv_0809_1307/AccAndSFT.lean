@@ -34,7 +34,8 @@ All declarations live in `namespace Papers.arxiv_0809_1307`:
     `isAccRadicalQuasiIdeal_iff_forall_isQuasiIdeal`,
     `IsAccRadicalQuasiIdeal.exists_radical_eq_of_isQuasiPrime`,
     `IsAccRadicalQuasiIdeal.exists_isSemistarFinite_radical_eq`
-  - `finite_semistarMinimalPrimes_of_isAccRadicalQuasiIdeal`,
+  - `finite_starMin_of_isAccRadicalQuasiIdeal`,
+    `finite_semistarMinimalPrimes_of_isAccRadicalQuasiIdeal`,
     `IsAccRadicalQuasiIdeal.finite_minimalPrimes_of_isQuasiIdeal`
 - **Classical SFT ideals/rings, $\star$-Noetherian $\implies$ $\star$-SFT, and $\star$-SFT theorems
   (Propositions 2.13, 2.15 & Corollary 2.14)**:
@@ -45,8 +46,9 @@ All declarations live in `namespace Papers.arxiv_0809_1307`:
     `IsSemistarNoetherian.isSemistarSFTRing`
   - `isSemistarSFTRing_isAccRadicalQuasiIdeal`, `isSemistarSFTRing_toIsAccRadicalQuasiIdeal`
   - `isSemistarSFTRing_finite_minimalPrimes_of_isQuasiIdeal`,
-    `isSemistarSFTRing_finite_semistarMinimalPrimes`,
-    `isQuasiIdeal_finite_minimalPrimes_of_isSemistarSFTRing`
+    `isSemistarSFTRing_finite_starMin`, `isSemistarSFTRing_finite_semistarMinimalPrimes`,
+    `isQuasiIdeal_finite_minimalPrimes_of_isSemistarSFTRing`,
+    `IsSemistarNoetherian.finite_starMin_unconditional`
   - `isSemistarSFTRing_iff_forall_quasiPrime`
 - **Structural families and concrete positive/negative separation witnesses**:
   - `IsSemistarNoetherian.of_isNoetherianRing`, `isSemistarSFTRing_of_isNoetherianRing`,
@@ -69,13 +71,13 @@ All declarations live in `namespace Papers.arxiv_0809_1307`:
 - `main.tex`:
   - **Proposition 2.10 (lines 395–450)**: `accRadicalQuasiIdeal_tfae`.
   - **Corollary 2.11 (lines 452–460)**:
-    `finite_semistarMinimalPrimes_of_isAccRadicalQuasiIdeal`.
+    `finite_starMin_of_isAccRadicalQuasiIdeal`.
   - **Arnold (1973) SFT definitions & $\star$-Noetherian $\implies$ $\star$-SFT (lines 519–537)**:
     `IsSFT`, `IsSFTRing`, `isSFT_iff_isSemistarSFTIdeal_bot`,
     `isSFTRing_iff_isSemistarSFTRing_bot`, `IsSemistarNoetherian.isSemistarSFTRing`.
   - **Proposition 2.13 (lines 538–549)**: `isSemistarSFTRing_isAccRadicalQuasiIdeal`.
   - **Corollary 2.14 (lines 551–552)**: `isSemistarSFTRing_finite_minimalPrimes_of_isQuasiIdeal`,
-    `isSemistarSFTRing_finite_semistarMinimalPrimes`,
+    `isSemistarSFTRing_finite_starMin`,
     `isQuasiIdeal_finite_minimalPrimes_of_isSemistarSFTRing`.
   - **Proposition 2.15 (lines 557–580)**: `isSemistarSFTRing_iff_forall_quasiPrime`.
 
@@ -109,9 +111,9 @@ section AccRadicalQuasiIdeal
 
 variable {R K : Type*} [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- A domain `R` satisfies the ascending chain condition on radical quasi-$\star$-ideals for
-`s : SemistarOperation R K` if the poset of ideals that are both quasi-$\star$-ideals and radical
-is `WellFoundedGT`. -/
+/-- **Proposition 2.10(3)** (`main.tex:402–403`): A domain `R` satisfies the ascending chain
+condition on radical quasi-$\star$-ideals for `s : SemistarOperation R K` if the poset of ideals
+that are both quasi-$\star$-ideals and radical is `WellFoundedGT`. -/
 def IsAccRadicalQuasiIdeal (s : SemistarOperation R K) : Prop :=
   WellFoundedGT { I : Ideal R // s.IsQuasiIdeal I ∧ I.IsRadical }
 
@@ -397,10 +399,10 @@ private lemma acc_three_to_one {s : SemistarOperation R K} (hs : s.IsFinitary)
     exact hx.2 hx_mem_Gn
   exact hne (hn (n + 1) (Nat.le_succ n))
 
-/-- Equivalent characterizations of the ascending chain condition on radical quasi-$\star$-ideals
-for a finitary semistar operation `s`: every quasi-$\star$-prime is the radical of a
-$\star$-finite ideal, every radical quasi-$\star$-ideal is the radical of a $\star$-finite ideal,
-and `IsAccRadicalQuasiIdeal s`. -/
+/-- **Proposition 2.10** (`main.tex:395–405`): Equivalent characterizations of the
+ascending chain condition on radical quasi-$\star$-ideals for a finitary semistar operation `s`:
+every quasi-$\star$-prime is the radical of a $\star$-finite ideal, every radical
+quasi-$\star$-ideal is the radical of a $\star$-finite ideal, and `IsAccRadicalQuasiIdeal s`. -/
 theorem accRadicalQuasiIdeal_tfae {s : SemistarOperation R K} (hs : s.IsFinitary) :
     List.TFAE
       [∀ P : Ideal R, s.IsQuasiPrime P →
@@ -449,8 +451,30 @@ theorem IsAccRadicalQuasiIdeal.exists_isSemistarFinite_radical_eq
     ∃ L : Ideal R, s.IsSemistarFinite (Submodule.map (Algebra.linearMap R K) L) ∧ I = L.radical :=
   (isAccRadicalQuasiIdeal_iff_forall_isQuasiIdeal hs).mp hacc I hIq hIrad
 
-/-- If `s` is finitary and satisfies `IsAccRadicalQuasiIdeal s`, then `s.semistarMinimalPrimes I`
-is finite for every ideal `I` of `R`. -/
+/-- **Corollary 2.11** (`main.tex:452–456`): If `s` is finitary and satisfies
+`IsAccRadicalQuasiIdeal s`, then `starMin s I` is finite for every ideal `I` of `R`. -/
+theorem finite_starMin_of_isAccRadicalQuasiIdeal {s : SemistarOperation R K}
+    (hs : s.IsFinitary) (hacc : IsAccRadicalQuasiIdeal s) (I : Ideal R) :
+    (starMin s I).Finite := by
+  refine Set.Finite.subset ?_ (starMin_subset_minimalPrimes_idealClosure s I)
+  refine finite_minimalPrimes_of_forall_eq_radical hs (s.idealClosure_isQuasiIdeal I) fun P hP ↦ ?_
+  exact (isAccRadicalQuasiIdeal_iff_forall_isQuasiPrime hs).mp hacc P
+    (SemistarOperation.isQuasiPrime_iff.mpr
+      ⟨hP.isPrime, SemistarOperation.IsQuasiIdeal.of_mem_minimalPrimes hs
+        (s.idealClosure_isQuasiIdeal I) hP⟩)
+
+/-- **Corollary 2.11** (`main.tex:452–456`): If `s` is finitary and satisfies
+`IsAccRadicalQuasiIdeal s`, then every quasi-$\star$-ideal `I` of `R` has finitely many minimal
+prime ideals. -/
+theorem IsAccRadicalQuasiIdeal.finite_minimalPrimes_of_isQuasiIdeal {s : SemistarOperation R K}
+    (hs : s.IsFinitary) (hacc : IsAccRadicalQuasiIdeal s) {I : Ideal R} (hI : s.IsQuasiIdeal I) :
+    I.minimalPrimes.Finite := by
+  rw [← starMin_eq_minimalPrimes_of_isQuasiIdeal hs hI]
+  exact finite_starMin_of_isAccRadicalQuasiIdeal hs hacc I
+
+/-- Comparison lemma for `PaperLib`'s `s.semistarMinimalPrimes`: if `s` is finitary and
+satisfies `IsAccRadicalQuasiIdeal s`, then `s.semistarMinimalPrimes I` is finite for every
+`I : Ideal R`. -/
 theorem finite_semistarMinimalPrimes_of_isAccRadicalQuasiIdeal {s : SemistarOperation R K}
     (hs : s.IsFinitary) (hacc : IsAccRadicalQuasiIdeal s) (I : Ideal R) :
     (s.semistarMinimalPrimes I).Finite := by
@@ -458,14 +482,6 @@ theorem finite_semistarMinimalPrimes_of_isAccRadicalQuasiIdeal {s : SemistarOper
   rw [SemistarOperation.mem_semistarMinimalPrimes_iff] at hP
   exact (isAccRadicalQuasiIdeal_iff_forall_isQuasiPrime hs).mp hacc P
     (SemistarOperation.isQuasiPrime_iff.mpr ⟨hP.1.1, hP.1.2.1⟩)
-
-/-- If `s` is finitary and satisfies `IsAccRadicalQuasiIdeal s`, then every quasi-$\star$-ideal
-`I` of `R` has finitely many minimal prime ideals. -/
-theorem IsAccRadicalQuasiIdeal.finite_minimalPrimes_of_isQuasiIdeal {s : SemistarOperation R K}
-    (hs : s.IsFinitary) (hacc : IsAccRadicalQuasiIdeal s) {I : Ideal R} (hI : s.IsQuasiIdeal I) :
-    I.minimalPrimes.Finite := by
-  rw [← hI.semistarMinimalPrimes_eq_minimalPrimes hs]
-  exact finite_semistarMinimalPrimes_of_isAccRadicalQuasiIdeal hs hacc I
 
 end Proposition210AndCorollary211
 
@@ -581,7 +597,7 @@ theorem isQuasiIdeal_of_le {s₁ s₂ : SemistarOperation R K} (hle : s₁ ≤ s
   rw [← SemistarOperation.isQuasiIdeal_iff.mp hI, SemistarOperation.mem_idealClosure_iff]
   exact hle _ (SemistarOperation.mem_idealClosure_iff.mp hr)
 
-/-- Every $\star$-Noetherian domain is a $\star$-SFT-ring. -/
+/-- **Section 2** (`main.tex:535–536`): Every $\star$-Noetherian domain is a $\star$-SFT-ring. -/
 theorem IsSemistarNoetherian.isSemistarSFTRing {s : SemistarOperation R K}
     (hN : IsSemistarNoetherian s) : s.IsSemistarSFTRing := by
   classical
@@ -712,8 +728,9 @@ theorem isSemistarSFTIdeal_exists_isSemistarFinite_radical_eq {s : SemistarOpera
     exact Ideal.radical_mono
       ((s.idealClosure_mono hJI).trans_eq (SemistarOperation.isQuasiIdeal_iff.mp hIq))
 
-/-- If `s` is finitary and `R` is a $\star$-SFT-ring, then `R` satisfies the ascending chain
-condition on radical quasi-$\star$-ideals (`IsAccRadicalQuasiIdeal s`). -/
+/-- **Proposition 2.13** (`main.tex:538–541`): If `s` is finitary and `R` is a $\star$-SFT-ring,
+then `R` satisfies the ascending chain condition on radical quasi-$\star$-ideals
+(`IsAccRadicalQuasiIdeal s`). -/
 theorem isSemistarSFTRing_isAccRadicalQuasiIdeal {s : SemistarOperation R K} (hs : s.IsFinitary)
     (hsft : s.IsSemistarSFTRing) : IsAccRadicalQuasiIdeal s := by
   refine (isAccRadicalQuasiIdeal_iff_forall_isQuasiPrime hs).mpr fun P hP ↦ ?_
@@ -721,8 +738,8 @@ theorem isSemistarSFTRing_isAccRadicalQuasiIdeal {s : SemistarOperation R K} (hs
   exact isSemistarSFTIdeal_exists_isSemistarFinite_radical_eq hs hPq hPp.isRadical
     (SemistarOperation.isSemistarSFTRing_iff_forall.mp hsft P)
 
-/-- Unconditional version of `isSemistarSFTRing_isAccRadicalQuasiIdeal` without assuming
-`s.IsFinitary`. -/
+/-- **Proposition 2.13** (`main.tex:538–541`): Unconditional version of
+`isSemistarSFTRing_isAccRadicalQuasiIdeal` without assuming `s.IsFinitary`. -/
 theorem isSemistarSFTRing_toIsAccRadicalQuasiIdeal {s : SemistarOperation R K}
     (hsft : s.IsSemistarSFTRing) : IsAccRadicalQuasiIdeal s := by
   have hf := isSemistarSFTRing_isAccRadicalQuasiIdeal s.isFinitary_finitary
@@ -730,31 +747,48 @@ theorem isSemistarSFTRing_toIsAccRadicalQuasiIdeal {s : SemistarOperation R K}
   rw [isAccRadicalQuasiIdeal_iff_chain_stabilizes] at hf ⊢
   exact fun f hmono hq hrad ↦ hf f hmono (fun n ↦ isQuasiIdeal_of_le s.finitary_le (hq n)) hrad
 
-/-- Every quasi-$\star$-ideal of a finitary $\star$-SFT-ring has finitely many minimal prime
-ideals. -/
+/-- **Corollary 2.14** (`main.tex:551–552`): Every quasi-$\star$-ideal of a finitary
+$\star$-SFT-ring has finitely many minimal prime ideals. -/
 theorem isSemistarSFTRing_finite_minimalPrimes_of_isQuasiIdeal {s : SemistarOperation R K}
     (hs : s.IsFinitary) (hsft : s.IsSemistarSFTRing) {I : Ideal R} (hI : s.IsQuasiIdeal I) :
     I.minimalPrimes.Finite :=
   (isSemistarSFTRing_isAccRadicalQuasiIdeal hs hsft).finite_minimalPrimes_of_isQuasiIdeal hs hI
 
-/-- Every ideal `I` of a finitary $\star$-SFT-ring has finitely many minimal quasi-$\star$-prime
-ideals (`s.semistarMinimalPrimes I`). -/
+/-- **Corollary 2.14** (`main.tex:551–552`): Every ideal `I` of a finitary $\star$-SFT-ring has
+finitely many minimal quasi-$\star$-prime ideals (`starMin s I`). -/
+theorem isSemistarSFTRing_finite_starMin {s : SemistarOperation R K}
+    (hs : s.IsFinitary) (hsft : s.IsSemistarSFTRing) (I : Ideal R) :
+    (starMin s I).Finite :=
+  finite_starMin_of_isAccRadicalQuasiIdeal hs (isSemistarSFTRing_isAccRadicalQuasiIdeal hs hsft) I
+
+/-- Comparison lemma for `PaperLib`'s `s.semistarMinimalPrimes`: every ideal `I` of a finitary
+$\star$-SFT-ring has finitely many poset-minimal quasi-$\star$-primes. -/
 theorem isSemistarSFTRing_finite_semistarMinimalPrimes {s : SemistarOperation R K}
     (hs : s.IsFinitary) (hsft : s.IsSemistarSFTRing) (I : Ideal R) :
     (s.semistarMinimalPrimes I).Finite :=
   finite_semistarMinimalPrimes_of_isAccRadicalQuasiIdeal hs
     (isSemistarSFTRing_isAccRadicalQuasiIdeal hs hsft) I
 
-/-- Unconditional form without assuming `s.IsFinitary`: every quasi-$s$-ideal of an
-$s$-SFT-ring has finitely many minimal prime ideals. -/
+/-- **Corollary 2.14** (`main.tex:551–552`): Unconditional form without assuming `s.IsFinitary`:
+every quasi-$s$-ideal of an $s$-SFT-ring has finitely many minimal prime ideals. -/
 theorem isQuasiIdeal_finite_minimalPrimes_of_isSemistarSFTRing {s : SemistarOperation R K}
     (hsft : s.IsSemistarSFTRing) {I : Ideal R} (hI : s.IsQuasiIdeal I) :
     I.minimalPrimes.Finite :=
   isSemistarSFTRing_finite_minimalPrimes_of_isQuasiIdeal s.isFinitary_finitary
     (isSemistarSFTRing_iff_finitary.mp hsft) (isQuasiIdeal_of_le s.finitary_le hI)
 
-/-- For a finitary semistar operation `s`, `R` is a $\star$-SFT-ring if and only if every
-quasi-$\star$-prime of `R` is a $\star$-SFT-ideal. -/
+/-- **Corollary 2.9** (`main.tex:387–390`, unconditional variant): every ideal `I` of a
+$\star$-Noetherian domain `R` has finitely many minimal quasi-$\star$-prime ideals `starMin s I`,
+even without assuming `s.IsFinitary` or `s.IsStable`. -/
+theorem IsSemistarNoetherian.finite_starMin_unconditional {s : SemistarOperation R K}
+    (hN : IsSemistarNoetherian s) (I : Ideal R) : (starMin s I).Finite := by
+  refine (isSemistarSFTRing_finite_starMin s.isFinitary_finitary
+    (isSemistarSFTRing_iff_finitary.mp hN.isSemistarSFTRing) I).subset fun P hP ↦ ?_
+  rw [mem_starMin_iff] at hP ⊢
+  exact ⟨hP.1, isQuasiIdeal_of_le s.finitary_le hP.2⟩
+
+/-- **Proposition 2.15** (`main.tex:557–560`): For a finitary semistar operation `s`, `R` is a
+$\star$-SFT-ring if and only if every quasi-$\star$-prime of `R` is a $\star$-SFT-ideal. -/
 theorem isSemistarSFTRing_iff_forall_quasiPrime {s : SemistarOperation R K} (hs : s.IsFinitary) :
     s.IsSemistarSFTRing ↔ ∀ P : Ideal R, s.IsQuasiPrime P → s.IsSemistarSFTIdeal P := by
   refine ⟨fun h P _ ↦ SemistarOperation.isSemistarSFTRing_iff_forall.mp h P, fun h ↦ ?_⟩

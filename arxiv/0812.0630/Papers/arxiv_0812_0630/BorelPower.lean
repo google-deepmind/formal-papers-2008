@@ -24,7 +24,7 @@ import TauCeti.Analysis.InnerProductSpace.NormalOperator
 This module develops the Borel functional calculus tools and complex operator powers $A^z$
 needed for the non-Lüders sequential product construction in Section 4 of Liu Weihua and
 Wu Junde, *The Uniqueness Problem of Sequence Product on Operator Effect Algebra $\mathcal{E}(H)$*
-(`arXiv:0812.0630v1`), under standard Lean axioms:
+(`arXiv:0812.0630v3`), under standard Lean axioms:
 
 1. **Scalar Borel power function** `scalarPowerFun`: the Borel function
    $f_z(u) = \exp(z \ln u)$ for $u > 0$ and $f_z(u) = 0$ for $u \le 0$, with measurability,
@@ -66,7 +66,7 @@ Wu Junde, *The Uniqueness Problem of Sequence Product on Operator Effect Algebra
 
 ## Source correspondence
 
-`main.tex` (`arXiv:0812.0630v1`, Section 4, lines 513–525, and
+`main.tex` (`arXiv:0812.0630v3`, Section 4, lines 513–525, and
 spectral steps in Theorems 4.1–4.3).
 -/
 

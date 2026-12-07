@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nguyen Van Minh, "Asymptotic Behavior of
-   Individual Orbits of Discrete Systems", arXiv:0811.0544 (v1),
+   Individual Orbits of Discrete Systems", arXiv:0811.0544 (v4),
    https://arxiv.org/abs/0811.0544. Original paper copyright (c) 2008 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic
 # Quotient Shift Operators and Resolvent Bounds
 
 Setting and quotient-space operator preliminaries for Nguyen Van Minh, *Asymptotic Behavior of
-Individual Orbits of Discrete Systems* (`arXiv:0811.0544v1`).
+Individual Orbits of Discrete Systems* (`arXiv:0811.0544v4`).
 
 We work on the bounded sequence space `ℓ^∞(ℕ, X) = lp (fun _ : ℕ ↦ X) ∞` over a complex Banach
 space `X`, define the closed submodule `c0Submodule X` of null sequences, the unilateral left shift
@@ -667,7 +667,7 @@ theorem spectrum_shiftQuot_subset_sphere :
   · exact hz (mem_resolventSet_shiftQuot_of_lt_one M hlt).1
   · exact hz (mem_resolventSet_shiftQuot_of_one_lt M hgt).1
 
-/-- Resolvent bound (Eq. (1.2) of `arXiv:0811.0544v1`): for all `|λ| ≠ 1`,
+/-- Resolvent bound (Eq. (1.2) of `arXiv:0811.0544v4`): for all `|λ| ≠ 1`,
 `‖R(λ, \bar S)‖ ≤ |‖λ‖ - 1|⁻¹`. -/
 theorem norm_resolvent_shiftQuot_le {z : ℂ} (hz : ‖z‖ ≠ 1) :
     ‖resolvent (shiftQuot M) z‖ ≤ |‖z‖ - 1|⁻¹ := by

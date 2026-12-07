@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nguyen Van Minh, "Asymptotic Behavior of
-   Individual Orbits of Discrete Systems", arXiv:0811.0544 (v1),
+   Individual Orbits of Discrete Systems", arXiv:0811.0544 (v4),
    https://arxiv.org/abs/0811.0544. Original paper copyright (c) 2008 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Analysis.Normed.Operator.Completeness
 # Applications: Katznelson–Tzafriri, ABLV, and Asymptotically Almost Periodic Orbits
 
 Section 3 (`Discussion`, lines 493–659) of Nguyen Van Minh, *Asymptotic Behavior of Individual
-Orbits of Discrete Systems* (`arXiv:0811.0544v1`).
+Orbits of Discrete Systems* (`arXiv:0811.0544v4`).
 
 We deduce:
 1. **Theorem 3.2**: the individual-orbit Katznelson–Tzafriri theorem for power-bounded operators
@@ -149,7 +149,7 @@ private lemma spectrum_leftMulOp_subset (T : X →L[ℂ] X) :
     simpa [mul_sub] using hmul'
   exact spectrum.mem_resolventSet_of_left_right_inverse h1 h2
 
-/-- **Theorem 3.2** of `arXiv:0811.0544v1`: if `T` is a power-bounded linear operator on a
+/-- **Theorem 3.2** of `arXiv:0811.0544v4`: if `T` is a power-bounded linear operator on a
 complex Banach space `X` with `σ(T) ∩ Γ ⊆ {1}`, then
 `lim_{n → ∞} (T^{n+1} x₀ - T^n x₀) = 0` for every `x₀ ∈ X`. -/
 theorem tendsto_pow_sub_apply_atTop_nhds_zero [CompleteSpace X] {T : X →L[ℂ] X}
@@ -170,7 +170,7 @@ theorem tendsto_pow_sub_apply_atTop_nhds_zero [CompleteSpace X] {T : X →L[ℂ]
   exact tendsto_sub_atTop_nhds_zero_of_spectrum_inter_sphere_subset_one hspec hsol
     (c0Submodule X).zero_mem
 
-/-- **Theorem 3.1** of `arXiv:0811.0544v1` (Katznelson–Tzafriri theorem, Eq. (3.1)): if `T` is a
+/-- **Theorem 3.1** of `arXiv:0811.0544v4` (Katznelson–Tzafriri theorem, Eq. (3.1)): if `T` is a
 power-bounded linear operator on a complex Banach space `X` with `σ(T) ∩ Γ ⊆ {1}`, then
 `lim_{n → ∞} (T^{n+1} - T^n) = 0` in operator norm. -/
 theorem tendsto_pow_sub_atTop_nhds_zero [CompleteSpace X] {T : X →L[ℂ] X}
@@ -213,7 +213,7 @@ private lemma summable_neumann_of_isPowerBounded {B : X →L[ℂ] X} (hpb : IsPo
         ring
 
 /-- For a power-bounded operator `B` (`‖B ^ n‖ ≤ C`) and any `z : ℂ` with `1 < ‖z‖`, `z` lies in
-the resolvent set of `B` and `‖R(z, B)‖ ≤ C / |‖z‖ - 1|` (Eq. (3.7) of `arXiv:0811.0544v1`). -/
+the resolvent set of `B` and `‖R(z, B)‖ ≤ C / |‖z‖ - 1|` (Eq. (3.7) of `arXiv:0811.0544v4`). -/
 theorem mem_resolventSet_and_norm_resolvent_le_of_isPowerBounded {B : X →L[ℂ] X}
     {C : ℝ} (hCpos : 0 < C) (hC : ∀ n : ℕ, ‖B ^ n‖ ≤ C) {z : ℂ} (hz : 1 < ‖z‖) :
     z ∈ resolventSet ℂ B ∧ ‖resolvent B z‖ ≤ C / |‖z‖ - 1| := by
@@ -294,7 +294,7 @@ private lemma resolvent_pow_apply {B : X →L[ℂ] X} {z : ℂ} (hz : z ∈ reso
     Commute.pow_left hcomm1 n
   exact (DFunLike.congr_fun hcommN x₀).symm
 
-/-- **Corollary 3.3** of `arXiv:0811.0544v1`: if `B ∈ L(X)` is power-bounded,
+/-- **Corollary 3.3** of `arXiv:0811.0544v4`: if `B ∈ L(X)` is power-bounded,
 `σ(B) ∩ Γ` is countable, and `\lim_{λ ↓ ξ₀} (λ - ξ₀) R(λ, B) x₀ = 0` for every
 `ξ₀ ∈ σ(B) ∩ Γ` and `x₀ ∈ X`, then `lim_{n → ∞} B^n x₀ = 0` for every `x₀ ∈ X`. -/
 theorem tendsto_pow_apply_atTop_nhds_zero_of_countable_spectrum {B : X →L[ℂ] X}
@@ -366,7 +366,7 @@ theorem mem_residualSpectrum_iff (B : X →L[ℂ] X) (z : ℂ) :
       z ∈ spectrum ℂ B ∧ ¬ DenseRange (z • ContinuousLinearMap.id ℂ X - B) :=
   Iff.rfl
 
-/-- **Remark 3.4** of `arXiv:0811.0544v1` (Eqs. (3.8)–(3.9)): if `B` is power-bounded and
+/-- **Remark 3.4** of `arXiv:0811.0544v4` (Eqs. (3.8)–(3.9)): if `B` is power-bounded and
 `ξ₀ • I - B` has dense range for `ξ₀ ∈ Γ`, then
 `\lim_{λ ↓ ξ₀} (λ - ξ₀) R(λ, B) x₀ = 0` for every `x₀ ∈ X`. -/
 theorem tendstoRay_resolvent_of_denseRange {B : X →L[ℂ] X} (hpb : IsPowerBounded B)
@@ -466,7 +466,7 @@ theorem tendstoRay_resolvent_of_denseRange {B : X →L[ℂ] X} (hpb : IsPowerBou
   exact (norm_add_le _ _).trans_lt (by linarith)
 
 /-- **Discrete Arendt–Batty–Lyubich–Vũ Theorem** (Remark 3.4, Eqs. (3.8)–(3.9) of
-`arXiv:0811.0544v1`): if `B ∈ L(X)` is power-bounded, `σ(B) ∩ Γ` is countable, and
+`arXiv:0811.0544v4`): if `B ∈ L(X)` is power-bounded, `σ(B) ∩ Γ` is countable, and
 `Rσ(B) ∩ Γ = ∅`, then `lim_{n → ∞} B^n x₀ = 0` for every `x₀ ∈ X`. -/
 theorem tendsto_pow_apply_atTop_nhds_zero_of_disjoint_residualSpectrum {B : X →L[ℂ] X}
     (hpb : IsPowerBounded B)
@@ -488,7 +488,7 @@ section AAPAnalogs
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
 
-/-- **Theorem 3.5** of `arXiv:0811.0544v1`: if `σ(B) ∩ Γ ⊆ {1}` and `x` is a bounded solution of
+/-- **Theorem 3.5** of `arXiv:0811.0544v4`: if `σ(B) ∩ Γ ⊆ {1}` and `x` is a bounded solution of
 `x (n + 1) = B (x n) + y n` with `y ∈ AAP(ℕ, X)`, then `(x (n + 1) - x n)` belongs to
 `AAP(ℕ, X)`. -/
 theorem shift_sub_self_mem_aapSubmodule_of_spectrum_inter_sphere_subset_one {B : X →L[ℂ] X}
@@ -497,7 +497,7 @@ theorem shift_sub_self_mem_aapSubmodule_of_spectrum_inter_sphere_subset_one {B :
     shiftOp X x - x ∈ aapSubmodule X :=
   shift_sub_self_mem_of_spectrum_inter_sphere_subset_one (aapSubmodule X) hspec hsol hy
 
-/-- **Theorem 3.6** of `arXiv:0811.0544v1`: if `σ_{AAP(ℕ, X)}(x)` is countable and
+/-- **Theorem 3.6** of `arXiv:0811.0544v4`: if `σ_{AAP(ℕ, X)}(x)` is countable and
 `\lim_{λ ↓ ξ₀} (λ - ξ₀) R(λ, \bar S) \bar x = 0` for every `ξ₀ ∈ σ_{AAP(ℕ, X)}(x)`, then
 `x ∈ AAP(ℕ, X)`. -/
 theorem mem_aapSubmodule_of_countable_orbitSpectrum (x : lp (fun _ : ℕ ↦ X) ∞)
@@ -508,7 +508,7 @@ theorem mem_aapSubmodule_of_countable_orbitSpectrum (x : lp (fun _ : ℕ ↦ X) 
     x ∈ aapSubmodule X :=
   mem_of_countable_orbitSpectrum (aapSubmodule X) x hcount hray
 
-/-- **Theorem 3.7** of `arXiv:0811.0544v1`: if `y ∈ AAP(ℕ, X)`, `σ(B) ∩ Γ` is countable, `x` is a
+/-- **Theorem 3.7** of `arXiv:0811.0544v4`: if `y ∈ AAP(ℕ, X)`, `σ(B) ∩ Γ` is countable, `x` is a
 bounded solution of `x (n + 1) = B (x n) + y n`, and
 `\lim_{λ ↓ ξ₀} (λ - ξ₀) R(λ, \bar S) \bar x = 0` for every `ξ₀ ∈ σ(B) ∩ Γ`, then
 `x ∈ AAP(ℕ, X)`. -/

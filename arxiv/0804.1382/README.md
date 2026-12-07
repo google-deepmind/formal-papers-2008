@@ -1,5 +1,7 @@
 # Interference-Assisted Secret Communication (`arXiv:0804.1382v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the discrete and symmetric Gaussian wiretap channel with a helping interferer (WT-HI) from `IASC_v10.tex` (`arXiv:0804.1382v1`). All results are proved with zero `sorry`s under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with boundary and side-condition repairs documented in [Formalization Notes](#formalization-notes).
 
 ## Source & Attribution

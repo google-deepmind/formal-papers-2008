@@ -1,6 +1,8 @@
-# Asymptotic Behavior of Individual Orbits of Discrete Systems (`arXiv:0811.0544v1`)
+# Asymptotic Behavior of Individual Orbits of Discrete Systems (`arXiv:0811.0544v4`)
 
-Complete Lean 4 formalization of Nguyen Van Minh, *Asymptotic Behavior of Individual Orbits of Discrete Systems* (`arXiv:0811.0544v1`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Complete Lean 4 formalization of Nguyen Van Minh, *Asymptotic Behavior of Individual Orbits of Discrete Systems* (`arXiv:0811.0544v4`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Scope & Summary
 
@@ -39,7 +41,7 @@ Every definition, lemma, proposition, theorem, corollary, and remark in the comp
 - **Title**: *Asymptotic Behavior of Individual Orbits of Discrete Systems*
 - **Author(s)**: Nguyen Van Minh
 - **Copyright**: Copyright © 2008 Nguyen Van Minh (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/0811.0544 (`arXiv:0811.0544v1`); arXiv math.DS (2008)
+- **Source**: https://arxiv.org/abs/0811.0544 (`arXiv:0811.0544v4`); arXiv math.DS (2008)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

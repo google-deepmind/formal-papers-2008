@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: L. A. Glinka, "Quantum gravity as the way
-   from spacetime to space quantum states thermodynamics", arXiv:0803.1533 (v1),
+   from spacetime to space quantum states thermodynamics", arXiv:0803.1533 (v6),
    https://arxiv.org/abs/0803.1533. Original paper copyright (c) 2008 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -37,7 +37,7 @@ import Mathlib.Topology.Order.IntermediateValue
 
 Formalization under standard Lean axioms of Sections 6.4 and 6.5 of
 L. A. Glinka, *"Quantum gravity as the way from spacetime to space quantum states thermodynamics"*
-(`arXiv:0803.1533v1`), covering:
+(`arXiv:0803.1533v6`), covering:
 
 1. **Thermodynamic state functions of the classically stable phase**:
    ensemble-derived internal energy $U_{\mathrm{exact}}(m_I, \xi)$, Section 6.4 internal energy

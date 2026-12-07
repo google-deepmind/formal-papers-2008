@@ -1,10 +1,12 @@
 # Quantum Gravity as the Way from Spacetime to Space Quantum States Thermodynamics
 
-Lean 4 formalization of L. A. Glinka, *"Quantum gravity as the way from spacetime to space quantum states thermodynamics"* (`arXiv:0803.1533v1`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v6 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of L. A. Glinka, *"Quantum gravity as the way from spacetime to space quantum states thermodynamics"* (`arXiv:0803.1533v6`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-The notes below record mathematical discrepancies identified during the Lean 4 formalization of L. A. Glinka, *"Quantum gravity as the way from spacetime to space quantum states thermodynamics"* (`arXiv:0803.1533v1`). Each entry cites the source location in `arXiv:0803.1533v1`, describes the discrepancy, and references both the formalized counterexample and the amended statement proved under standard Lean axioms.
+The notes below record mathematical discrepancies identified during the Lean 4 formalization of L. A. Glinka, *"Quantum gravity as the way from spacetime to space quantum states thermodynamics"* (`arXiv:0803.1533v6`). Each entry cites the source location in `arXiv:0803.1533v6`, describes the discrepancy, and references both the formalized counterexample and the amended statement proved under standard Lean axioms.
 
 ---
 
@@ -142,16 +144,16 @@ The notes below record mathematical discrepancies identified during the Lean 4 f
 
 - **Title**: *Quantum gravity as the way from spacetime to space quantum states thermodynamics*
 - **Author**: Ł. A. Glinka (L. A. Glinka)
-- **Source**: [https://arxiv.org/abs/0803.1533](https://arxiv.org/abs/0803.1533) (`arXiv:0803.1533v1`); New Advances in Physics, Vol. 2, No. 1, 1 - 62, 2008
+- **Source**: [https://arxiv.org/abs/0803.1533](https://arxiv.org/abs/0803.1533) (`arXiv:0803.1533v6`); New Advances in Physics, Vol. 2, No. 1, 1 - 62, 2008
 - **Copyright**: Copyright © 2008 L. A. Glinka (retained under CC BY 3.0).
 - **License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) — [https://creativecommons.org/licenses/by/3.0/](https://creativecommons.org/licenses/by/3.0/) (legal code: [https://creativecommons.org/licenses/by/3.0/legalcode](https://creativecommons.org/licenses/by/3.0/legalcode)).
 - **Disclaimer of Warranties**: This formalization is provided as-is without warranties of any kind, in accordance with the disclaimer of warranties in Section 5 of the CC BY 3.0 license.
-- **Adaptation Notice**: The Lean 4 modules in `Papers/arxiv_0803_1533/` and accompanying documentation (`README.md`) are an AI-generated formalization adapted from the source preprint `arXiv:0803.1533v1`, with mathematical statements and proofs translated and formalized in Lean 4 (including explicit counterexamples and repaired forms for discrepancies noted in `## Formalization Notes`).
+- **Adaptation Notice**: The Lean 4 modules in `Papers/arxiv_0803_1533/` and accompanying documentation (`README.md`) are an AI-generated formalization adapted from the source preprint `arXiv:0803.1533v6`, with mathematical statements and proofs translated and formalized in Lean 4 (including explicit counterexamples and repaired forms for discrepancies noted in `## Formalization Notes`).
 - **Non-Endorsement**: No endorsement by the original author(s) of this formalization or any derivative work is implied.
 
 ## Scope & Overview
 
-This formalization covers the core mathematical definitions, equations, differential identities, asymptotic limits, and optimization results across **Sections 2 through 6** of `arXiv:0803.1533v1` (compiled from `ed.tex` and Figures 1–12), as summarized in the module architecture below:
+This formalization covers the core mathematical definitions, equations, differential identities, asymptotic limits, and optimization results across **Sections 2 through 6** of `arXiv:0803.1533v6` (compiled from `ed.tex` and Figures 1–12), as summarized in the module architecture below:
 
 - **Section 1** (*Einstein's Thermodynamic Legacy*, `ed.tex:50-71`) opens with an informal physical `Conjecture` (`ed.tex:64-66`: *"Gravitation determined by General Relativistic spacetime can be described as the effective quantum states thermodynamics"*), which has no formal mathematical hypotheses or label in the source and serves as the programmatic thesis realized by the constructions and theorems of Sections 2–6 (in particular `tendsto_stableEnergyTempRatio_atTop` with $f = 4$ spacetime degrees of freedom and `condensate_exact_values` in `StablePhaseThermodynamics.lean`).
 - **Section 7** (*Summary*, `ed.tex:1312-1318`) is narrative concluding prose with no new equations or formal statements.

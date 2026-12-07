@@ -1,5 +1,7 @@
 # `arxiv-0806.2940`: Construction of a Lattice on the Completion Space of an Algebra and an Isomorphism to Its Carathéodory Extension
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of:
 
 > Jun Tanaka and Peter F. McLoughlin (printed as Peter F. Mcloughlin in `main.tex`), *Construction of A Lattice on the completion space of an algebra and an isomorphism to its Caratheodory Extension*, [arXiv:0806.2940](https://arxiv.org/abs/0806.2940) (`arXiv:0806.2940`, 2008).
@@ -9,7 +11,7 @@ Complete, `sorry`-free Lean 4 formalization under standard Lean axioms (`propext
 - **Title**: Construction of A Lattice on the completion space of an algebra and an isomorphism to its Caratheodory Extension
 - **Authors**: Jun Tanaka, Peter F. McLoughlin (printed as Peter F. Mcloughlin in `main.tex`)
 - **Copyright**: Copyright © 2008 Jun Tanaka and Peter F. McLoughlin
-- **Source**: [arXiv:0806.2940](https://arxiv.org/abs/0806.2940) (`arXiv:0806.2940`, submitted 2008-06-18, metadata updated 2009-07-06; `main.tex` date: August 10, 2008)
+- **Source**: [arXiv:0806.2940v2](https://arxiv.org/abs/0806.2940) (`arXiv:0806.2940`, submitted 2008-06-18, metadata updated 2009-07-06; `main.tex` date: August 10, 2008)
 - **License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0), [https://creativecommons.org/licenses/by/3.0/](https://creativecommons.org/licenses/by/3.0/) (legalcode: [https://creativecommons.org/licenses/by/3.0/legalcode](https://creativecommons.org/licenses/by/3.0/legalcode))
 - **Warranty Disclaimer**: Provided "AS IS" without warranties or representations of any kind (see CC BY 3.0, Sections 5–6).
 - **Modifications / Adaptation Notice**: The Lean 4 formalization files (`Papers/arxiv_0806_2940.lean`, `Papers/arxiv_0806_2940/CompletionSpace.lean`, `Papers/arxiv_0806_2940/Isomorphism.lean`) and `README.md` are an AI-generated formalization adapted from the source preprint.

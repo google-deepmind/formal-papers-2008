@@ -17,21 +17,21 @@ import Mathlib.Combinatorics.SimpleGraph.Metric
 
 This module formalizes the leaf-interval removal lemma and lower-leaf attachment API for saturated
 finite posets whose Hasse diagram is a tree, following Boris Bukh, *Set families with a forbidden
-subposet* (`arXiv:0803.3840v2`).
+subposet* (`arXiv:0803.3840v3`).
 
 ## Main declarations
 
-- `Papers.«arxiv-0803.3840».IsLowerLeafInterval`: structured predicate capturing a lower leaf
+- `Papers.arxiv_0803_3840.IsLowerLeafInterval`: structured predicate capturing a lower leaf
   interval `(v, I, u)` in a finite poset `P` whose complement `P \ I` remains a saturated
   tree-Hasse poset of the same height `Order.posetDepth P`.
-- `Papers.«arxiv-0803.3840».isLowerLeafInterval_def`,
-  `Papers.«arxiv-0803.3840».isLowerLeafInterval_iff`: definitional API for `IsLowerLeafInterval`.
-- `Papers.«arxiv-0803.3840».exists_lowerLeafInterval_or_dual`: every non-chain saturated finite
+- `Papers.arxiv_0803_3840.isLowerLeafInterval_def`,
+  `Papers.arxiv_0803_3840.isLowerLeafInterval_iff`: definitional API for `IsLowerLeafInterval`.
+- `Papers.arxiv_0803_3840.exists_lowerLeafInterval_or_dual`: every non-chain saturated finite
   tree-Hasse poset of height at least `2` admits a lower leaf interval in either `P` or `Pᵒᵈ`.
-- `Papers.«arxiv-0803.3840».exists_leaf_interval_sdiff_saturated`: existence of a leaf `v` of
+- `Papers.arxiv_0803_3840.exists_leaf_interval_sdiff_saturated`: existence of a leaf `v` of
   `H(P)` and an interval `I` of cardinality at most `Order.posetDepth P - 1` containing `v` such
   that `P \ I` is saturated of the same height and has tree Hasse diagram.
-- `Papers.«arxiv-0803.3840».isLowerLeafInterval_maximal_chain_split`: splitting a maximal chain of
+- `Papers.arxiv_0803_3840.isLowerLeafInterval_maximal_chain_split`: splitting a maximal chain of
   `P \ I` passing through the attachment `u` into its upper and lower segments of cardinalities
   `Order.posetDepth P - #I` and `#I`.
 
@@ -40,8 +40,8 @@ subposet* (`arXiv:0803.3840v2`).
 From `treeposetturan.tex`:
 
 - Lemma 6 (lines 366–421):
-  `Papers.«arxiv-0803.3840».exists_leaf_interval_sdiff_saturated` and its structured lower-leaf
-  refinement `Papers.«arxiv-0803.3840».exists_lowerLeafInterval_or_dual`.
+  `Papers.arxiv_0803_3840.exists_leaf_interval_sdiff_saturated` and its structured lower-leaf
+  refinement `Papers.arxiv_0803_3840.exists_lowerLeafInterval_or_dual`.
 -/
 
 public section
@@ -89,7 +89,6 @@ theorem isLowerLeafInterval_def {P : Type*} [PartialOrder P] [Fintype P]
   rfl
 
 /-- Characterization of `IsLowerLeafInterval`. -/
-@[simp]
 theorem isLowerLeafInterval_iff {P : Type*} [PartialOrder P] [Fintype P]
     {v : P} {I : Finset P} {u : P} :
     let _ := Classical.decEq P

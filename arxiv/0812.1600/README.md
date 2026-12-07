@@ -1,16 +1,18 @@
 # $K$-Trivials are $\mathrm{NCR}$ (`arXiv:0812.1600v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Compiled source audited: `main.tex` (`arXiv:0812.1600v1`, submitted
 2008-12-08).
 
-### 1. Strict Inflationariness in the Convergence Modulus (`main.tex`, lines 186–202, Theorem `\ref{1.7}`)
+### 1. Strict Inflationariness in the Convergence Modulus (`main.tex`, lines 186–202, Theorem 1.7)
 
 - **Source statement**: For a $\Delta^0_2$ sequence $X(n) = \lim_{t \to \infty} X_t(n)$ with
   computable approximation $X_t(n)$, lines 186–190 define $g_X(n)$ literally as the least $s$
   such that $X_t(m) = X(m)$ for all $t \ge s$ and all $m \le n$, and set $f_X(0) = g_X(0)$,
-  $f_X(n + 1) = g_X(f_X(n))$. Theorem `\ref{1.7}` (Reimann and Slaman, lines 198–202) then
+  $f_X(n + 1) = g_X(f_X(n))$. Theorem 1.7 (Reimann and Slaman, lines 198–202) then
   states that if $X$ is $1$-random relative to a representation $m$ of a continuous probability
   measure $\mu$, the granularity function $s_m$ is eventually bounded by $f_X$.
 - **Note**: Under the literal unshifted definition of $g_X$, $g_X$ can possess fixed points
@@ -32,7 +34,7 @@ Compiled source audited: `main.tex` (`arXiv:0812.1600v1`, submitted
   $s > n$ such that $X_t(m) = X(m)$ for all $t \ge s$ and $m \le n$ (`convergenceModulus`,
   equivalently $\max(\mathrm{rawConvergenceModulus}(n), n + 1)$)—makes the iterated modulus
   `iteratedModulus` strictly increasing with $n < f_X(n)$. Under this amended definition,
-  Theorem `\ref{1.7}` holds unconditionally (`granularity_eventually_le_iteratedModulus` and
+  Theorem 1.7 holds unconditionally (`granularity_eventually_le_iteratedModulus` and
   `pureGranularity_eventually_le_iteratedModulus`).
 
 ## Source & Attribution
@@ -53,12 +55,12 @@ theorems in `main.tex` (`arXiv:0812.1600v1`) inside `namespace Papers.arxiv_0812
 (`PaperLib.Computability.AlgorithmicRandomness.{OracleTest,KTrivial,KTrivialLowness}`). The
 development covers cylinder sets, measure representations, oracle-r.e. tests, relativized
 $1$-randomness, Solovay's equivalence, and `IsNCR1` (`Defs.lean`); granularity and Reimann–Slaman's
-Theorem `\ref{1.7}` together with the unshifted-modulus counterexample and doubly monotone c.e.
+Theorem 1.7 together with the unshifted-modulus counterexample and doubly monotone c.e.
 oracle approximation (`Granularity.lean`); the priority-confirmation machine and measure bounds
-(`ConfirmationMachine.lean`); Nies's c.e. $K$-trivial covering theorem (Theorem `\ref{1.9}`) and
-Barmpalias's proof of Theorem `\ref{1.10}` from the Kjos-Hanssen–Nies characterization of
+(`ConfirmationMachine.lean`); Nies's c.e. $K$-trivial covering theorem (Theorem 1.9) and
+Barmpalias's proof of Theorem 1.10 from the Kjos-Hanssen–Nies characterization of
 $K$-triviality (`OracleCovering.lean`); and the priority-confirmation plus Kleene recursion theorem
-construction for Theorem `\ref{2.1}` (`isNCR1_of_isKTrivial`, `MainTheorem.lean`).
+construction for Theorem 2.1 (`isNCR1_of_isKTrivial`, `MainTheorem.lean`).
 
 ## Module Map
 
