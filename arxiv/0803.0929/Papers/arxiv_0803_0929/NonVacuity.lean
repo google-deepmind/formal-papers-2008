@@ -78,7 +78,7 @@ theorem theorem12_hyps_of_connected (hconn : N.Connected) (hn : 2 ≤ Fintype.ca
   have hr : ∀ e : Edge N, (1 - 0) * e.resistance ≤ e.resistance ∧
       e.resistance ≤ (1 + 0) * e.resistance := fun e ↦ by simp
   exact ⟨fun e ↦ e.resistance, p, hr, hp,
-    (theorem12_requirements hconn _ (by norm_num) hr p hp).2⟩
+    (theorem12_requirements hconn _ (by norm_num) hr p hp).right⟩
 
 /-- The hypotheses of Theorem 2 (correctness) and Lemma 9 are jointly satisfiable for every
 connected network and every `0 < ε` (in particular `0 < ε < 1`): take `Q = I`, `Z̃ = Z`, `δ = 0`. -/

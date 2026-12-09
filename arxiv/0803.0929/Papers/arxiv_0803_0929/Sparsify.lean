@@ -13,11 +13,10 @@ module
 public import Papers.arxiv_0803_0929.Projection
 public import PaperLib.Probability.Concentration.MatrixChernoff
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
-public import Mathlib.Probability.ProbabilityMassFunction.Integrals
 
+import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import PaperLib.Probability.Concentration.InverseGramMoment
 import PaperLib.Analysis.Matrix.SpectralOperators
-import Mathlib.Data.Sym.Card
 
 /-!
 # The Sampling Procedure `Sparsify` and its Matrix-Chernoff Analysis
@@ -28,7 +27,7 @@ The random sampling procedure `H = Sparsify(G, q)` of Spielman–Srivastava
 
 `q` edges are drawn independently with replacement from a distribution `p` on `E`
 (`sampleMeasure p q`); edge `e` receives weight `w̃_e = S(e, e) w_e` with
-`S(e, e) = (# times e is sampled) / (q p_e)` (`sampleScale`, Eq. `defS`), and `L̃` is the Laplacian
+`S(e, e) = (# times e is sampled) / (q p_e)` (`sampleScale`, Eq. (3)), and `L̃` is the Laplacian
 of the resulting graph `H` (`sampleLaplacian`).
 
 The paper bounds `E ‖Π S Π - Π Π‖₂` by the Rudelson–Vershynin inequality quoted as Lemma 5 (which,
@@ -40,12 +39,12 @@ inequality. Here the same quantity is controlled by Tropp's Matrix Chernoff ineq
 
 ## Main declarations
 
-- `EdgeDist`, `EdgeDist.toPMF`, `sampleMeasure`, `sampleCount`, `sampleScale`, `sampleLaplacian`.
+- `EdgeDist`, `EdgeDist.toPMF`, `sampleMeasure`, `sampleCount`, `sampleScale`, `sampleLaplacian`,
+  `card_sampleScale_ne_zero_le`.
 - `resistanceDist`: the distribution `p_e = w_e R_e / (n - 1)` of `main.tex:441`.
 - `sampleMatrix`, `avg_sampleMatrix_sub_one`, `integral_sampleMatrix`, `norm_sampleMatrix_le`.
-- `measureReal_norm_gt_le`: the Matrix-Chernoff tail bound
-  `P(δ < ‖Π S Π - Π Π‖₂) ≤ n (n - 1) exp(-q h(δ) / (α² n))` for any sampling distribution with
-  `p_e ≥ w_e R_e / (α² (n - 1))`.
+- `measureReal_norm_gt_le_of_norm_le`: the Matrix-Chernoff tail bound
+  `P(δ < ‖Π S Π - Π Π‖₂) ≤ 2 m exp(-q h₊(δ) / K)` under `‖sampleMatrix p e‖ ≤ K`.
 -/
 
 public section
@@ -97,7 +96,7 @@ instance (p : EdgeDist N) (q : ℕ) : IsProbabilityMeasure (sampleMeasure p q) :
 def sampleCount {q : ℕ} (ω : Fin q → Edge N) (e : Edge N) : ℕ :=
   (Finset.univ.filter fun i ↦ ω i = e).card
 
-/-- The diagonal reweighting `S(e, e) = (# times e is sampled) / (q p_e)` (Eq. `defS`,
+/-- The diagonal reweighting `S(e, e) = (# times e is sampled) / (q p_e)` (Eq. (3),
 `main.tex:381–382`). -/
 def sampleScale (p : EdgeDist N) {q : ℕ} (ω : Fin q → Edge N) (e : Edge N) : ℝ :=
   (sampleCount ω e : ℝ) / (q * p.prob e)
@@ -105,6 +104,21 @@ def sampleScale (p : EdgeDist N) {q : ℕ} (ω : Fin q → Edge N) (e : Edge N) 
 theorem sampleScale_def (p : EdgeDist N) {q : ℕ} (ω : Fin q → Edge N) (e : Edge N) :
     sampleScale p ω e = (sampleCount ω e : ℝ) / (q * p.prob e) := by
   rw [sampleScale]
+
+/-- The sampled graph `H = Sparsify(G, q)` has at most `q` edges of nonzero weight. -/
+theorem card_sampleScale_ne_zero_le (p : EdgeDist N) {q : ℕ} (ω : Fin q → Edge N) :
+    (Finset.univ.filter fun e : Edge N ↦ sampleScale p ω e ≠ 0).card ≤ q := by
+  have hsub : (Finset.univ.filter fun e : Edge N ↦ sampleScale p ω e ≠ 0) ⊆
+      Finset.univ.image ω := by
+    intro e he
+    have hne : sampleScale p ω e ≠ 0 := (Finset.mem_filter.mp he).right
+    have hcnt : sampleCount ω e ≠ 0 := by
+      intro h0
+      apply hne
+      simp [sampleScale, h0]
+    obtain ⟨i, hi⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero hcnt)
+    exact Finset.mem_image.mpr ⟨i, Finset.mem_univ i, (Finset.mem_filter.mp hi).right⟩
+  exact (Finset.card_le_card hsub).trans (Finset.card_image_le.trans (by simp))
 
 omit [DecidableEq V] in
 /-- `E f(ω_i) = ∑_e p_e f(e)` under the sampling measure. -/
@@ -189,7 +203,7 @@ theorem sum_comp_eq_sum_sampleCount {M : Type*} [AddCommMonoid M] {q : ℕ}
   rw [← Finset.sum_fiberwise Finset.univ ω (fun i ↦ f (ω i))]
   refine Finset.sum_congr rfl fun e _ ↦ ?_
   rw [sampleCount, ← Finset.sum_const]
-  exact Finset.sum_congr rfl fun i hi ↦ by rw [(Finset.mem_filter.mp hi).2]
+  exact Finset.sum_congr rfl fun i hi ↦ by rw [(Finset.mem_filter.mp hi).right]
 
 /-- The empirical average of the sample matrices, minus `I`, is `Π S Π - Π Π`
 (`main.tex:444–449`). -/

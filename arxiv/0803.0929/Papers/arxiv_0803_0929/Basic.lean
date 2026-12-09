@@ -62,21 +62,21 @@ instance Edge.instDecidableEq [DecidableEq V] : DecidableEq (Edge N) :=
   inferInstanceAs (DecidableEq {e : Sym2 V // 0 < N.conductanceSym2 e})
 
 /-- The tail of an edge under the fixed arbitrary orientation of `main.tex:264`. -/
-def Edge.tail (e : Edge N) : V := (Quot.out e.1).1
+def Edge.tail (e : Edge N) : V := (Quot.out e.val).fst
 
 /-- The head of an edge under the fixed arbitrary orientation of `main.tex:264`. -/
-def Edge.head (e : Edge N) : V := (Quot.out e.1).2
+def Edge.head (e : Edge N) : V := (Quot.out e.val).snd
 
 /-- The positive weight `w_e` of an edge. -/
-def Edge.weight (e : Edge N) : ℝ := N.conductanceSym2 e.1
+def Edge.weight (e : Edge N) : ℝ := N.conductanceSym2 e.val
 
-theorem Edge.mk_tail_head (e : Edge N) : s(e.tail, e.head) = e.1 := by
+theorem Edge.mk_tail_head (e : Edge N) : s(e.tail, e.head) = e.val := by
   rw [Edge.tail, Edge.head]
-  exact Quot.out_eq e.1
+  exact Quot.out_eq e.val
 
-theorem Edge.weight_pos (e : Edge N) : 0 < e.weight := e.2
+theorem Edge.weight_pos (e : Edge N) : 0 < e.weight := e.property
 
-theorem Edge.weight_def (e : Edge N) : e.weight = N.conductanceSym2 e.1 := by
+theorem Edge.weight_def (e : Edge N) : e.weight = N.conductanceSym2 e.val := by
   rw [Edge.weight]
 
 theorem Edge.weight_eq (e : Edge N) : e.weight = N.conductance e.tail e.head := by
@@ -102,7 +102,7 @@ omit [DecidableEq V] in
 vanishes off the support. -/
 theorem sum_edge_eq_sum_sym2 {M : Type*} [AddCommMonoid M] (f : Sym2 V → M)
     (hf : ∀ e, ¬ 0 < N.conductanceSym2 e → f e = 0) :
-    ∑ e : Edge N, f e.1 = ∑ e : Sym2 V, f e := by
+    ∑ e : Edge N, f e.val = ∑ e : Sym2 V, f e := by
   classical
   rw [← Finset.sum_filter_of_ne (p := fun e ↦ 0 < N.conductanceSym2 e)
     (fun e _ h ↦ by by_contra hp; exact h (hf e hp))]
@@ -175,7 +175,7 @@ theorem transpose_incidence_mul_weightDiag_mul_incidence :
     (incidence N)ᵀ * weightDiag N * incidence N = N.laplacianMatrix := by
   rw [weightDiag, transpose_mul_diagonal_mul_eq_sum, laplacianMatrix_eq_sum_sym2]
   have h : ∀ e : Edge N, e.weight • vecMulVec (incidence N e) (incidence N e) =
-      N.conductanceSym2 e.1 • rankOnePairSym2 e.1 := by
+      N.conductanceSym2 e.val • rankOnePairSym2 e.val := by
     intro e
     rw [incidence_row, ← rankOnePair_eq_vecMulVec_unitDemand, rankOnePair_symm, Edge.weight,
       ← e.mk_tail_head, rankOnePairSym2_mk]
@@ -279,7 +279,7 @@ theorem Edge.resistance_eq_mpEffectiveResistance (e : Edge N) :
   rw [Edge.resistance, incidence_row, mpEffectiveResistance_def, lapPinv]
 
 theorem Edge.resistance_eq_sym2 (e : Edge N) :
-    e.resistance = N.mpEffectiveResistanceSym2 e.1 := by
+    e.resistance = N.mpEffectiveResistanceSym2 e.val := by
   rw [e.resistance_eq_mpEffectiveResistance, ← e.mk_tail_head, Sym2.eq_swap,
     mpEffectiveResistanceSym2_mk]
 

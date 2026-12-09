@@ -10,6 +10,7 @@ module
    authors is implied. See README.md.
 -/
 
+public import Papers.arxiv_0803_0929.AchlioptasJL
 public import Papers.arxiv_0803_0929.Projection
 
 import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -17,14 +18,15 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 /-!
 # Section 4: Computing Approximate Resistances
 
-The correctness part of Section 4 of Spielman–Srivastava (`arXiv:0803.0929v4`,
-`main.tex:495–708`): the embedding identity `R_uv = ‖W^{1/2} B L⁺ (χ_u - χ_v)‖²`, the
-Johnson–Lindenstrauss step of Theorem 2, the solver-error Lemma 9 (`lem:error2`), and the
-resistance lower bound of Proposition 10 (`pro:resistances`).
+Section 4 of Spielman–Srivastava (`arXiv:0803.0929v4`, `main.tex:495–708`): the embedding
+identity `R_uv = ‖W^{1/2} B L⁺ (χ_u - χ_v)‖²`, Achlioptas's Johnson–Lindenstrauss Lemma 7
+(imported from `AchlioptasJL`), the solver-error Lemma 9 (`lem:error2`), the probabilistic
+dimension-reduction Theorem 2 (`theorem2`, `theorem2_explicit`), and the resistance lower bound
+of Proposition 10 (`pro:resistances`).
 
-The running-time claims (the `Õ(m log r / ε²)` bound of Theorem 2, the Spielman–Teng solver
-(Theorem 8), and the Achlioptas Johnson–Lindenstrauss Lemma 7) are not formalized; the JL and
-solver guarantees enter as hypotheses (see `README.md`).
+The running-time claims (the `Õ(m log r / ε²)` bound of Theorem 2 and the Spielman–Teng solver
+complexity of Theorem 8) are not formalized; the solver accuracy guarantee enters as an explicit
+hypothesis `hrow` (see `README.md`).
 
 All three results rest on the **Dirichlet bound**
 `(x(u) - x(v))² ≤ R_uv · xᵀ L x` (`sq_sub_le_mpEffectiveResistance_mul`). It replaces the paper's
@@ -35,10 +37,14 @@ then specialized to the paper's precision `δ`.
 
 - `colDistSq Z u v = ‖Z (χ_u - χ_v)‖²`, `colDistSq_eq_dotProduct`.
 - `resistanceEmbedding`, `mpEffectiveResistance_eq_embedding_distSq` (`main.tex:505–511`).
-- `theorem2_jl`: JL accuracy for the embedding gives `(1 ± ε)` resistance estimates for
-  `Z = Q W^{1/2} B L⁺`.
+- `theorem2_jl`: deterministic JL accuracy for the embedding gives `(1 ± ε)` resistance estimates
+  for `Z = Q W^{1/2} B L⁺`.
 - `lemma9`: solver accuracy `‖z_i - z̃_i‖_L ≤ δ ‖z_i‖_L` gives `(1 ± ε)²` estimates for `Z̃`.
-- `theorem2_correctness`: the combined correctness statement of Theorem 2.
+- `theorem2_explicit`, `theorem2`: probabilistic Theorem 2 over random `±1/√k` matrices
+  `Q ~ rademacherJLMeasure k (Edge N)` with `k = ⌈C log n / ε²⌉`, achieving `(1 ± ε)` estimates
+  for `jlMatrix N (Matrix.of Q)` and every row-approximation `Z̃` with probability at least
+  `1 - 1/n`.
+- `theorem2_correctness`: deterministic correctness step given `hJL` and `hrow`.
 - `prop10` (`u ≠ v`) and `prop10_diag_counterexample` (the literal `u = v` case fails).
 -/
 
@@ -46,9 +52,11 @@ public section
 
 noncomputable section
 
-open Matrix ElectricalNetwork ElectricalNetwork.ResistorNetwork Finset
+open Matrix MeasureTheory ElectricalNetwork ElectricalNetwork.ResistorNetwork Finset
 
 namespace Papers.arxiv_0803_0929
+
+universe u
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {N : ResistorNetwork V}
 
@@ -330,6 +338,43 @@ theorem lemma9_algebra {R a b ε : ℝ} (hR : 0 ≤ R) (ha : 0 ≤ a) (hε0 : 0 
       nlinarith
     nlinarith [mul_le_mul_of_nonneg_left h2 (sq_nonneg (1 + ε / 3))]
 
+/-- Intermediate Dirichlet-bound estimate for Lemma 9:
+`‖(Z - Z̃)(χ_u - χ_v)‖² ≤ R_uv · δ² · (1 + ε)(n - 1)`. -/
+private lemma colDistSq_sub_le_of_row_approx (hconn : N.Connected) {ι : Type*} [Fintype ι]
+    (Z Zt : Matrix ι V ℝ) {ε δ : ℝ}
+    (hZ : ∀ u v, colDistSq Z u v ≤ (1 + ε) * N.mpEffectiveResistance u v)
+    (hrow : ∀ i, Real.sqrt ((Z i - Zt i) ⬝ᵥ N.laplacianMatrix *ᵥ (Z i - Zt i)) ≤
+      δ * Real.sqrt (Z i ⬝ᵥ N.laplacianMatrix *ᵥ Z i))
+    (u v : V) :
+    colDistSq (Z - Zt) u v ≤
+      N.mpEffectiveResistance u v * (δ ^ 2 * ((1 + ε) * ((Fintype.card V : ℝ) - 1))) := by
+  set R := N.mpEffectiveResistance u v
+  have hR := N.mpEffectiveResistance_nonneg u v
+  have hrow2 : ∀ i, (Z i - Zt i) ⬝ᵥ N.laplacianMatrix *ᵥ (Z i - Zt i) ≤
+      δ ^ 2 * (Z i ⬝ᵥ N.laplacianMatrix *ᵥ Z i) := by
+    intro i
+    have h := pow_le_pow_left₀ (Real.sqrt_nonneg _) (hrow i) 2
+    rwa [Real.sq_sqrt (dotProduct_laplacian_nonneg _), mul_pow,
+      Real.sq_sqrt (dotProduct_laplacian_nonneg _)] at h
+  calc colDistSq (Z - Zt) u v
+      = ∑ i, ((Z i - Zt i) u - (Z i - Zt i) v) ^ 2 := rfl
+    _ ≤ ∑ i, R * ((Z i - Zt i) ⬝ᵥ N.laplacianMatrix *ᵥ (Z i - Zt i)) :=
+        Finset.sum_le_sum fun i _ ↦ sq_sub_le_mpEffectiveResistance_mul
+          (hconn.preconnected u v) _
+    _ ≤ ∑ i, R * (δ ^ 2 * (Z i ⬝ᵥ N.laplacianMatrix *ᵥ Z i)) :=
+        Finset.sum_le_sum fun i _ ↦ mul_le_mul_of_nonneg_left (hrow2 i) hR
+    _ = R * (δ ^ 2 * ∑ e : Edge N, e.weight * colDistSq Z e.head e.tail) := by
+        rw [← sum_rows_laplacian_eq, Finset.mul_sum, Finset.mul_sum]
+    _ ≤ R * (δ ^ 2 * ∑ e : Edge N, e.weight * ((1 + ε) * e.resistance)) := by
+        gcongr with e _
+        · exact e.weight_pos.le
+        · rw [Edge.resistance_eq_mpEffectiveResistance]
+          exact hZ e.head e.tail
+    _ = R * (δ ^ 2 * ((1 + ε) * ((Fintype.card V : ℝ) - 1))) := by
+        rw [← sum_weight_mul_resistance hconn]
+        simp only [Finset.mul_sum]
+        exact Finset.sum_congr rfl fun e _ ↦ by ring
+
 /-- **Lemma 9** (`lem:error2`, `main.tex:567–593`). Let `G` be connected with edge weights in
 `[w_min, w_max]`, `0 < ε < 1`, and suppose `Z` satisfies
 `(1 - ε) R_uv ≤ ‖Z (χ_u - χ_v)‖² ≤ (1 + ε) R_uv` for all `u, v`. If the rows `z̃_i` of `Z̃` satisfy
@@ -357,38 +402,12 @@ theorem lemma9 (hconn : N.Connected) {ι : Type*} [Fintype ι] (Z Zt : Matrix ι
     exact_mod_cast Fintype.card_pos_iff.mpr ⟨u⟩
   set R := N.mpEffectiveResistance u v
   have hR := N.mpEffectiveResistance_nonneg u v
-  -- `‖(Z - Z̃)(χ_u - χ_v)‖² ≤ R δ² (1 + ε)(n - 1)`
-  have hrow2 : ∀ i, (Z i - Zt i) ⬝ᵥ N.laplacianMatrix *ᵥ (Z i - Zt i) ≤
-      δ ^ 2 * (Z i ⬝ᵥ N.laplacianMatrix *ᵥ Z i) := by
-    intro i
-    have h := pow_le_pow_left₀ (Real.sqrt_nonneg _) (hrow i) 2
-    rwa [Real.sq_sqrt (dotProduct_laplacian_nonneg _), mul_pow,
-      Real.sq_sqrt (dotProduct_laplacian_nonneg _)] at h
-  have hD : colDistSq (Z - Zt) u v ≤ R * (δ ^ 2 * ((1 + ε) * ((Fintype.card V : ℝ) - 1))) := by
-    calc colDistSq (Z - Zt) u v
-        = ∑ i, ((Z i - Zt i) u - (Z i - Zt i) v) ^ 2 := rfl
-      _ ≤ ∑ i, R * ((Z i - Zt i) ⬝ᵥ N.laplacianMatrix *ᵥ (Z i - Zt i)) :=
-          Finset.sum_le_sum fun i _ ↦ sq_sub_le_mpEffectiveResistance_mul
-            (hconn.preconnected u v) _
-      _ ≤ ∑ i, R * (δ ^ 2 * (Z i ⬝ᵥ N.laplacianMatrix *ᵥ Z i)) :=
-          Finset.sum_le_sum fun i _ ↦ mul_le_mul_of_nonneg_left (hrow2 i) hR
-      _ = R * (δ ^ 2 * ∑ e : Edge N, e.weight * colDistSq Z e.head e.tail) := by
-          rw [← sum_rows_laplacian_eq, Finset.mul_sum, Finset.mul_sum]
-      _ ≤ R * (δ ^ 2 * ∑ e : Edge N, e.weight * ((1 + ε) * e.resistance)) := by
-          gcongr with e _
-          · exact e.weight_pos.le
-          · rw [Edge.resistance_eq_mpEffectiveResistance]
-            exact (hZ e.head e.tail).2
-      _ = R * (δ ^ 2 * ((1 + ε) * ((Fintype.card V : ℝ) - 1))) := by
-          rw [← sum_weight_mul_resistance hconn]
-          simp only [Finset.mul_sum]
-          exact Finset.sum_congr rfl fun e _ ↦ by ring
+  have hD := colDistSq_sub_le_of_row_approx hconn Z Zt (fun a b ↦ (hZ a b).right) hrow u v
   have hprec := lemma9_precision hn hε0 hε1 ((hwmin e₀).trans (hwmax e₀)) hwmax0 hδ0 hδ
   set a := Real.sqrt (colDistSq Z u v)
   have hS : 0 ≤ colDistSq Z u v := Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
   have ha2 : a ^ 2 = colDistSq Z u v := Real.sq_sqrt hS
   have hSt : 0 ≤ colDistSq Zt u v := Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
-  -- `‖(Z - Z̃)(χ_u - χ_v)‖ ≤ (ε/3) ‖Z (χ_u - χ_v)‖`
   have ht : Real.sqrt (colDistSq (Z - Zt) u v) ≤ ε / 3 * a := by
     rw [show ε / 3 * a = Real.sqrt ((ε / 3) ^ 2 * colDistSq Z u v) by
       rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity)]]
@@ -396,13 +415,13 @@ theorem lemma9 (hconn : N.Connected) {ι : Type*} [Fintype ι] (Z Zt : Matrix ι
     calc colDistSq (Z - Zt) u v ≤ R * (δ ^ 2 * ((1 + ε) * ((Fintype.card V : ℝ) - 1))) := hD
       _ ≤ R * ((ε / 3) ^ 2 * (1 - ε)) := mul_le_mul_of_nonneg_left hprec hR
       _ = (ε / 3) ^ 2 * ((1 - ε) * R) := by ring
-      _ ≤ (ε / 3) ^ 2 * colDistSq Z u v := by gcongr; exact (hZ u v).1
+      _ ≤ (ε / 3) ^ 2 * colDistSq Z u v := by gcongr; exact (hZ u v).left
   have hab := (abs_sqrt_colDistSq_sub_le Z Zt u v).trans ht
   have key := lemma9_algebra hR (Real.sqrt_nonneg _) hε0 hε1
-    (by rw [ha2]; exact (hZ u v).1) (by rw [ha2]; exact (hZ u v).2) hab
+    (by rw [ha2]; exact (hZ u v).left) (by rw [ha2]; exact (hZ u v).right) hab
   rwa [Real.sq_sqrt hSt] at key
 
-/-- **Theorem 2 (correctness).** Let `G` be connected with edge weights in `[w_min, w_max]`,
+/-- **Theorem 2 (deterministic step).** Let `G` be connected with edge weights in `[w_min, w_max]`,
 `0 < ε < 1`. If `Q` satisfies the Johnson–Lindenstrauss guarantee on the resistance embedding
 and the rows `z̃_i` of `Z̃` approximate the rows `z_i` of `Z = Q W^{1/2} B L⁺` to `L`-norm
 precision `δ` as in Lemma 9, then `(1 - ε)² R_uv ≤ ‖Z̃ (χ_u - χ_v)‖² ≤ (1 + ε)² R_uv` for every
@@ -425,5 +444,83 @@ theorem theorem2_correctness (hconn : N.Connected) {ι : Type*} [Fintype ι]
     (1 - ε) ^ 2 * N.mpEffectiveResistance u v ≤ colDistSq Zt u v ∧
       colDistSq Zt u v ≤ (1 + ε) ^ 2 * N.mpEffectiveResistance u v :=
   lemma9 hconn (jlMatrix N Q) Zt hε0 hε1 hwmin hwmax (theorem2_jl hconn Q hJL) hrow hδ0 hδ u v
+
+/-- **Theorem 2 (probabilistic, explicit dimension bound)** (`main.tex:210–217`).
+For connected `G` on `n ≥ 2` vertices with edge weights in `[w_min, w_max]`, `0 < ε < 1`,
+`k ≥ 216 log n / ε²`, and solver precision `δ` for `ε / 3`, a random `±1/√k` matrix
+`Q ~ rademacherJLMeasure k (Edge N)` satisfies with probability at least `1 - 1/n`:
+both `Z = Q W^{1/2} B L⁺` and every `k × n` row-approximation `Z̃` satisfying the `L`-norm
+solver accuracy `‖z_i - z̃_i‖_L ≤ δ ‖z_i‖_L` achieve the sharp `(1 ± ε)` effective-resistance
+estimates `(1 - ε) R_uv ≤ ‖Z̃ (χ_u - χ_v)‖² ≤ (1 + ε) R_uv` for all `u, v : V`. -/
+theorem theorem2_explicit (hconn : N.Connected) (hn : 2 ≤ Fintype.card V)
+    {ε δ wmin wmax : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
+    (hwmin : ∀ e : Edge N, wmin ≤ e.weight) (hwmax : ∀ e : Edge N, e.weight ≤ wmax)
+    (hδ0 : 0 ≤ δ)
+    (hδ : δ ≤ (ε / 3) / 3 * Real.sqrt (2 * (1 - ε / 3) * wmin /
+      ((1 + ε / 3) * (Fintype.card V : ℝ) ^ 3 * wmax)))
+    {k : ℕ} (hk : 216 * Real.log (Fintype.card V) / ε ^ 2 ≤ k) :
+    1 - 1 / (Fintype.card V : ℝ) ≤ (rademacherJLMeasure k (Edge N)).real {Q |
+      (∀ u v, (1 - ε) * N.mpEffectiveResistance u v ≤ colDistSq (jlMatrix N (Matrix.of Q)) u v ∧
+        colDistSq (jlMatrix N (Matrix.of Q)) u v ≤ (1 + ε) * N.mpEffectiveResistance u v) ∧
+      ∀ Zt : Matrix (Fin k) V ℝ,
+        (∀ i, Real.sqrt ((jlMatrix N (Matrix.of Q) i - Zt i) ⬝ᵥ N.laplacianMatrix *ᵥ
+            (jlMatrix N (Matrix.of Q) i - Zt i)) ≤
+          δ * Real.sqrt (jlMatrix N (Matrix.of Q) i ⬝ᵥ N.laplacianMatrix *ᵥ
+            jlMatrix N (Matrix.of Q) i)) →
+        ∀ u v, (1 - ε) * N.mpEffectiveResistance u v ≤ colDistSq Zt u v ∧
+          colDistSq Zt u v ≤ (1 + ε) * N.mpEffectiveResistance u v} := by
+  have hk' : 24 * Real.log (Fintype.card V) / (ε / 3) ^ 2 ≤ k := by
+    refine le_trans (le_of_eq ?_) hk
+    field_simp
+    ring
+  have hL7 := lemma7 hn (resistanceEmbedding N) (by linarith : 0 < ε / 3)
+    (by linarith : ε / 3 ≤ 3 / 4) hk'
+  refine hL7.trans (measureReal_mono (fun Q hQ ↦ ?_) (measure_ne_top _ _))
+  have hJL : ∀ u v, (1 - ε / 3) * distSq (resistanceEmbedding N u) (resistanceEmbedding N v) ≤
+      distSq (Matrix.of Q *ᵥ resistanceEmbedding N u) (Matrix.of Q *ᵥ resistanceEmbedding N v) ∧
+    distSq (Matrix.of Q *ᵥ resistanceEmbedding N u) (Matrix.of Q *ᵥ resistanceEmbedding N v) ≤
+      (1 + ε / 3) * distSq (resistanceEmbedding N u) (resistanceEmbedding N v) := hQ
+  have hZ := theorem2_jl hconn (Matrix.of Q) hJL
+  have hlo : 1 - ε ≤ (1 - ε / 3) ^ 2 := by nlinarith
+  have hhi : (1 + ε / 3) ^ 2 ≤ 1 + ε := by nlinarith
+  refine ⟨fun u v ↦ ?_, fun Zt hrow u v ↦ ?_⟩
+  · have hR := N.mpEffectiveResistance_nonneg u v
+    obtain ⟨h1, h2⟩ := hZ u v
+    exact ⟨by nlinarith, by nlinarith⟩
+  · have hR := N.mpEffectiveResistance_nonneg u v
+    obtain ⟨h1, h2⟩ := lemma9 hconn (jlMatrix N (Matrix.of Q)) Zt (by linarith) (by linarith)
+      hwmin hwmax hZ hrow hδ0 hδ u v
+    exact ⟨by nlinarith, by nlinarith⟩
+
+/-- **Theorem 2** (`main.tex:210–217`, probabilistic dimension-reduction statement).
+There is an absolute constant `C > 0` such that for every connected weighted graph `G` on `n ≥ 2`
+vertices with edge weights in `[w_min, w_max]`, every `0 < ε < 1`, `k = ⌈C log n / ε²⌉`, and
+solver precision `δ` for `ε / 3`, a random `±1/√k` matrix `Q ~ rademacherJLMeasure k (Edge N)`
+satisfies with probability at least `1 - 1/n` that `Z = Q W^{1/2} B L⁺` and every `k × n`
+row-approximation `Z̃` satisfying `‖z_i - z̃_i‖_L ≤ δ ‖z_i‖_L` achieve
+`(1 - ε) R_uv ≤ ‖Z̃ (χ_u - χ_v)‖² ≤ (1 + ε) R_uv` for all `u, v : V`. -/
+theorem theorem2 : ∃ C : ℝ, 0 < C ∧
+    ∀ {V : Type u} [Fintype V] [DecidableEq V] (N : ResistorNetwork V),
+      N.Connected → 2 ≤ Fintype.card V →
+      ∀ {ε δ wmin wmax : ℝ}, 0 < ε → ε < 1 →
+      (∀ e : Edge N, wmin ≤ e.weight) → (∀ e : Edge N, e.weight ≤ wmax) →
+      0 ≤ δ →
+      δ ≤ (ε / 3) / 3 * Real.sqrt (2 * (1 - ε / 3) * wmin /
+        ((1 + ε / 3) * (Fintype.card V : ℝ) ^ 3 * wmax)) →
+      ∀ k : ℕ, k = ⌈C * Real.log (Fintype.card V) / ε ^ 2⌉₊ →
+        1 - 1 / (Fintype.card V : ℝ) ≤ (rademacherJLMeasure k (Edge N)).real {Q |
+          (∀ u v, (1 - ε) * N.mpEffectiveResistance u v ≤
+              colDistSq (jlMatrix N (Matrix.of Q)) u v ∧
+            colDistSq (jlMatrix N (Matrix.of Q)) u v ≤
+              (1 + ε) * N.mpEffectiveResistance u v) ∧
+          ∀ Zt : Matrix (Fin k) V ℝ,
+            (∀ i, Real.sqrt ((jlMatrix N (Matrix.of Q) i - Zt i) ⬝ᵥ N.laplacianMatrix *ᵥ
+                (jlMatrix N (Matrix.of Q) i - Zt i)) ≤
+              δ * Real.sqrt (jlMatrix N (Matrix.of Q) i ⬝ᵥ N.laplacianMatrix *ᵥ
+                jlMatrix N (Matrix.of Q) i)) →
+            ∀ u v, (1 - ε) * N.mpEffectiveResistance u v ≤ colDistSq Zt u v ∧
+              colDistSq Zt u v ≤ (1 + ε) * N.mpEffectiveResistance u v} :=
+  ⟨216, by norm_num, fun {V} _ _ N hconn hn {_ _ _ _} hε0 hε1 hwmin hwmax hδ0 hδ _ hk ↦
+    theorem2_explicit hconn hn hε0 hε1 hwmin hwmax hδ0 hδ (hk ▸ Nat.le_ceil _)⟩
 
 end Papers.arxiv_0803_0929

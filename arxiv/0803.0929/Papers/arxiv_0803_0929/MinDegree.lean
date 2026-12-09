@@ -11,7 +11,8 @@ module
 -/
 
 public import Papers.arxiv_0803_0929.MainTheorem
-public import PaperLib.Probability.Concentration.Bennett
+
+import PaperLib.Probability.Concentration.Bennett
 
 /-!
 # Section 5: The Degree Property (Lemma 11 and Theorem 12)
@@ -53,23 +54,23 @@ variable {V : Type*} [Fintype V] [DecidableEq V] {N : ResistorNetwork V}
 
 /-- The (unweighted) degree `deg(v) = #{e ∈ E : v ∈ e}`. -/
 def edgeDeg (N : ResistorNetwork V) (v : V) : ℕ :=
-  (Finset.univ.filter fun e : Edge N ↦ v ∈ e.1).card
+  (Finset.univ.filter fun e : Edge N ↦ v ∈ e.val).card
 
 /-- `min(deg(u), deg(v))` for the edge `e = (u, v)`. -/
 def minDeg (e : Edge N) : ℕ := min (edgeDeg N e.tail) (edgeDeg N e.head)
 
 /-- `D_v = ∑_{e ∋ v} w̃_e / w_e = ∑_{e ∋ v} S(e, e)` (`main.tex:739–741`). -/
 def degRatio (p : EdgeDist N) {q : ℕ} (ω : Fin q → Edge N) (v : V) : ℝ :=
-  ∑ e ∈ Finset.univ.filter (fun e : Edge N ↦ v ∈ e.1), sampleScale p ω e
+  ∑ e ∈ Finset.univ.filter (fun e : Edge N ↦ v ∈ e.val), sampleScale p ω e
 
 theorem minDeg_def (e : Edge N) : minDeg e = min (edgeDeg N e.tail) (edgeDeg N e.head) := by
   rw [minDeg]
 
 omit [Fintype V] [DecidableEq V] in
-theorem mem_iff_eq_tail_or_eq_head (e : Edge N) (v : V) : v ∈ e.1 ↔ v = e.tail ∨ v = e.head := by
+theorem mem_iff_eq_tail_or_eq_head (e : Edge N) (v : V) : v ∈ e.val ↔ v = e.tail ∨ v = e.head := by
   rw [← e.mk_tail_head, Sym2.mem_iff]
 
-theorem one_le_edgeDeg {e : Edge N} {v : V} (hv : v ∈ e.1) : 1 ≤ edgeDeg N v :=
+theorem one_le_edgeDeg {e : Edge N} {v : V} (hv : v ∈ e.val) : 1 ≤ edgeDeg N v :=
   Finset.card_pos.mpr ⟨e, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hv⟩⟩
 
 theorem one_le_minDeg (e : Edge N) : 1 ≤ minDeg e := by
@@ -77,7 +78,7 @@ theorem one_le_minDeg (e : Edge N) : 1 ≤ minDeg e := by
   exact le_min (one_le_edgeDeg (by rw [mem_iff_eq_tail_or_eq_head]; exact Or.inl rfl))
     (one_le_edgeDeg (by rw [mem_iff_eq_tail_or_eq_head]; exact Or.inr rfl))
 
-theorem minDeg_le_edgeDeg {e : Edge N} {v : V} (hv : v ∈ e.1) : minDeg e ≤ edgeDeg N v := by
+theorem minDeg_le_edgeDeg {e : Edge N} {v : V} (hv : v ∈ e.val) : minDeg e ≤ edgeDeg N v := by
   rw [minDeg_def]
   rcases (mem_iff_eq_tail_or_eq_head e v).mp hv with rfl | rfl
   · exact min_le_left _ _
@@ -89,9 +90,9 @@ theorem minDeg_le_edgeDeg {e : Edge N} {v : V} (hv : v ∈ e.1) : minDeg e ≤ e
 `X_i = 0` otherwise (`main.tex:731–741`). -/
 theorem mul_degRatio_eq_sum (p : EdgeDist N) {q : ℕ} (hq : 0 < q) (ω : Fin q → Edge N) (v : V) :
     (q : ℝ) * degRatio p ω v =
-      ∑ i, (fun e : Edge N ↦ if v ∈ e.1 then (p.prob e)⁻¹ else 0) (ω i) := by
+      ∑ i, (fun e : Edge N ↦ if v ∈ e.val then (p.prob e)⁻¹ else 0) (ω i) := by
   have hq' : (q : ℝ) ≠ 0 := by exact_mod_cast hq.ne'
-  rw [sum_comp_eq_sum_sampleCount ω (fun e : Edge N ↦ if v ∈ e.1 then (p.prob e)⁻¹ else 0),
+  rw [sum_comp_eq_sum_sampleCount ω (fun e : Edge N ↦ if v ∈ e.val then (p.prob e)⁻¹ else 0),
     degRatio, Finset.mul_sum, Finset.sum_filter]
   refine Finset.sum_congr rfl fun e _ ↦ ?_
   split_ifs
@@ -99,119 +100,143 @@ theorem mul_degRatio_eq_sum (p : EdgeDist N) {q : ℕ} (hq : 0 < q) (ω : Fin q 
     field_simp
   · simp
 
+private lemma measureReal_degRatio_gt_le_of_edgeDeg_eq_zero (p : EdgeDist N) {β : ℝ} {q : ℕ}
+    {v : V} (h0 : edgeDeg N v = 0) :
+    (sampleMeasure p q).real {ω | 2 * (edgeDeg N v : ℝ) < degRatio p ω v} ≤
+      Real.exp (-(3 * β * q / (8 * Fintype.card V))) := by
+  have hF : (Finset.univ.filter fun e : Edge N ↦ v ∈ e.val) = ∅ := Finset.card_eq_zero.mp h0
+  have hset : {ω : Fin q → Edge N | 2 * (edgeDeg N v : ℝ) < degRatio p ω v} = ∅ := by
+    ext ω
+    simp only [degRatio, h0, hF, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_lt,
+      Finset.sum_empty, Nat.cast_zero, mul_zero, le_refl]
+  rw [hset, measureReal_empty]
+  positivity
+
+private lemma degIndicator_prob_bounds (p : EdgeDist N) {β : ℝ} (hβ : 0 < β)
+    (hp : ∀ e, β / ((Fintype.card V : ℝ) * minDeg e) ≤ p.prob e) {v : V} {e : Edge N}
+    (he : v ∈ e.val) :
+    0 < p.prob e ∧ (p.prob e)⁻¹ ≤ (Fintype.card V : ℝ) * (edgeDeg N v : ℝ) / β := by
+  have hn1 : (1 : ℝ) ≤ Fintype.card V := by exact_mod_cast Fintype.card_pos_iff.mpr ⟨v⟩
+  have hm1 : (1 : ℝ) ≤ minDeg e := by exact_mod_cast one_le_minDeg e
+  have hd1 : (1 : ℝ) ≤ edgeDeg N v := by exact_mod_cast one_le_edgeDeg he
+  have hmd : (minDeg e : ℝ) ≤ edgeDeg N v := by exact_mod_cast minDeg_le_edgeDeg he
+  have h0 : 0 < β / ((Fintype.card V : ℝ) * minDeg e) := by positivity
+  have hpp := hp e
+  refine ⟨h0.trans_le hpp, ?_⟩
+  rw [inv_le_comm₀ (h0.trans_le hpp) (by positivity)]
+  calc ((Fintype.card V : ℝ) * (edgeDeg N v : ℝ) / β)⁻¹
+      = β / ((Fintype.card V : ℝ) * (edgeDeg N v : ℝ)) := inv_div _ _
+    _ ≤ β / ((Fintype.card V : ℝ) * minDeg e) := by gcongr
+    _ ≤ p.prob e := hpp
+
+private lemma degIndicator_moments (p : EdgeDist N) {β : ℝ} (hβ : 0 < β)
+    (hp : ∀ e, β / ((Fintype.card V : ℝ) * minDeg e) ≤ p.prob e) (v : V) :
+    let g : Edge N → ℝ := fun e ↦ if v ∈ e.val then (p.prob e)⁻¹ else 0
+    let d : ℝ := (edgeDeg N v : ℝ)
+    let b : ℝ := (Fintype.card V : ℝ) * d / β
+    (∀ e, g e ≤ b) ∧
+    ∑ e, p.prob e * g e = d ∧
+    ∑ e, p.prob e * (g e - d) ^ 2 ≤ d * b := by
+  intro g d b
+  have hn1 : (1 : ℝ) ≤ Fintype.card V := by exact_mod_cast Fintype.card_pos_iff.mpr ⟨v⟩
+  have hb0 : 0 ≤ b := by positivity
+  have hgb : ∀ e, g e ≤ b := by
+    intro e
+    simp only [g]
+    split_ifs with he
+    · exact (degIndicator_prob_bounds p hβ hp he).right
+    · exact hb0
+  have hmean_g : ∑ e, p.prob e * g e = d := by
+    simp only [g, d, mul_ite, mul_zero]
+    rw [← Finset.sum_filter, edgeDeg, Finset.card_eq_sum_ones, Nat.cast_sum, Nat.cast_one]
+    exact Finset.sum_congr rfl fun e he ↦
+      mul_inv_cancel₀ (degIndicator_prob_bounds p hβ hp (Finset.mem_filter.mp he).right).left.ne'
+  have hsq_g : ∑ e, p.prob e * g e ^ 2 ≤ d * b := by
+    have hterm : ∀ e, p.prob e * g e ^ 2 = if v ∈ e.val then (p.prob e)⁻¹ else 0 := by
+      intro e
+      simp only [g]
+      split_ifs with he
+      · have hpos := (degIndicator_prob_bounds p hβ hp he).left
+        field_simp
+      · simp
+    simp_rw [hterm]
+    rw [← Finset.sum_filter]
+    calc ∑ e ∈ Finset.univ.filter (fun e : Edge N ↦ v ∈ e.val), (p.prob e)⁻¹
+        ≤ ∑ _e ∈ Finset.univ.filter (fun e : Edge N ↦ v ∈ e.val), b :=
+          Finset.sum_le_sum fun e he ↦
+            (degIndicator_prob_bounds p hβ hp (Finset.mem_filter.mp he).right).right
+      _ = d * b := by rw [Finset.sum_const, nsmul_eq_mul]; rfl
+  refine ⟨hgb, hmean_g, ?_⟩
+  have hexp : ∑ e, p.prob e * (g e - d) ^ 2 = ∑ e, p.prob e * g e ^ 2 - d ^ 2 := by
+    have hterm : ∀ e, p.prob e * (g e - d) ^ 2 =
+        p.prob e * g e ^ 2 - 2 * d * (p.prob e * g e) + d ^ 2 * p.prob e := fun e ↦ by ring
+    simp only [hterm, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+      hmean_g, p.sum_prob]
+    ring
+  rw [hexp]
+  nlinarith
+
+private lemma exp_neg_bernstein_degRatio_eq {n d β : ℝ} {q : ℕ}
+    (hn : 0 < n) (hd : 0 < d) (hβ : 0 < β) (hq : 0 < q) :
+    let b := n * d / β
+    Real.exp (-((q : ℝ) * d) ^ 2 / (2 * ((q : ℝ) * (d * b) + b * ((q : ℝ) * d) / 3))) =
+      Real.exp (-(3 * β * q / (8 * n))) := by
+  intro b
+  have hq' : (0 : ℝ) < q := by exact_mod_cast hq
+  congr 1
+  simp only [b]
+  field_simp
+  ring
+
 /-- **Per-vertex tail bound.** If `p_e ≥ β / (n min(deg u, deg v))` for every edge, then
 `P(D_v > 2 deg(v)) ≤ exp(-3 β q / (8 n))`. -/
 theorem measureReal_degRatio_gt_le (p : EdgeDist N) {β : ℝ} (hβ : 0 < β)
     (hp : ∀ e, β / ((Fintype.card V : ℝ) * minDeg e) ≤ p.prob e) {q : ℕ} (hq : 0 < q) (v : V) :
     (sampleMeasure p q).real {ω | 2 * (edgeDeg N v : ℝ) < degRatio p ω v} ≤
       Real.exp (-(3 * β * q / (8 * Fintype.card V))) := by
+  rcases Nat.eq_zero_or_pos (edgeDeg N v) with h0 | hpos
+  · exact measureReal_degRatio_gt_le_of_edgeDeg_eq_zero p h0
   set μ := sampleMeasure p q
-  set F := Finset.univ.filter fun e : Edge N ↦ v ∈ e.1
   set d : ℝ := (edgeDeg N v : ℝ) with hd_def
   have hn1 : (1 : ℝ) ≤ Fintype.card V := by exact_mod_cast Fintype.card_pos_iff.mpr ⟨v⟩
   have hq' : (0 : ℝ) < q := by exact_mod_cast hq
-  rcases Nat.eq_zero_or_pos (edgeDeg N v) with h0 | hpos
-  · -- isolated vertex: `D_v = 0`
-    have hF : F = ∅ := Finset.card_eq_zero.mp h0
-    have hset : {ω : Fin q → Edge N | 2 * (edgeDeg N v : ℝ) < degRatio p ω v} = ∅ := by
-      ext ω
-      simp only [degRatio, h0, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_lt]
-      rw [show (Finset.univ.filter fun e : Edge N ↦ v ∈ e.1) = F from rfl, hF]
-      simp
-    rw [hset, measureReal_empty]
-    positivity
   have hd1 : (1 : ℝ) ≤ d := by rw [hd_def]; exact_mod_cast hpos
-  -- bounds on `p_e` for `e ∋ v`
-  have hpe : ∀ e : Edge N, v ∈ e.1 → 0 < p.prob e ∧
-      (p.prob e)⁻¹ ≤ (Fintype.card V : ℝ) * d / β := by
-    intro e he
-    have hm1 : (1 : ℝ) ≤ minDeg e := by exact_mod_cast one_le_minDeg e
-    have hmd : (minDeg e : ℝ) ≤ d := by rw [hd_def]; exact_mod_cast minDeg_le_edgeDeg he
-    have h0 : 0 < β / ((Fintype.card V : ℝ) * minDeg e) := by positivity
-    have hpp := hp e
-    refine ⟨h0.trans_le hpp, ?_⟩
-    rw [inv_le_comm₀ (h0.trans_le hpp) (by positivity)]
-    calc ((Fintype.card V : ℝ) * d / β)⁻¹ = β / ((Fintype.card V : ℝ) * d) := inv_div _ _
-      _ ≤ β / ((Fintype.card V : ℝ) * minDeg e) := by gcongr
-      _ ≤ p.prob e := hpp
-  set g : Edge N → ℝ := fun e ↦ if v ∈ e.1 then (p.prob e)⁻¹ else 0 with hg
+  set g : Edge N → ℝ := fun e ↦ if v ∈ e.val then (p.prob e)⁻¹ else 0
   set b : ℝ := (Fintype.card V : ℝ) * d / β
   have hb : 0 < b := by positivity
-  have hgb : ∀ e, g e ≤ b := by
-    intro e
-    simp only [hg]
-    split_ifs with he
-    · exact (hpe e he).2
-    · exact hb.le
-  -- `∑_e p_e g(e) = deg(v)` and `∑_e p_e g(e)² ≤ n deg(v)² / β`
-  have hmean_g : ∑ e, p.prob e * g e = d := by
-    simp only [hg, mul_ite, mul_zero]
-    rw [← Finset.sum_filter, hd_def, edgeDeg, Finset.card_eq_sum_ones, Nat.cast_sum,
-      Nat.cast_one]
-    exact Finset.sum_congr rfl fun e he ↦
-      mul_inv_cancel₀ (hpe e (Finset.mem_filter.mp he).2).1.ne'
-  have hsq_g : ∑ e, p.prob e * g e ^ 2 ≤ d * b := by
-    have : ∀ e, p.prob e * g e ^ 2 = if v ∈ e.1 then (p.prob e)⁻¹ else 0 := by
-      intro e
-      simp only [hg]
-      split_ifs with he
-      · have := (hpe e he).1
-        field_simp
-      · simp
-    simp_rw [this]
-    rw [← Finset.sum_filter]
-    calc ∑ e ∈ F, (p.prob e)⁻¹ ≤ ∑ _e ∈ F, b :=
-          Finset.sum_le_sum fun e he ↦ (hpe e (Finset.mem_filter.mp he).2).2
-      _ = d * b := by rw [Finset.sum_const, nsmul_eq_mul]; rfl
-  -- the centered summands `Y_i = g(ω_i) - deg(v)`
+  obtain ⟨hgb, hmean_g, hvar_g⟩ := degIndicator_moments p hβ hp v
+  change ∀ e, g e ≤ b at hgb
+  change ∑ e, p.prob e * g e = d at hmean_g
+  change ∑ e, p.prob e * (g e - d) ^ 2 ≤ d * b at hvar_g
   set Y : Fin q → (Fin q → Edge N) → ℝ := fun i ω ↦ (fun e ↦ g e - d) (ω i)
   have hind : iIndepFun Y μ := iIndepFun_comp_eval p q (fun e ↦ g e - d)
   have hL2 : ∀ i ∈ (Finset.univ : Finset (Fin q)), MemLp (Y i) 2 μ :=
     fun i _ ↦ memLp_comp_eval p i (fun e ↦ g e - d) 2
-  have hmean : ∀ i ∈ (Finset.univ : Finset (Fin q)), μ[Y i] = 0 := by
-    intro i _
+  have hmean : ∀ i ∈ (Finset.univ : Finset (Fin q)), μ[Y i] = 0 := fun i _ ↦ by
     simp only [Y, μ]
     rw [integral_comp_eval p i (fun e ↦ g e - d)]
     simp only [mul_sub, Finset.sum_sub_distrib, hmean_g, ← Finset.sum_mul, p.sum_prob, one_mul,
       sub_self]
   have hbd : ∀ i ∈ (Finset.univ : Finset (Fin q)), ∀ᵐ ω ∂μ, Y i ω ≤ b :=
-    fun i _ ↦ Filter.Eventually.of_forall fun ω ↦ by
-      simp only [Y]; linarith [hgb (ω i)]
+    fun i _ ↦ Filter.Eventually.of_forall fun ω ↦ by simp only [Y]; linarith [hgb (ω i)]
   have hvar : ∑ i : Fin q, ∫ ω, Y i ω ^ 2 ∂μ ≤ q * (d * b) := by
-    have : ∀ i : Fin q, ∫ ω, Y i ω ^ 2 ∂μ ≤ d * b := by
-      intro i
-      simp only [Y, μ]
-      rw [integral_comp_eval (f := fun e ↦ (g e - d) ^ 2)]
-      have hexp : ∑ e, p.prob e * (g e - d) ^ 2 = ∑ e, p.prob e * g e ^ 2 - d ^ 2 := by
-        have : ∀ e, p.prob e * (g e - d) ^ 2 =
-            p.prob e * g e ^ 2 - 2 * d * (p.prob e * g e) + d ^ 2 * p.prob e := fun e ↦ by ring
-        simp only [this, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
-          hmean_g, p.sum_prob]
-        ring
-      rw [hexp]
-      nlinarith [hsq_g]
-    calc ∑ i : Fin q, ∫ ω, Y i ω ^ 2 ∂μ ≤ ∑ _i : Fin q, d * b := Finset.sum_le_sum fun i _ ↦ this i
+    calc ∑ i : Fin q, ∫ ω, Y i ω ^ 2 ∂μ
+        ≤ ∑ _i : Fin q, d * b := Finset.sum_le_sum fun i _ ↦ by
+          simp only [Y, μ]
+          rw [integral_comp_eval (f := fun e ↦ (g e - d) ^ 2)]
+          exact hvar_g
       _ = q * (d * b) := by simp
-  -- the event inclusion `{D_v > 2 deg v} ⊆ {q deg v ≤ ∑_i Y_i}`
   have hsub : {ω : Fin q → Edge N | 2 * (edgeDeg N v : ℝ) < degRatio p ω v} ⊆
       {ω | q * d ≤ ∑ i ∈ Finset.univ, Y i ω} := by
     intro ω hω
     simp only [Set.mem_ofPred_eq] at hω ⊢
-    have h1 := mul_degRatio_eq_sum p hq ω v
     have h2 : ∑ i ∈ Finset.univ, Y i ω = (q : ℝ) * degRatio p ω v - q * d := by
       simp only [Y, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
         nsmul_eq_mul]
-      rw [h1]
+      rw [mul_degRatio_eq_sum p hq ω v]
     rw [h2]
     nlinarith
   have hε : (0 : ℝ) ≤ q * d := by positivity
-  -- the Bernstein exponent
-  have htarget : Real.exp (-(q * d) ^ 2 / (2 * (q * (d * b) + b * (q * d) / 3))) =
-      Real.exp (-(3 * β * q / (8 * Fintype.card V))) := by
-    congr 1
-    simp only [b]
-    field_simp
-    ring
   refine (measureReal_mono hsub).trans ?_
   rcases (Finset.sum_nonneg (fun i _ ↦ integral_nonneg fun ω ↦ sq_nonneg (Y i ω)) :
       (0 : ℝ) ≤ ∑ i ∈ (Finset.univ : Finset (Fin q)), ∫ ω, Y i ω ^ 2 ∂μ).eq_or_lt with hv0 | hv0
@@ -219,10 +244,11 @@ theorem measureReal_degRatio_gt_le (p : EdgeDist N) {β : ℝ} (hβ : 0 < β)
     positivity
   refine (hind.measureReal_sum_ge_le_exp_bennettRate hL2 hmean hbd hb hv0 hε).trans ?_
   refine (exp_neg_bennettRate_le_exp_neg_bernstein hb hv0 hε).trans ?_
-  rw [← htarget]
+  rw [← exp_neg_bernstein_degRatio_eq (n := Fintype.card V) (d := d) (by linarith) (by linarith)
+    hβ hq]
   refine Real.exp_le_exp.mpr ?_
   rw [neg_div, neg_div, neg_le_neg_iff]
-  refine div_le_div_of_nonneg_left (sq_nonneg _) (by positivity) ?_
+  refine div_le_div_of_nonneg_left (sq_nonneg ((q : ℝ) * d)) (by positivity) ?_
   gcongr
 
 /-! ### 3. Lemma 11 -/
@@ -286,14 +312,17 @@ theorem lemma11 (p : EdgeDist N) {β : ℝ} (hβ : 0 < β)
 /-- **Theorem 12 (correctness).** Let `G` be connected and `0 < ε ≤ 1`. Suppose `p` meets the
 requirement of Corollary 6 with `α = 2` (`4 p_e ≥ w_e R_e / (n - 1)`) and of Lemma 11 with
 `β = 1/2`. Then for `q ≥ 36 n log n / ε²`, with probability at least `1/2` the sampled graph `H`
-satisfies both `(1 - ε) xᵀ L x ≤ xᵀ L̃ x ≤ (1 + ε) xᵀ L x` for all `x` (Eq. `xtlx`) and
-`∑_{e ∋ v} w̃_e / w_e ≤ 2 deg(v)` for all `v` (Eq. `ultraprop`) (`main.tex:773–777`). -/
+has at most `q` edges of nonzero weight and satisfies both
+`(1 - ε) xᵀ L x ≤ xᵀ L̃ x ≤ (1 + ε) xᵀ L x` for all `x` (Eq. (2)) and
+`∑_{e ∋ v} w̃_e / w_e ≤ 2 deg(v)` for all `v` (Eq. (7)) (`main.tex:773–777`). -/
 theorem theorem12_correctness (p : EdgeDist N)
     (hp1 : ∀ e, e.weight * e.resistance / ((Fintype.card V : ℝ) - 1) ≤ 2 ^ 2 * p.prob e)
     (hp2 : ∀ e, (1 / 2) / ((Fintype.card V : ℝ) * minDeg e) ≤ p.prob e)
     {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) {q : ℕ}
     (hq : 36 * Fintype.card V * Real.log (Fintype.card V) / ε ^ 2 ≤ q) :
-    1 / 2 ≤ (sampleMeasure p q).real {ω | SpectralApprox N ε (sampleLaplacian p ω) ∧
+    1 / 2 ≤ (sampleMeasure p q).real {ω |
+      (Finset.univ.filter fun e : Edge N ↦ sampleScale p ω e ≠ 0).card ≤ q ∧
+      SpectralApprox N ε (sampleLaplacian p ω) ∧
       ∀ v, degRatio p ω v ≤ 2 * (edgeDeg N v : ℝ)} := by
   have hn := p.two_le_card
   set n : ℝ := (Fintype.card V : ℝ) with hn_def
@@ -338,8 +367,11 @@ theorem theorem12_correctness (p : EdgeDist N)
     nlinarith
   have hinter : {ω | SpectralApprox N ε (sampleLaplacian p ω)} ∩
       {ω : Fin q → Edge N | ∀ v, degRatio p ω v ≤ 2 * (edgeDeg N v : ℝ)} =
-      {ω | SpectralApprox N ε (sampleLaplacian p ω) ∧
-        ∀ v, degRatio p ω v ≤ 2 * (edgeDeg N v : ℝ)} := rfl
+      {ω | (Finset.univ.filter fun e : Edge N ↦ sampleScale p ω e ≠ 0).card ≤ q ∧
+        SpectralApprox N ε (sampleLaplacian p ω) ∧
+        ∀ v, degRatio p ω v ≤ 2 * (edgeDeg N v : ℝ)} := by
+    ext ω
+    simp [card_sampleScale_ne_zero_le p ω]
   rw [← hinter]
   linarith
 
@@ -357,10 +389,10 @@ theorem degWeight_pos (e : Edge N) : 0 < degWeight e := by
 /-- Double counting: `∑_{(u,v) ∈ E} (f(u) + f(v)) = ∑_v deg(v) f(v)`. -/
 theorem sum_edge_tail_add_head (f : V → ℝ) :
     ∑ e : Edge N, (f e.tail + f e.head) = ∑ v, (edgeDeg N v : ℝ) * f v := by
-  have h1 : ∀ e : Edge N, f e.tail + f e.head = ∑ v, if v ∈ e.1 then f v else 0 := by
+  have h1 : ∀ e : Edge N, f e.tail + f e.head = ∑ v, if v ∈ e.val then f v else 0 := by
     intro e
     rw [← Finset.sum_filter]
-    have : (Finset.univ.filter fun v ↦ v ∈ e.1) = {e.tail, e.head} := by
+    have : (Finset.univ.filter fun v ↦ v ∈ e.val) = {e.tail, e.head} := by
       ext v
       simp [mem_iff_eq_tail_or_eq_head]
     rw [this, Finset.sum_pair e.tail_ne_head]
@@ -424,12 +456,12 @@ theorem theorem12_requirements (hconn : N.Connected) (r : Edge N → ℝ) {η : 
     have := p.sum_prob
     simp at this
   have hrpos : ∀ e, 0 < r e := fun e ↦
-    lt_of_lt_of_le (mul_pos (by linarith) e.resistance_pos) (hr e).1
+    lt_of_lt_of_le (mul_pos (by linarith) e.resistance_pos) (hr e).left
   have hS : 0 < ∑ f : Edge N, f.weight * r f :=
     Finset.sum_pos (fun f _ ↦ mul_pos f.weight_pos (hrpos f)) ⟨e₀, Finset.mem_univ _⟩
   have hSle : ∑ f : Edge N, f.weight * r f ≤ (1 + η) * ((Fintype.card V : ℝ) - 1) := by
     rw [← sum_weight_mul_resistance hconn, Finset.mul_sum]
-    exact Finset.sum_le_sum fun f _ ↦ by nlinarith [(hr f).2, f.weight_pos]
+    exact Finset.sum_le_sum fun f _ ↦ by nlinarith [(hr f).right, f.weight_pos]
   have hM : 0 < ∑ f : Edge N, degWeight f :=
     Finset.sum_pos (fun f _ ↦ degWeight_pos f) ⟨e₀, Finset.mem_univ _⟩
   have hMle := sum_degWeight_le_one (N := N)
@@ -442,7 +474,7 @@ theorem theorem12_requirements (hconn : N.Connected) (r : Edge N → ℝ) {η : 
       have hwR : 0 ≤ e.weight * e.resistance := (mul_pos e.weight_pos e.resistance_pos).le
       have h1 := mul_le_mul_of_nonneg_left hSle hwR
       have h2 : (1 + η) * (e.weight * e.resistance) ≤ 2 * (e.weight * r e) := by
-        nlinarith [(hr e).1, e.weight_pos, e.resistance_pos]
+        nlinarith [(hr e).left, e.weight_pos, e.resistance_pos]
       nlinarith
     rw [hp]
     linarith
@@ -464,7 +496,8 @@ the normalization repaired. Let `G` be connected and let `r_e` be resistance est
 `(1 - η) R_e ≤ r_e ≤ (1 + η) R_e` and `η ≤ 1/3`. Sample `q ≥ 36 n log n / ε²` edges
 (`0 < ε ≤ 1`) from
 `p'_e = ½ (w_e r_e / ∑_f w_f r_f + μ_e / ∑_f μ_f)` with `μ_e = 1 / (n min(deg u, deg v))`.
-Then with probability at least `1/2`, `H` satisfies both Eq. `xtlx` and Eq. `ultraprop`. -/
+Then with probability at least `1/2`, `H` has at most `q` edges of nonzero weight and satisfies
+both Eq. (2) and Eq. (7). -/
 theorem theorem12 (hconn : N.Connected) (r : Edge N → ℝ) {η : ℝ} (hη : η ≤ 1 / 3)
     (hr : ∀ e, (1 - η) * e.resistance ≤ r e ∧ r e ≤ (1 + η) * e.resistance)
     (p : EdgeDist N)
@@ -472,10 +505,12 @@ theorem theorem12 (hconn : N.Connected) (r : Edge N → ℝ) {η : ℝ} (hη : �
       degWeight e / ∑ f : Edge N, degWeight f) / 2)
     {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) {q : ℕ}
     (hq : 36 * Fintype.card V * Real.log (Fintype.card V) / ε ^ 2 ≤ q) :
-    1 / 2 ≤ (sampleMeasure p q).real {ω | SpectralApprox N ε (sampleLaplacian p ω) ∧
+    1 / 2 ≤ (sampleMeasure p q).real {ω |
+      (Finset.univ.filter fun e : Edge N ↦ sampleScale p ω e ≠ 0).card ≤ q ∧
+      SpectralApprox N ε (sampleLaplacian p ω) ∧
       ∀ v, degRatio p ω v ≤ 2 * (edgeDeg N v : ℝ)} :=
   have h := theorem12_requirements hconn r hη hr p hp
-  theorem12_correctness p h.1 h.2 hε0 hε1 hq
+  theorem12_correctness p h.left h.right hε0 hε1 hq
 
 /-- The distribution `p'` of Theorem 12 (normalized), for positive estimates `r`. -/
 def theorem12Dist (r : Edge N → ℝ) (hr : ∀ e, 0 < r e) (hne : Nonempty (Edge N)) : EdgeDist N where

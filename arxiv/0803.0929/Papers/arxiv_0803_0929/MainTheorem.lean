@@ -31,7 +31,7 @@ with probability at least `1 - 1/n`,
 - `three_div_eight_mul_sq_le_chernoffUpperRate`: `3 δ² / 8 ≤ h₊(δ)` on `[0, 1]`.
 - `sparsify_approx_prob`: the explicit-probability sampling theorem.
 - `theorem1_explicit` and `theorem1` (**Theorem 1**).
-- `corollary6_lemma4_form`, `corollary6_explicit`, and `corollary6` (**Corollary 6**, repaired;
+- `corollary6_explicit` and `corollary6` (**Corollary 6**, repaired;
   see `README.md`, Formalization Notes).
 -/
 
@@ -57,11 +57,11 @@ theorem two_mul_card_edge_le :
     2 * Fintype.card (Edge N) ≤ Fintype.card V * (Fintype.card V - 1) := by
   classical
   have hinj : Function.Injective
-      (fun e : Edge N ↦ (⟨e.1, fun hd ↦ by
+      (fun e : Edge N ↦ (⟨e.val, fun hd ↦ by
         rw [← e.mk_tail_head] at hd
         exact e.tail_ne_head (Sym2.mk_isDiag_iff.mp hd)⟩ : {a : Sym2 V // ¬ a.IsDiag})) := by
     intro e f h
-    have h' : e.1 = f.1 := congrArg (fun x : {a : Sym2 V // ¬ a.IsDiag} ↦ x.1) h
+    have h' : e.val = f.val := congrArg (fun x : {a : Sym2 V // ¬ a.IsDiag} ↦ x.val) h
     exact Subtype.ext h'
   have h1 := Fintype.card_le_of_injective _ hinj
   rw [Sym2.card_subtype_not_diag, Nat.choose_two_right] at h1
@@ -84,10 +84,64 @@ theorem exp_neg_three_mul_log {n : ℝ} (hn : 0 < n) : Real.exp (-(3 * Real.log 
 
 /-! ### 2. The explicit-probability sampling theorem -/
 
-/-- The event that `H` is an `η`-spectral approximation of `G` (Eq. `xtlx`, `main.tex:162`). -/
+/-- The event that `H` is an `η`-spectral approximation of `G` (Eq. (2), `main.tex:162`). -/
 def SpectralApprox (N : ResistorNetwork V) (η : ℝ) (L' : Matrix V V ℝ) : Prop :=
   ∀ x : V → ℝ, (1 - η) * (x ⬝ᵥ N.laplacianMatrix *ᵥ x) ≤ x ⬝ᵥ L' *ᵥ x ∧
     x ⬝ᵥ L' *ᵥ x ≤ (1 + η) * (x ⬝ᵥ N.laplacianMatrix *ᵥ x)
+
+private lemma prob_pos_of_lower_bound (hn : 2 ≤ Fintype.card V) (p : EdgeDist N) {α : ℝ}
+    (hp : ∀ e, e.weight * e.resistance / ((Fintype.card V : ℝ) - 1) ≤ α ^ 2 * p.prob e)
+    (e : Edge N) : 0 < p.prob e := by
+  have hn2 : (2 : ℝ) ≤ Fintype.card V := by exact_mod_cast hn
+  have h1 : 0 < e.weight * e.resistance / ((Fintype.card V : ℝ) - 1) :=
+    div_pos (mul_pos e.weight_pos e.resistance_pos) (by linarith)
+  have hpe := hp e
+  by_contra hle
+  have h0 : α ^ 2 * p.prob e ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) (not_lt.mp hle)
+  linarith
+
+/-- Sample-matrix norm bound `‖sampleMatrix p e‖ ≤ α² n` under `α² p_e ≥ w_e R_e / (n - 1)`. -/
+private lemma norm_sampleMatrix_le_sq_mul_card (hn : 2 ≤ Fintype.card V) (p : EdgeDist N)
+    {α : ℝ} (hα : 1 ≤ α)
+    (hp : ∀ e, e.weight * e.resistance / ((Fintype.card V : ℝ) - 1) ≤ α ^ 2 * p.prob e)
+    (e : Edge N) :
+    ‖sampleMatrix p e‖ ≤ α ^ 2 * (Fintype.card V : ℝ) := by
+  have hn2 : (2 : ℝ) ≤ Fintype.card V := by exact_mod_cast hn
+  have hn1 : (0 : ℝ) < (Fintype.card V : ℝ) - 1 := by linarith
+  have hpos := prob_pos_of_lower_bound hn p hp e
+  refine (norm_sampleMatrix_le p e).trans ?_
+  have h1 : e.weight * e.resistance ≤ α ^ 2 * ((Fintype.card V : ℝ) - 1) * p.prob e := by
+    have hpe := hp e
+    rw [div_le_iff₀ hn1] at hpe
+    linarith
+  have h2 : (p.prob e)⁻¹ * (e.weight * e.resistance) ≤ α ^ 2 * ((Fintype.card V : ℝ) - 1) := by
+    rw [inv_mul_le_iff₀ hpos]
+    linarith
+  nlinarith [sq_nonneg α, hα]
+
+/-- Real-analytic exponent comparison `3 log n ≤ q h₊(δ) / (α² n)` for `δ = 0.99 α ε`. -/
+private lemma three_mul_log_le_chernoff_exponent {n α ε C : ℝ} {q : ℕ}
+    (hn2 : 2 ≤ n) (hα : 1 ≤ α) (hε : 0 < ε) (hαε : α * ε ≤ 1) (hC : 1 ≤ C)
+    (hq : 9 * C ^ 2 * n * Real.log n / ε ^ 2 ≤ q) :
+    3 * Real.log n ≤ (q : ℝ) * chernoffUpperRate (99 / 100 * (α * ε)) / (α ^ 2 * n) := by
+  have hlog : 0 < Real.log n := Real.log_pos (by linarith)
+  have hα0 : 0 < α := by linarith
+  have hδ0 : 0 < 99 / 100 * (α * ε) := by positivity
+  have hδ1 : 99 / 100 * (α * ε) < 1 := by nlinarith
+  have hrate := three_div_eight_mul_sq_le_chernoffUpperRate hδ0.le hδ1.le
+  rw [le_div_iff₀ (by positivity)]
+  have hq' : 9 * C ^ 2 * n * Real.log n ≤ q * ε ^ 2 := by
+    rwa [div_le_iff₀ (by positivity)] at hq
+  have hC2 : 1 ≤ C ^ 2 := by nlinarith
+  have hrate' : 3 / 8 * (99 / 100 * (α * ε)) ^ 2 * q ≤
+      q * chernoffUpperRate (99 / 100 * (α * ε)) := by
+    nlinarith [Nat.cast_nonneg (α := ℝ) q]
+  have hnl : 0 ≤ n * Real.log n := mul_nonneg (by linarith) hlog.le
+  have h9 : 9 * n * Real.log n ≤ q * ε ^ 2 := by
+    nlinarith [mul_le_mul_of_nonneg_right hC2 hnl]
+  have hmul := mul_le_mul_of_nonneg_left h9 (sq_nonneg α)
+  have hnn : 0 ≤ α ^ 2 * (n * Real.log n) := mul_nonneg (sq_nonneg α) hnl
+  nlinarith
 
 /-- **Quantitative sampling theorem (sharp failure bound).** Let `G` have `n ≥ 2` vertices, let
 `α ≥ 1`, `0 < ε`, `α ε ≤ 1`, `C ≥ 1`, and `q ≥ 9 C² n log n / ε²`. If `p` is an edge distribution
@@ -106,65 +160,24 @@ theorem sparsify_approx_prob_sharp (hn : 2 ≤ Fintype.card V) (p : EdgeDist N)
   have hn1 : 0 < n - 1 := by linarith
   have hlog : 0 < Real.log n := Real.log_pos (by linarith)
   have hα0 : 0 < α := by linarith
-  -- positivity of `p`
-  have hpos : ∀ e, 0 < p.prob e := by
-    intro e
-    have h1 : 0 < e.weight * e.resistance / (n - 1) :=
-      div_pos (mul_pos e.weight_pos e.resistance_pos) hn1
-    have := (hp e)
-    by_contra hle
-    replace hle := not_lt.mp hle
-    have : α ^ 2 * p.prob e ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) hle
-    linarith
-  -- `q > 0`
+  have hpos : ∀ e, 0 < p.prob e := prob_pos_of_lower_bound hn p hp
   have hqpos : 0 < q := by
     have : 0 < 9 * C ^ 2 * n * Real.log n / ε ^ 2 := by positivity
     exact_mod_cast this.trans_le hq
-  -- the norm bound `K = α² n`
-  have hK : ∀ e, ‖sampleMatrix p e‖ ≤ α ^ 2 * n := by
-    intro e
-    refine (norm_sampleMatrix_le p e).trans ?_
-    have h1 : e.weight * e.resistance ≤ α ^ 2 * (n - 1) * p.prob e := by
-      have := hp e
-      rw [div_le_iff₀ hn1] at this
-      linarith
-    have h2 : (p.prob e)⁻¹ * (e.weight * e.resistance) ≤ α ^ 2 * (n - 1) := by
-      rw [inv_mul_le_iff₀ (hpos e)]
-      linarith
-    nlinarith [sq_nonneg α, hα]
+  have hK : ∀ e, ‖sampleMatrix p e‖ ≤ α ^ 2 * n := norm_sampleMatrix_le_sq_mul_card hn p hα hp
   set δ : ℝ := 99 / 100 * (α * ε) with hδ_def
   have hδ0 : 0 < δ := by positivity
   have hδ1 : δ < 1 := by nlinarith
   have htail := measureReal_norm_gt_le_of_norm_le p hpos (by positivity) hK hqpos hδ0 hδ1
-  -- the exponent is at least `3 log n`
-  have hexp : 3 * Real.log n ≤ (q : ℝ) * chernoffUpperRate δ / (α ^ 2 * n) := by
-    have hrate := three_div_eight_mul_sq_le_chernoffUpperRate hδ0.le hδ1.le
-    rw [le_div_iff₀ (by positivity)]
-    have hq' : 9 * C ^ 2 * n * Real.log n ≤ q * ε ^ 2 := by
-      rwa [div_le_iff₀ (by positivity)] at hq
-    have hC2 : 1 ≤ C ^ 2 := by nlinarith
-    have hrate' : 3 / 8 * δ ^ 2 * q ≤ q * chernoffUpperRate δ := by
-      nlinarith [Nat.cast_nonneg (α := ℝ) q]
-    have : 3 * Real.log n * (α ^ 2 * n) ≤ 3 / 8 * δ ^ 2 * q := by
-      rw [hδ_def]
-      have hnl : 0 ≤ n * Real.log n := mul_nonneg (by linarith) hlog.le
-      have h9 : 9 * n * Real.log n ≤ q * ε ^ 2 := by
-        nlinarith [mul_le_mul_of_nonneg_right hC2 hnl]
-      have hmul := mul_le_mul_of_nonneg_left h9 (sq_nonneg α)
-      have hnn : 0 ≤ α ^ 2 * (n * Real.log n) :=
-        mul_nonneg (sq_nonneg α) (mul_nonneg (by linarith) hlog.le)
-      nlinarith [hmul, hnn]
-    linarith
+  have hexp := three_mul_log_le_chernoff_exponent hn2 hα hε hαε hC hq
   have hbad : (sampleMeasure p q).real {ω | δ < ‖projMatrix N * diagonal (sampleScale p ω) *
       projMatrix N - projMatrix N * projMatrix N‖} ≤ (n - 1) / n ^ 2 := by
     refine htail.trans ?_
     have hm : (2 * Fintype.card (Edge N) : ℝ) ≤ n * (n - 1) := by
-      have := two_mul_card_edge_le (N := N)
       have h' : ((2 * Fintype.card (Edge N) : ℕ) : ℝ) ≤
-          ((Fintype.card V * (Fintype.card V - 1) : ℕ) : ℝ) := by exact_mod_cast this
-      rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_sub (by omega), Nat.cast_one, Nat.cast_ofNat]
-        at h'
-      exact h'
+          ((Fintype.card V * (Fintype.card V - 1) : ℕ) : ℝ) := by
+        exact_mod_cast two_mul_card_edge_le (N := N)
+      rwa [Nat.cast_mul, Nat.cast_mul, Nat.cast_sub (by omega), Nat.cast_one, Nat.cast_ofNat] at h'
     have he : Real.exp (-(q : ℝ) * chernoffUpperRate δ / (α ^ 2 * n)) ≤ (n ^ 3)⁻¹ := by
       rw [← exp_neg_three_mul_log (by linarith : (0 : ℝ) < n)]
       refine Real.exp_le_exp.mpr ?_
@@ -172,10 +185,8 @@ theorem sparsify_approx_prob_sharp (hn : 2 ≤ Fintype.card V) (p : EdgeDist N)
       linarith
     calc 2 * (Fintype.card (Edge N) : ℝ) *
           Real.exp (-(q : ℝ) * chernoffUpperRate δ / (α ^ 2 * n))
-        ≤ n * (n - 1) * (n ^ 3)⁻¹ := by
-          gcongr
+        ≤ n * (n - 1) * (n ^ 3)⁻¹ := by gcongr
       _ = (n - 1) / n ^ 2 := by field_simp
-  -- the good event contains the complement of the bad event
   have hsub : {ω : Fin q → Edge N | δ < ‖projMatrix N * diagonal (sampleScale p ω) *
       projMatrix N - projMatrix N * projMatrix N‖}ᶜ ⊆
       {ω : Fin q → Edge N | SpectralApprox N (α * ε) (sampleLaplacian p ω)} := by
@@ -311,7 +322,7 @@ theorem corollary6_explicit (hconn : N.Connected) {α : ℝ} (hα : 1 ≤ α) (Z
     nlinarith [mul_le_mul_of_nonneg_right h1 hSpos.le]
   exact le_of_mul_le_mul_right h4 hSpos
 
-/-- The two-sided bound `(1 - η) b ≤ a ≤ (1 + η) b` for `0 ≤ a`, `η ≤ 1/2`, obtained from
+/-- The two-sided bound `(1 - η) b ≤ a ≤ (1 + η) b` for `0 ≤ a`, `0 ≤ η ≤ 1`, obtained from
 `(1 - η/2) a ≤ b ≤ (1 + η/2) a`. -/
 theorem swap_approx {a b η : ℝ} (ha : 0 ≤ a) (hη0 : 0 ≤ η) (hη1 : η ≤ 1)
     (h1 : (1 - η / 2) * a ≤ b) (h2 : b ≤ (1 + η / 2) * a) :

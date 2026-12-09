@@ -62,16 +62,16 @@ theorem rvLaw_real_singleton (i : Fin 4) : rvLaw.toMeasure.real {i} = 1 / 4 := b
 theorem lemma5_counterexample :
     (∀ i, |rvY i| ≤ 2) ∧
     ∫ i, rvY i ^ 2 ∂rvLaw.toMeasure = 1 ∧
-    ∫ ω, |(rvY ω.1 ^ 2 + rvY ω.2 ^ 2) / 2 - ∫ i, rvY i ^ 2 ∂rvLaw.toMeasure|
+    ∫ ω, |(rvY ω.fst ^ 2 + rvY ω.snd ^ 2) / 2 - ∫ i, rvY i ^ 2 ∂rvLaw.toMeasure|
         ∂(rvLaw.toMeasure.prod rvLaw.toMeasure) = 9 / 8 ∧
     ∀ C : ℝ, min (C * 2 * Real.sqrt (Real.log 2 / 2)) 1 <
-      ∫ ω, |(rvY ω.1 ^ 2 + rvY ω.2 ^ 2) / 2 - ∫ i, rvY i ^ 2 ∂rvLaw.toMeasure|
+      ∫ ω, |(rvY ω.fst ^ 2 + rvY ω.snd ^ 2) / 2 - ∫ i, rvY i ^ 2 ∂rvLaw.toMeasure|
         ∂(rvLaw.toMeasure.prod rvLaw.toMeasure) := by
   have hmean : ∫ i, rvY i ^ 2 ∂rvLaw.toMeasure = 1 := by
     rw [integral_fintype Integrable.of_finite]
     simp only [rvLaw_real_singleton, Fin.sum_univ_four, rvY, smul_eq_mul]
     norm_num
-  have hE : ∫ ω, |(rvY ω.1 ^ 2 + rvY ω.2 ^ 2) / 2 - ∫ i, rvY i ^ 2 ∂rvLaw.toMeasure|
+  have hE : ∫ ω, |(rvY ω.fst ^ 2 + rvY ω.snd ^ 2) / 2 - ∫ i, rvY i ^ 2 ∂rvLaw.toMeasure|
       ∂(rvLaw.toMeasure.prod rvLaw.toMeasure) = 9 / 8 := by
     rw [hmean, integral_fintype Integrable.of_finite]
     have hs : ∀ x : Fin 4 × Fin 4,

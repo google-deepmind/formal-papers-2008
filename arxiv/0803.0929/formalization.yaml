@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-0803.0929"
-  description: "Lean 4 formalization of the mathematical core of Spielman and Srivastava's Graph Sparsification by Effective Resistances (arXiv:0803.0929v4): effective-resistance sampling yields spectral sparsifiers (Theorem 1, via matrix Chernoff), sampling with approximate resistances (Corollary 6), correctness of the JL/solver resistance estimates (Theorem 2, Lemma 9, Proposition 10), and the degree property (Lemma 11, Theorem 12), with documented repairs."
+  description: "Lean 4 formalization of the mathematical core of Spielman and Srivastava's Graph Sparsification by Effective Resistances (arXiv:0803.0929v4): effective-resistance sampling yields spectral sparsifiers (Theorem 1, via matrix Chernoff), sampling with approximate resistances (Corollary 6), Achlioptas's ±1/√k Johnson–Lindenstrauss lemma (Lemma 7), probabilistic resistance estimation with solver error (Theorem 2, Lemma 9, Proposition 10), and the degree and edge-support properties (Lemma 11, Theorem 12), with documented repairs."
   authors:
     - "Formal Papers Contributor"
   license: "Apache-2.0"

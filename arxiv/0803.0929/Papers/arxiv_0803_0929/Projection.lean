@@ -26,7 +26,7 @@ onto `im(W^{1/2} B)` whose diagonal entries are `Π(e, e) = w_e R_e`.
 
 - `projMatrix` (`Π`), `projMatrix_apply_self` (`Π(e, e) = w_e R_e`).
 - **Lemma 3** (`main.tex:333–339`): `projMatrix_mul_self` and `transpose_projMatrix` (i),
-  `range_projMatrix` and `range_sqrtWeightDiag_mul_incidence` (ii),
+  `range_projMatrix` and `range_wIncidence` (ii),
   `lemma3_eigenvalues` (iii), `projMatrix_apply_self_eq_sum_sq` (iv); bundled as `lemma3`.
 - `trace_projMatrix` (`Tr Π = ∑_e w_e R_e = n - 1`, `main.tex:440`).
 - **Lemma 4** (`main.tex:396–420`): `lemma4`.
@@ -233,12 +233,11 @@ theorem abs_dotProduct_mulVec_le {E : Type*} [Fintype E] [DecidableEq E] (A : Ma
     (y : E → ℝ) : |y ⬝ᵥ A *ᵥ y| ≤ ‖A‖ * (y ⬝ᵥ y) := by
   have h1 : y ⬝ᵥ A *ᵥ y =
       inner ℝ (WithLp.toLp 2 y) ((EuclideanSpace.equiv E ℝ).symm (A *ᵥ y)) := by
-    change _ = (A *ᵥ y) ⬝ᵥ star y
-    rw [star_trivial, dotProduct_comm]
+    rw [PiLp.inner_apply]
+    simp [dotProduct, mul_comm]
   have h2 : y ⬝ᵥ y = ‖(WithLp.toLp 2 y : EuclideanSpace ℝ E)‖ ^ 2 := by
-    rw [← real_inner_self_eq_norm_sq]
-    change _ = y ⬝ᵥ star y
-    rw [star_trivial]
+    rw [← real_inner_self_eq_norm_sq, PiLp.inner_apply]
+    simp [dotProduct, sq]
   have h3 := l2_opNorm_mulVec A (WithLp.toLp 2 y : EuclideanSpace ℝ E)
   rw [WithLp.ofLp_toLp] at h3
   rw [h1, h2]
@@ -308,7 +307,7 @@ theorem lemma4 (S : Edge N → ℝ) {ε : ℝ}
   have hle : ‖projMatrix N * diagonal S * projMatrix N - projMatrix N * projMatrix N‖ *
       (x ⬝ᵥ N.laplacianMatrix *ᵥ x) ≤ ε * (x ⬝ᵥ N.laplacianMatrix *ᵥ x) :=
     mul_le_mul_of_nonneg_right h (hyy ▸ hnn)
-  have := (abs_le.mp (habs.trans hle))
-  constructor <;> nlinarith [this.1, this.2]
+  obtain ⟨hlo, hhi⟩ := abs_le.mp (habs.trans hle)
+  constructor <;> nlinarith
 
 end Papers.arxiv_0803_0929

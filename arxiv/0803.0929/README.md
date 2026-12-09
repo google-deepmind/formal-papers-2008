@@ -8,9 +8,11 @@ the following:
   constant probability, a spectral sparsifier: `(1 - ε) xᵀ L x ≤ xᵀ L̃ x ≤ (1 + ε) xᵀ L x` for
   all `x` (Theorem 1).
 - Constant-factor resistance estimates suffice (Corollary 6).
-- Johnson–Lindenstrauss sketches combined with approximate Laplacian solves give such estimates
-  (Theorem 2, correctness part).
-- An extra degree-boundedness property can be added (Lemma 11 and Theorem 12).
+- Random `±1/√k` Johnson–Lindenstrauss projections preserve all pairwise squared distances with
+  probability at least `1 - 1/n` (Lemma 7), and combined with approximate Laplacian solves give
+  `(1 ± ε)` resistance estimates with probability at least `1 - 1/n` (Theorem 2).
+- An extra degree-boundedness property (along with the `≤ q` edge-support bound) can be added
+  (Lemma 11 and Theorem 12).
 
 ## Source & Attribution
 
@@ -30,11 +32,11 @@ the following:
 
 ## Scope
 
-The formalization proves every mathematical statement of the paper. Algorithmic ingredients enter
-as explicit hypotheses rather than being formalized:
-
-- the guarantee of the Johnson–Lindenstrauss sketch (Lemma 7, Achlioptas);
-- the accuracy guarantee of the Spielman–Teng solver (Theorem 8).
+The formalization proves the mathematical core of the paper — including Achlioptas's
+Johnson–Lindenstrauss lemma (Lemma 7) and the `1 - 1/n` probabilistic dimension-reduction
+guarantee of Theorem 2 — with Lemma 5 refuted as quoted and documented repairs where needed (see
+Formalization Notes below). The external Spielman–Teng Laplacian solver (Theorem 8) is not
+formalized; its `L`-norm accuracy guarantee enters Theorem 2 as an explicit hypothesis.
 
 The running-time claims are **not** formalized: the `Õ(m log r / ε²)` bound of Theorem 2, the
 `Õ(m / ε²)` bound of Theorem 12, and the Spielman–Teng running time.
@@ -56,15 +58,16 @@ nonnegative conductances, with edges exactly the pairs of positive conductance (
 | §2.1–2.3 | Incidence matrix `B`, `L = Bᵀ W B`, `L⁺`, effective resistance `R_e = b_e L⁺ b_eᵀ`, `∑ w_e R_e = n - 1` | `incidence`, `transpose_incidence_mul_weightDiag_mul_incidence`, `lapPinv`, `Edge.resistance`, `Edge.resistance_eq_mpEffectiveResistance`, `sum_weight_mul_resistance` (`Basic.lean`) |
 | §3, Lemma 3 (`lempi`) | `Π = W^{1/2} B L⁺ Bᵀ W^{1/2}` is a projection with `im Π = im W^{1/2} B`, eigenvalues in `{0, 1}` (`n - 1` ones), `Π(e, e) = ‖Π(·, e)‖² = w_e R_e` | `projMatrix`, `projMatrix_mul_self`, `range_projMatrix`, `lemma3_eigenvalues`, `projMatrix_apply_self_eq_sum_sq`, `lemma3` (`Projection.lean`) |
 | §3, Lemma 4 (`lemS`) | `‖Π S Π - Π Π‖₂ ≤ ε` ⇒ `(1 ± ε)` quadratic-form bounds | `lemma4` (`Projection.lean`) |
-| §3, `Sparsify` and Eq. `defS` | Sampling measure, `S`, `L̃`, `p_e = w_e R_e / (n - 1)` | `EdgeDist`, `sampleMeasure`, `sampleScale`, `sampleLaplacian`, `resistanceDist` (`Sparsify.lean`) |
+| §3, `Sparsify` and Eq. (3) | Sampling measure, `S`, `L̃`, `p_e = w_e R_e / (n - 1)`, `≤ q` edge-support bound | `EdgeDist`, `sampleMeasure`, `sampleScale`, `card_sampleScale_ne_zero_le`, `sampleLaplacian`, `resistanceDist` (`Sparsify.lean`) |
 | §3, Lemma 5 (`lemrud`) | Rudelson–Vershynin bound as quoted — **false** | `lemma5_counterexample` (`Rudelson.lean`) |
-| §3, Theorem 1 (`mainthm`) | Effective-resistance sampling gives a `(1 ± ε)` spectral sparsifier with probability `≥ 1/2` | `theorem1`, `theorem1_explicit`, `sparsify_approx_prob(_sharp)` (`MainTheorem.lean`); concentration step `measureReal_norm_gt_le_of_norm_le` (`Sparsify.lean`) |
+| §1.1 / §3, Theorem 1 (`mainthm`) | Effective-resistance sampling gives a `(1 ± ε)` spectral sparsifier with probability `≥ 1/2` | `theorem1`, `theorem1_explicit`, `sparsify_approx_prob(_sharp)` (`MainTheorem.lean`); concentration step `measureReal_norm_gt_le_of_norm_le` (`Sparsify.lean`) |
 | §3, Corollary 6 (`approxok`) | Sampling with approximate resistances `Z_e` | `corollary6` (paper orientation), `corollary6_explicit` (`MainTheorem.lean`) |
-| §4, Theorem 2 (`th2`), proof | `R_uv = ‖W^{1/2} B L⁺ (χ_u - χ_v)‖²`; JL ⇒ `(1 ± ε)` estimates; with solver error ⇒ `(1 ± ε)²` | `mpEffectiveResistance_eq_embedding_distSq`, `theorem2_jl`, `theorem2_correctness` (`Resistances.lean`) |
+| §4, Lemma 7 (`achlioptas`) | Random `±1/√k` JL matrix (`k ≥ 24 log n / ε²`, `0 < ε ≤ 3/4`) preserves all pairwise squared distances within `1 ± ε` w.p. `≥ 1 - 1/n` | `rademacherJLMeasure`, `rademacherJL_tail_bound`, `lemma7` (`AchlioptasJL.lean`) |
+| §1.1 / §4, Theorem 2 (`th2`) | `R_uv = ‖W^{1/2} B L⁺ (χ_u - χ_v)‖²`; probabilistic `k = ⌈C log n / ε²⌉` JL + solver accuracy ⇒ `(1 ± ε)` estimates w.p. `≥ 1 - 1/n` | `mpEffectiveResistance_eq_embedding_distSq`, `theorem2_jl`, `theorem2_explicit`, `theorem2`, `theorem2_correctness` (`Resistances.lean`) |
 | §4, Lemma 9 (`lem:error2`) | Solver precision `δ` ⇒ `(1 ± ε)²` resistance estimates | `lemma9` (`Resistances.lean`) |
 | §4, Proposition 10 (`pro:resistances`) | `R_uv ≥ 2 / (n w_max)` (for `u ≠ v`) | `prop10`, `prop10_diag_counterexample` (`Resistances.lean`) |
 | §5, Lemma 11 (`mindeg`) | `∑_{e ∋ v} w̃_e / w_e ≤ 2 deg(v)` for all `v` w.h.p. | `lemma11`, `lemma11_explicit`, `measureReal_degRatio_gt_le` (`MinDegree.lean`) |
-| §5, Theorem 12 | Sampling from `p'` gives Eq. `xtlx` and Eq. `ultraprop` simultaneously with probability `≥ 1/2` | `theorem12`, `theorem12_requirements`, `theorem12_correctness`, `sum_degWeight_le_one` (`MinDegree.lean`) |
+| §5, Theorem 12 | Sampling from `p'` gives `≤ q` edges, Eq. (2), and Eq. (7) simultaneously with probability `≥ 1/2` | `theorem12`, `theorem12_requirements`, `theorem12_correctness`, `sum_degWeight_le_one` (`MinDegree.lean`) |
 | Non-vacuity | Joint hypotheses of the headline theorems are satisfiable | `NonVacuity.lean` |
 
 All declarations live in `namespace Papers.arxiv_0803_0929`.
@@ -84,10 +87,10 @@ the i.i.d. isotropic PSD matrices `p_e⁻¹ Π(·, e) Π(·, e)ᵀ + (I - Π)`:
 
 Using deviation `0.99 ε` and the Bernstein comparison `h(δ) ≥ 3δ²/8`, this shows that
 `q ≥ 9 C² n log n / ε²` with any `C ≥ 1` (natural logarithm) gives failure probability at most
-`(n - 1)/n² ≤ 1/n`. The paper's statement requires only probability `≥ 1/2`. The paper's extra
-hypotheses "`n` sufficiently large" and `ε > 1/√n` are kept in `theorem1` for fidelity but are
-not needed. Since `9 C² n log n / ε²` need not be an integer, `theorem1` uses
-`q = ⌈9 C² n log n / ε²⌉`.
+`(n - 1)/n² ≤ 1/n`. The paper's statement requires only probability `≥ 1/2`. Only `ε > 1/√n` is
+kept in `theorem1` for fidelity, whereas "`n` sufficiently large" is dropped (the theorem holds for
+every `n` admitting an `EdgeDist`, i.e. `n ≥ 2`). Since `9 C² n log n / ε²` need not be an integer,
+`theorem1` uses `q = ⌈9 C² n log n / ε²⌉`.
 
 ### Lemma 5 as quoted is false
 
@@ -114,19 +117,24 @@ no such cap.
 - **Explicit sampling hypothesis.** The key fact `p'_e ≥ p_e / α²` is derived from the
   hypotheses on `Z`, exactly as in the paper's proof.
 
-### Section 4 (Theorem 2, Lemma 9, Proposition 10)
+### Section 4 (Lemma 7, Theorem 2, Lemma 9, Proposition 10)
 
-- **Correctness only.** Theorem 2 is formalized as a correctness statement:
-  - The JL guarantee for the vectors `W^{1/2} B L⁺ χ_v` (`hJL`; Lemma 7) is a hypothesis. It
-    yields `(1 ± ε)` estimates for `Z = Q W^{1/2} B L⁺` (`theorem2_jl`).
-  - The solver guarantee `‖z_i - z̃_i‖_L ≤ δ ‖z_i‖_L` (`hrow`; Theorem 8) is a hypothesis.
-    Combined with the paper's precision `δ`, it yields `(1 ± ε)²` estimates
-    (`theorem2_correctness`).
-  - The `1 - 1/n` success probability of the random sign matrix and the running time are not
-    formalized.
-- **Lemma 9 hypotheses.** Lemma 9 needs `0 < ε < 1` (for `ε ≥ 1` the square-root guard
-  degenerates and `(1 - ε)²` is no longer a valid lower bound) and `δ ≥ 0`. `w_min` and `w_max`
-  may be any lower and upper bounds on the edge weights.
+- **Lemma 7 (`AchlioptasJL.lean`).** Formalized over the product probability measure
+  `rademacherJLMeasure k E` of i.i.d. uniform `±1/√k` matrices. Using the Gaussian integral
+  identity (`exp(h x²) = E_g[exp(√(2h) x g)]`) with `cosh t ≤ exp(t²/2)` for the upper tail and
+  `exp(-u) ≤ 1 - u + u²/2` with `E[⟨r, v⟩⁴] ≤ 3 c⁴` for the lower tail gives the per-vector bound
+  `2 exp(-k ε² / 8)` for `0 < ε ≤ 3/4`, yielding the paper's exact threshold `k ≥ 24 log n / ε²`
+  and `1 - 1/n` success probability (`lemma7`).
+- **Probabilistic Theorem 2 (`Resistances.lean`).** Combining `lemma7` (at `ε / 3 ≤ 1/3 ≤ 3/4`,
+  so `k = ⌈216 log n / ε²⌉`) with `lemma9` (at `ε / 3`, where `(1 - ε/3)² ≥ 1 - ε` and
+  `(1 + ε/3)² ≤ 1 + ε`) proves `theorem2` and `theorem2_explicit`: with probability at least
+  `1 - 1/n` over `Q ~ rademacherJLMeasure k (Edge N)`, both `Z = Q W^{1/2} B L⁺` and every
+  `k × n` row-approximation `Z̃` satisfying the solver accuracy guarantee `‖z_i - z̃_i‖_L ≤ δ ‖z_i‖_L`
+  achieve the sharp `(1 ± ε)` effective-resistance estimates for all `u, v`. The external
+  Spielman–Teng solver (Theorem 8) and running-time bounds are not formalized.
+- **Lemma 9 hypotheses.** Lemma 9 needs `0 < ε < 1` and `δ ≥ 0`: for `ε > 1` the radicand is
+  negative and `(1 - ε)² > 0` fails as a lower bound, while at `ε = 1` the paper's proof divides
+  by `1 - ε = 0`. `w_min` and `w_max` may be any lower and upper bounds on the edge weights.
 - **Lemma 9 proof route.** The proof uses the Dirichlet bound
   `(x(u) - x(v))² ≤ R_uv · xᵀ L x` (`sq_sub_le_mpEffectiveResistance_mul`) in place of the
   paper's path, Cauchy–Schwarz, and Proposition 10 argument. This gives the stronger
