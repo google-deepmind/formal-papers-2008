@@ -22,15 +22,15 @@ formalized in `namespace Papers.arxiv_0805_3912`.
 
 | Paper Section | Lean Module / File | Key Declarations |
 | :--- | :--- | :--- |
-| Section 1 (Hyperspaces, Eq. (1) & Support Functions) | `Papers/arxiv-0805.3912/Hyperspace.lean` | `nonemptyClosedSubsets`, `boundedCloseds`, `convexCloseds`, `boundedConvexCloseds`, `closedAddSet`, `closedAdd`, `exists_closed_add_not_isClosed_real`, `hausdorffNorm`, `supportFun`, `hausdorffDist_eq_sSup_supportFun` (Eq. (1)) |
-| Section 1 (Measurability of Random Sets & Prop. 1.1) | `Papers/arxiv-0805.3912/MeasurableSets.lean` | `IsWeaklyMeasurable`, `IsWeaklyMeasurableCloseds`, `effrosMeasurableSpace`, `isWeaklyMeasurable_iff_forall_infDist` (Prop. 1.1), `exists_castaing_of_isWeaklyMeasurable`, `isWeaklyMeasurable_closure_add`, `isWeaklyMeasurableCloseds_inter`, `isWeaklyMeasurableCloseds_minkowskiSub`, `isWeaklyMeasurableCloseds_compl_interior` |
-| Section 2 (Model Assumptions `(A-0)`–`(A-6)` & Prop. 2.1) & Prop. 3.3 | `Papers/arxiv-0805.3912/Model.lean` | `BirthGrowthModel`, `iccOrderBot`, `IsAdaptedSetProcess`, `previsibleMeasurableSpace_eq_previsibleRectMeasurableSpace` (Prop. 2.1), `IsPredictableReal` (Prop. 3.3) |
-| Section 3 (History $\sigma$-Algebra, Prop. 3.1 & Lem. 3.4) | `Papers/arxiv-0805.3912/SupportIntegral.lean` | `historySigmaAlgebra`, `historySigmaAlgebra_initial`, `BirthGrowthModel.isWeaklyMeasurable_G_trajectory`, `BirthGrowthModel.isWeaklyMeasurable_G_history`, `BirthGrowthModel.isWeaklyMeasurable_G_adapted`, `exists_birthGrowthModel_not_isWeaklyMeasurable_G_history_initial`, `not_forall_isWeaklyMeasurable_G_history`, `measurable_supportFun_of_isWeaklyMeasurable` (Lem. 3.4), `BirthGrowthModel.supportFun_intervalAumannIntegral_G` |
-| Section 3 (Closedness & RaCS Growth Integral, Thm. 3.2) | `Papers/arxiv-0805.3912/GrowthIntegral.lean` | `BirthGrowthModel.growthIntegral`, `BirthGrowthModel.isClosed_intervalAumannIntegral_G`, `BirthGrowthModel.isWeaklyMeasurable_growthIntegral_adapted` (Thm. 3.2), `BirthGrowthModel.closedAdd_growthIntegral` |
-| Section 4 (Partitions, Eqs. (5)–(6), Prop. 4.1 & Lem. 4.2) | `Papers/arxiv-0805.3912/TimePartition.lean` | `TimePartition`, `TimePartition.insertPoint`, `TimePartition.uniform`, `setAumannIntegral_mono_of_zero_mem_ae`, `setAumannIntegral_nonemptyCloseds_mono_of_zero_mem_ae`, `intervalAumannIntegral_mono_of_zero_mem_ae`, `intervalAumannIntegral_mono_of_zero_mem` (Lem. 4.2), `BirthGrowthModel.lowerRiemannAumannSum` (Eq. (5)), `BirthGrowthModel.upperRiemannAumannSum` (Eq. (6), Prop. 4.1) |
-| Section 4 (Geometric Process $\Theta_t$, Props. 4.3–4.6, Cor. 4.7, Eq. (7), Def. 4.8, Thm. 4.9 & Lem. 4.11) | `Papers/arxiv-0805.3912/GeometricProcess.lean` | `BirthGrowthModel.tendsto_hausdorffDist_lower_upper` (Props. 4.3–4.6), `BirthGrowthModel.geometricProcess_eq_iInter_and_closure_iUnion` (Cor. 4.7, Eq. (7)), `BirthGrowthModel.geometricProcess` (Def. 4.8), `BirthGrowthModel.riemannAumannSum_le_of_prefix_range` (Lem. 4.11), `BirthGrowthModel.geometricProcess_mono`, `BirthGrowthModel.geometricProcess_mono_ae`, `BirthGrowthModel.isAdaptedSetProcess_geometricProcess` (Thm. 4.9) |
-| Section 5 (Partition Concatenation & Tail Sums) | `Papers/arxiv-0805.3912/DiscreteEvolution.lean` | `TimePartition.concat`, `BirthGrowthModel.lowerTailRiemannAumannSum`, `BirthGrowthModel.upperTailRiemannAumannSum`, `BirthGrowthModel.hausdorffEDist_lowerTail_upperTail_le`, `BirthGrowthModel.lowerRiemannAumannSum_concat` |
-| Section 5 (Eq. (8) & Discrete Evolution) & Remark 4.10 | `Papers/arxiv-0805.3912/SpecialRegimes.lean` | `BirthGrowthModel.tailNucleationGrowth`, `BirthGrowthModel.geometricProcess_eq_closedAdd_union_tail` (Eq. (8)), `BirthGrowthModel.discreteProcess`, `BirthGrowthModel.discreteProcess_eq_geometricProcess`, `BirthGrowthModel.geometricProcess_eq_B_of_nullGrowth`, `BirthGrowthModel.geometricProcess_eq_initial_closedAdd_of_constNucleation` (Remark 4.10), `exists_nondegenerate_birthGrowthModel` |
+| Section 1 (Hyperspaces, Eq. (1) & Support Functions) | `Papers/arxiv_0805_3912/Hyperspace.lean` | `nonemptyClosedSubsets`, `boundedCloseds`, `convexCloseds`, `boundedConvexCloseds`, `closedAddSet`, `closedAdd`, `exists_closed_add_not_isClosed_real`, `hausdorffNorm`, `supportFun`, `hausdorffDist_eq_sSup_supportFun` (Eq. (1)) |
+| Section 1 (Measurability of Random Sets & Prop. 1.1) | `Papers/arxiv_0805_3912/MeasurableSets.lean` | `IsWeaklyMeasurable`, `IsWeaklyMeasurableCloseds`, `effrosMeasurableSpace`, `isWeaklyMeasurable_iff_forall_infDist` (Prop. 1.1), `exists_castaing_of_isWeaklyMeasurable`, `isWeaklyMeasurable_closure_add`, `isWeaklyMeasurableCloseds_inter`, `isWeaklyMeasurableCloseds_minkowskiSub`, `isWeaklyMeasurableCloseds_compl_interior` |
+| Section 2 (Model Assumptions `(A-0)`–`(A-6)` & Prop. 2.1) & Prop. 3.3 | `Papers/arxiv_0805_3912/Model.lean` | `BirthGrowthModel`, `iccOrderBot`, `IsAdaptedSetProcess`, `previsibleMeasurableSpace_eq_previsibleRectMeasurableSpace` (Prop. 2.1), `IsPredictableReal` (Prop. 3.3) |
+| Section 3 (History $\sigma$-Algebra, Prop. 3.1 & Lem. 3.4) | `Papers/arxiv_0805_3912/SupportIntegral.lean` | `historySigmaAlgebra`, `historySigmaAlgebra_initial`, `BirthGrowthModel.isWeaklyMeasurable_G_trajectory`, `BirthGrowthModel.isWeaklyMeasurable_G_history`, `BirthGrowthModel.isWeaklyMeasurable_G_adapted`, `exists_birthGrowthModel_not_isWeaklyMeasurable_G_history_initial`, `not_forall_isWeaklyMeasurable_G_history`, `measurable_supportFun_of_isWeaklyMeasurable` (Lem. 3.4), `BirthGrowthModel.supportFun_intervalAumannIntegral_G` |
+| Section 3 (Closedness & RaCS Growth Integral, Thm. 3.2) | `Papers/arxiv_0805_3912/GrowthIntegral.lean` | `BirthGrowthModel.growthIntegral`, `BirthGrowthModel.isClosed_intervalAumannIntegral_G`, `BirthGrowthModel.isWeaklyMeasurable_growthIntegral_adapted` (Thm. 3.2), `BirthGrowthModel.closedAdd_growthIntegral` |
+| Section 4 (Partitions, Eqs. (5)–(6), Prop. 4.1 & Lem. 4.2) | `Papers/arxiv_0805_3912/TimePartition.lean` | `TimePartition`, `TimePartition.insertPoint`, `TimePartition.uniform`, `setAumannIntegral_mono_of_zero_mem_ae`, `setAumannIntegral_nonemptyCloseds_mono_of_zero_mem_ae`, `intervalAumannIntegral_mono_of_zero_mem_ae`, `intervalAumannIntegral_mono_of_zero_mem` (Lem. 4.2), `BirthGrowthModel.lowerRiemannAumannSum` (Eq. (5)), `BirthGrowthModel.upperRiemannAumannSum` (Eq. (6), Prop. 4.1) |
+| Section 4 (Geometric Process $\Theta_t$, Props. 4.3–4.6, Cor. 4.7, Eq. (7), Def. 4.8, Thm. 4.9 & Lem. 4.11) | `Papers/arxiv_0805_3912/GeometricProcess.lean` | `BirthGrowthModel.tendsto_hausdorffDist_lower_upper` (Props. 4.3–4.6), `BirthGrowthModel.geometricProcess_eq_iInter_and_closure_iUnion` (Cor. 4.7, Eq. (7)), `BirthGrowthModel.geometricProcess` (Def. 4.8), `BirthGrowthModel.riemannAumannSum_le_of_prefix_range` (Lem. 4.11), `BirthGrowthModel.geometricProcess_mono`, `BirthGrowthModel.geometricProcess_mono_ae`, `BirthGrowthModel.isAdaptedSetProcess_geometricProcess` (Thm. 4.9) |
+| Section 5 (Partition Concatenation & Tail Sums) | `Papers/arxiv_0805_3912/DiscreteEvolution.lean` | `TimePartition.concat`, `BirthGrowthModel.lowerTailRiemannAumannSum`, `BirthGrowthModel.upperTailRiemannAumannSum`, `BirthGrowthModel.hausdorffEDist_lowerTail_upperTail_le`, `BirthGrowthModel.lowerRiemannAumannSum_concat` |
+| Section 5 (Eq. (8) & Discrete Evolution) & Remark 4.10 | `Papers/arxiv_0805_3912/SpecialRegimes.lean` | `BirthGrowthModel.tailNucleationGrowth`, `BirthGrowthModel.geometricProcess_eq_closedAdd_union_tail` (Eq. (8)), `BirthGrowthModel.discreteProcess`, `BirthGrowthModel.discreteProcess_eq_geometricProcess`, `BirthGrowthModel.geometricProcess_eq_B_of_nullGrowth`, `BirthGrowthModel.geometricProcess_eq_initial_closedAdd_of_constNucleation` (Remark 4.10), `exists_nondegenerate_birthGrowthModel` |
 
 ## Formalization Notes
 
@@ -46,7 +46,7 @@ empty set as a value, while grouping Minkowski subtraction $X_1 \ominus X_2$ and
 of the interior $(\mathrm{Int}\,X)^c$ alongside operations valued in nonempty closed sets.
 Both $X_1 \ominus X_2$ and $(\mathrm{Int}\,X)^c$ can also be empty on nonempty closed inputs
 (for example, $\{0\} \ominus [0, 1] = \emptyset$ and $(\mathrm{Int}\,\mathbb{R})^c = \emptyset$).
-In `Papers/arxiv-0805.3912/MeasurableSets.lean`, the closure theorems
+In `Papers/arxiv_0805_3912/MeasurableSets.lean`, the closure theorems
 `isWeaklyMeasurableCloseds_minkowskiSub`, `isWeaklyMeasurableCloseds_compl_interior`, and
 `isWeaklyMeasurableCloseds_inter` therefore target `Closeds E` (allowing $\emptyset$), while
 the nonemptiness-preserving operations (`isWeaklyMeasurable_closure_add`,
@@ -61,7 +61,7 @@ $\sigma$-algebra $\mathcal{P}'$ generated by predictable rectangles $A \times \{
 ($A \in \mathfrak{F}_{t_0}$) and $A \times (s, t]$ ($A \in \mathfrak{F}_s$). Four hypotheses
 that are either used implicitly in the paper's proof or needed at degenerate endpoints are
 stated explicitly in `previsibleMeasurableSpace_eq_previsibleRectMeasurableSpace`
-(`Papers/arxiv-0805.3912/Model.lean`):
+(`Papers/arxiv_0805_3912/Model.lean`):
 
 1. **Adaptedness (`IsAdaptedSetProcess ℱ X`)**: The informal definition of $\mathcal{P}$
    (`main.tex:502-506`) omits adaptedness from the bullet text, though the proof explicitly
@@ -126,7 +126,7 @@ Two boundary/notational points arise in this bullet:
    Thus $G(\cdot, 0)$ is neither $\widetilde{\mathfrak{F}}_{0^-}$-weakly measurable nor
    $\mathbb{P}$-a.e. equal to any $\widetilde{\mathfrak{F}}_{0^-}$-weakly measurable random set.
 
-**Formalization and downstream impact (`Papers/arxiv-0805.3912/SupportIntegral.lean`)**:
+**Formalization and downstream impact (`Papers/arxiv_0805_3912/SupportIntegral.lean`)**:
 For all $t \in (t_0, T]$, `BirthGrowthModel.isWeaklyMeasurable_G_history` proves
 $\widetilde{\mathfrak{F}}_{t^-}$-weak measurability; for all $t \in [t_0, T]$ (including $t = t_0$),
 `BirthGrowthModel.isWeaklyMeasurable_G_adapted` proves $\mathfrak{F}_t$-weak measurability; and
@@ -153,7 +153,7 @@ $11 \in S_{\Pi^s}(1)$ (via $10 \in B_1 \setminus \mathrm{int}(B_0)$ plus $\int_0
 whereas $S_{\Pi^t}(2) \subseteq (-\infty, 21/2]$ (since on $[1/2, 1]$ the nucleation $10$ grows
 only over $[1/2, 2]$ by $\int_{1/2}^1 1\,d\tau = 1/2$).
 
-**Formalization and downstream impact (`Papers/arxiv-0805.3912/GeometricProcess.lean`)**:
+**Formalization and downstream impact (`Papers/arxiv_0805_3912/GeometricProcess.lean`)**:
 `BirthGrowthModel.riemannAumannSum_le_of_prefix_range` formalizes Lemma 4.11 under the exact
 prefix condition `Set.range partS.pts = Set.range partT.pts ∩ Icc t₀ s`, and
 `BirthGrowthModel.riemannAumannSum_le_of_extendRight` supplies the right-extension constructor
