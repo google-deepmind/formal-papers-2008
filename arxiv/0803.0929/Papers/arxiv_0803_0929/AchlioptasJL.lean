@@ -39,9 +39,10 @@ uniform on `{-1/√k, +1/√k}` (`rademacherJLMeasure k E`). For any unit vector
 - **Lower MGF bound** (`integral_exp_neg_mul_sq_rademacherRow_le`): via `exp(-u) ≤ 1 - u + u²/2`
   and `E[⟨r, v⟩²] = c²`, `E[⟨r, v⟩⁴] ≤ 3 c⁴`,
   `E[exp(-t ⟨r, v⟩²)] ≤ exp(-t c² + (3/2) t² c⁴)` for `t ≥ 0`.
-- **Per-vector two-sided tail bound** (`rademacherJL_tail_bound`): for `0 < ε ≤ 3/4` and `k ≥ 1`,
-  `P(‖Q v‖² < (1 - ε) ‖v‖² ∨ (1 + ε) ‖v‖² < ‖Q v‖²) ≤ 2 exp(-k ε² / 8)`.
-- **Lemma 7** (`lemma7`): for `n ≥ 2` vectors `v : V → E → ℝ`, `0 < ε ≤ 3/4`, and
+- **Per-vector two-sided tail bound** (`rademacherJL_tail_bound`): for `0 < ε ≤ 1` and `k ≥ 1`,
+  `P(‖Q v‖² < (1 - ε) ‖v‖² ∨ (1 + ε) ‖v‖² < ‖Q v‖²) ≤ 2 exp(-k ε² / 8)` (and
+  `rademacherJL_tail_bound_sharp` with exponent `-3 k ε² / 20`).
+- **Lemma 7** (`lemma7`): for `n ≥ 2` vectors `v : V → E → ℝ`, `0 < ε ≤ 1`, and
   `k ≥ 24 log n / ε²`, all pairwise squared distances are preserved within `1 ± ε` with
   probability at least `1 - 1/n`.
 
@@ -146,15 +147,21 @@ private lemma exp_neg_le_one_sub_add_half_sq {u : ℝ} (hu : 0 ≤ u) :
     sub_self] at h0
   linarith
 
-private lemma log_one_add_sub_le_neg_quad {ε : ℝ} (hε : 0 ≤ ε) :
-    Real.log (1 + ε) - ε ≤ -(ε ^ 2 / 2 - ε ^ 3 / 3) := by
-  let f : ℝ → ℝ := fun x ↦ -(x ^ 2 / 2 - x ^ 3 / 3) + x - Real.log (1 + x)
-  have hderiv : ∀ x, 0 ≤ x → HasDerivAt f (x ^ 3 / (1 + x)) x := by
+private lemma log_two_lt_seven_tenths : Real.log 2 < 7 / 10 := by
+  rw [Real.log_lt_iff_lt_exp (by norm_num)]
+  have hsum := Real.sum_le_exp_of_nonneg (show (0 : ℝ) ≤ 7 / 10 by norm_num) 4
+  simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add,
+    Nat.factorial, Nat.cast_one, pow_zero, pow_one, div_one] at hsum
+  linarith
+
+private lemma log_one_add_sub_le_neg_three_tenths {ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1) :
+    Real.log (1 + ε) - ε ≤ -(3 / 10 * ε ^ 2) := by
+  let f : ℝ → ℝ := fun x ↦ x - Real.log (1 + x) - 3 / 10 * x ^ 2
+  have hderiv : ∀ x, 0 ≤ x → HasDerivAt f (x * (2 - 3 * x) / (5 * (1 + x))) x := by
     intro x hx
     have h1x : 1 + x ≠ 0 := by linarith
-    have hpoly : HasDerivAt (fun y : ℝ ↦ -(y ^ 2 / 2 - y ^ 3 / 3) + y) (-x + x ^ 2 + 1) x := by
-      have hp := ((((hasDerivAt_pow 2 x).div_const 2).sub
-        ((hasDerivAt_pow 3 x).div_const 3)).neg).add (hasDerivAt_id' x)
+    have h1 : HasDerivAt (fun y : ℝ ↦ y - 3 / 10 * y ^ 2) (1 - 3 / 5 * x) x := by
+      have hp := (hasDerivAt_id' x).sub ((hasDerivAt_pow 2 x).const_mul (3 / 10))
       convert hp using 1
       ring
     have hlog : HasDerivAt (fun y : ℝ ↦ Real.log (1 + y)) ((1 + x)⁻¹) x := by
@@ -162,23 +169,47 @@ private lemma log_one_add_sub_le_neg_quad {ε : ℝ} (hε : 0 ≤ ε) :
       convert hl using 1
       rw [zero_add, one_div]
       rfl
-    convert hpoly.sub hlog using 1
-    field_simp
-    ring
-  have hmono : MonotoneOn f (Set.Ici 0) :=
-    monotoneOn_of_deriv_nonneg (convex_Ici 0)
-      (fun x hx ↦ (hderiv x hx).continuousAt.continuousWithinAt)
-      (fun x hx ↦
-        (hderiv x (le_of_lt (by simpa [interior_Ici] using hx))).differentiableAt
-          |>.differentiableWithinAt)
-      (fun x hx ↦ by
-        have hx0 : 0 ≤ x := le_of_lt (by simpa [interior_Ici] using hx)
-        rw [(hderiv x hx0).deriv]
-        positivity)
-  have h0 := hmono (le_rfl : (0 : ℝ) ∈ Set.Ici 0) hε hε
-  simp only [f, zero_pow two_ne_zero, zero_pow (by norm_num : 3 ≠ 0), zero_div, sub_self, neg_zero,
-    add_zero, Real.log_one] at h0
-  linarith
+    have hsub := h1.sub hlog
+    convert hsub using 1
+    · ext y; dsimp only [f, Pi.sub_apply]; ring
+    · field_simp; ring
+  have h0_le : 0 ≤ f 0 := by simp [f]
+  have h1_nonneg : 0 ≤ f 1 := by
+    have hlog2 := log_two_lt_seven_tenths
+    simp only [f, one_pow, mul_one]
+    linarith
+  rcases le_total ε (2 / 3) with hle | hge
+  · have hmono : MonotoneOn f (Set.Icc 0 (2 / 3)) :=
+      monotoneOn_of_deriv_nonneg (convex_Icc 0 (2 / 3))
+        (fun x hx ↦ (hderiv x hx.1).continuousAt.continuousWithinAt)
+        (fun x hx ↦ by
+          have hmem : x ∈ Set.Ioo (0 : ℝ) (2 / 3) := by simpa [interior_Icc] using hx
+          exact (hderiv x hmem.1.le).differentiableAt.differentiableWithinAt)
+        (fun x hx ↦ by
+          have hmem : x ∈ Set.Ioo (0 : ℝ) (2 / 3) := by simpa [interior_Icc] using hx
+          rw [(hderiv x hmem.1.le).deriv]
+          have hnum : 0 ≤ x * (2 - 3 * x) := mul_nonneg hmem.1.le (by linarith [hmem.2])
+          have hden : 0 ≤ 5 * (1 + x) := by linarith [hmem.1]
+          exact div_nonneg hnum hden)
+    have hres := hmono ⟨le_rfl, by norm_num⟩ ⟨hε0, hle⟩ hε0
+    dsimp only [f] at hres h0_le
+    linarith
+  · have hanti : AntitoneOn f (Set.Icc (2 / 3) 1) :=
+      antitoneOn_of_deriv_nonpos (convex_Icc (2 / 3) 1)
+        (fun x hx ↦ (hderiv x (by linarith [hx.1])).continuousAt.continuousWithinAt)
+        (fun x hx ↦ by
+          have hmem : x ∈ Set.Ioo (2 / 3 : ℝ) 1 := by simpa [interior_Icc] using hx
+          exact (hderiv x (by linarith [hmem.1])).differentiableAt.differentiableWithinAt)
+        (fun x hx ↦ by
+          have hmem : x ∈ Set.Ioo (2 / 3 : ℝ) 1 := by simpa [interior_Icc] using hx
+          rw [(hderiv x (by linarith [hmem.1])).deriv]
+          have hnum : x * (2 - 3 * x) ≤ 0 :=
+            mul_nonpos_of_nonneg_of_nonpos (by linarith [hmem.1]) (by linarith [hmem.1])
+          have hden : 0 ≤ 5 * (1 + x) := by linarith [hmem.1]
+          exact div_nonpos_of_nonpos_of_nonneg hnum hden)
+    have hres := hanti ⟨hge, hε1⟩ ⟨by norm_num, le_rfl⟩ hε1
+    dsimp only [f] at hres h1_nonneg
+    linarith
 
 /-! ### 2. The random `±1/√k` matrix measure -/
 
@@ -605,9 +636,9 @@ private lemma integral_exp_neg_mul_sq_rademacherRow_le {E : Type*} [Fintype E] {
 /-! ### 5. Single-vector two-sided tail bound and Lemma 7 -/
 
 private lemma rademacherJL_upper_tail {k : ℕ} (hk : 1 ≤ k) {E : Type*} [Fintype E]
-    (v : E → ℝ) (hv : ∑ e, v e ^ 2 = 1) {ε : ℝ} (hε0 : 0 < ε) :
+    (v : E → ℝ) (hv : ∑ e, v e ^ 2 = 1) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) :
     (rademacherJLMeasure k E).real {Q | 1 + ε < (Matrix.of Q *ᵥ v) ⬝ᵥ (Matrix.of Q *ᵥ v)} ≤
-      Real.exp (-(k : ℝ) * (ε ^ 2 / 2 - ε ^ 3 / 3) / 2) := by
+      Real.exp (-(k : ℝ) * (3 / 10 * ε ^ 2) / 2) := by
   let μ := rademacherJLMeasure k E
   let c : ℝ := 1 / Real.sqrt k
   have hk_pos : (0 : ℝ) < k := by exact_mod_cast hk
@@ -687,7 +718,7 @@ private lemma rademacherJL_upper_tail {k : ℕ} (hk : 1 ≤ k) {E : Type*} [Fint
       (k / 2) * (Real.log (1 + ε) - ε) := by
     simp only [h]; field_simp; ring
   rw [hlin]
-  have hlog := log_one_add_sub_le_neg_quad hε0.le
+  have hlog := log_one_add_sub_le_neg_three_tenths hε0.le hε1
   nlinarith
 
 private lemma rademacherJL_lower_tail {k : ℕ} (hk : 1 ≤ k) {E : Type*} [Fintype E]
@@ -770,15 +801,15 @@ private lemma rademacherJL_lower_tail {k : ℕ} (hk : 1 ≤ k) {E : Type*} [Fint
     ring
   linarith
 
-/-- **Single-vector two-sided tail bound for random `±1/√k` projections.** For `k ≥ 1`,
-`0 < ε ≤ 3/4`, and any vector `v : E → ℝ`, the probability under `rademacherJLMeasure k E` that
-`‖Q v‖²` lies outside `[(1 - ε) ‖v‖², (1 + ε) ‖v‖²]` is at most `2 exp(-k ε² / 8)`. -/
-theorem rademacherJL_tail_bound {k : ℕ} (hk : 1 ≤ k) {E : Type*} [Fintype E]
-    (v : E → ℝ) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 3 / 4) :
+/-- **Sharp single-vector two-sided tail bound for random `±1/√k` projections.** For `k ≥ 1`,
+`0 < ε ≤ 1`, and any vector `v : E → ℝ`, the probability under `rademacherJLMeasure k E` that
+`‖Q v‖²` lies outside `[(1 - ε) ‖v‖², (1 + ε) ‖v‖²]` is at most `2 exp(-3 k ε² / 20)`. -/
+theorem rademacherJL_tail_bound_sharp {k : ℕ} (hk : 1 ≤ k) {E : Type*} [Fintype E]
+    (v : E → ℝ) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) :
     (rademacherJLMeasure k E).real
         {Q | (Matrix.of Q *ᵥ v) ⬝ᵥ (Matrix.of Q *ᵥ v) < (1 - ε) * (v ⬝ᵥ v) ∨
           (1 + ε) * (v ⬝ᵥ v) < (Matrix.of Q *ᵥ v) ⬝ᵥ (Matrix.of Q *ᵥ v)} ≤
-      2 * Real.exp (-(k : ℝ) * ε ^ 2 / 8) := by
+      2 * Real.exp (-(k : ℝ) * ε ^ 2 * 3 / 20) := by
   have hvv_nn : 0 ≤ v ⬝ᵥ v := Finset.sum_nonneg fun _ _ ↦ mul_self_nonneg _
   rcases hvv_nn.eq_or_lt with h0 | hpos
   · have hv0 : v = 0 := by
@@ -830,18 +861,31 @@ theorem rademacherJL_tail_bound {k : ℕ} (hk : 1 ≤ k) {E : Type*} [Fintype E]
   rw [hset]
   refine (measureReal_union_le _ _).trans ?_
   have hlo := rademacherJL_lower_tail hk u hu hε0
-  have hhi := rademacherJL_upper_tail hk u hu hε0
-  have hlo' : Real.exp (-(k : ℝ) * ε ^ 2 / 6) ≤ Real.exp (-(k : ℝ) * ε ^ 2 / 8) := by
+  have hhi := rademacherJL_upper_tail hk u hu hε0 hε1
+  have hlo' : Real.exp (-(k : ℝ) * ε ^ 2 / 6) ≤ Real.exp (-(k : ℝ) * ε ^ 2 * 3 / 20) := by
     refine Real.exp_le_exp.mpr ?_
     have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
     nlinarith [sq_nonneg ε]
-  have hhi' : Real.exp (-(k : ℝ) * (ε ^ 2 / 2 - ε ^ 3 / 3) / 2) ≤
-      Real.exp (-(k : ℝ) * ε ^ 2 / 8) := by
+  have hhi' : Real.exp (-(k : ℝ) * (3 / 10 * ε ^ 2) / 2) ≤
+      Real.exp (-(k : ℝ) * ε ^ 2 * 3 / 20) := by
     refine Real.exp_le_exp.mpr ?_
-    have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-    have hε2 : 0 ≤ ε ^ 2 := sq_nonneg ε
-    have hcmp : ε ^ 2 / 8 ≤ (ε ^ 2 / 2 - ε ^ 3 / 3) / 2 := by nlinarith
-    nlinarith
+    linarith
+  linarith
+
+/-- **Single-vector two-sided tail bound for random `±1/√k` projections.** For `k ≥ 1`,
+`0 < ε ≤ 1`, and any vector `v : E → ℝ`, the probability under `rademacherJLMeasure k E` that
+`‖Q v‖²` lies outside `[(1 - ε) ‖v‖², (1 + ε) ‖v‖²]` is at most `2 exp(-k ε² / 8)`. -/
+theorem rademacherJL_tail_bound {k : ℕ} (hk : 1 ≤ k) {E : Type*} [Fintype E]
+    (v : E → ℝ) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) :
+    (rademacherJLMeasure k E).real
+        {Q | (Matrix.of Q *ᵥ v) ⬝ᵥ (Matrix.of Q *ᵥ v) < (1 - ε) * (v ⬝ᵥ v) ∨
+          (1 + ε) * (v ⬝ᵥ v) < (Matrix.of Q *ᵥ v) ⬝ᵥ (Matrix.of Q *ᵥ v)} ≤
+      2 * Real.exp (-(k : ℝ) * ε ^ 2 / 8) := by
+  refine (rademacherJL_tail_bound_sharp hk v hε0 hε1).trans ?_
+  have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  have hle : Real.exp (-(k : ℝ) * ε ^ 2 * 3 / 20) ≤ Real.exp (-(k : ℝ) * ε ^ 2 / 8) := by
+    refine Real.exp_le_exp.mpr ?_
+    nlinarith [sq_nonneg ε]
   linarith
 
 private lemma card_lt_pairs (m : ℕ) :
@@ -888,11 +932,11 @@ private lemma card_lt_pairs (m : ℕ) :
   linarith
 
 /-- **Lemma 7** (`main.tex:516–522`, Achlioptas's Johnson–Lindenstrauss Lemma).
-Given `n ≥ 2` fixed vectors `v : V → E → ℝ`, `0 < ε ≤ 3/4`, and `k ≥ 24 log n / ε²`, a random
+Given `n ≥ 2` fixed vectors `v : V → E → ℝ`, `0 < ε ≤ 1`, and `k ≥ 24 log n / ε²`, a random
 `k × |E|` matrix `Q` with i.i.d. uniform `±1/√k` entries preserves all pairwise squared Euclidean
 distances within `1 ± ε` with probability at least `1 - 1/n`. -/
 theorem lemma7 {V E : Type*} [Fintype V] [Fintype E] (hn : 2 ≤ Fintype.card V)
-    (v : V → E → ℝ) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 3 / 4) {k : ℕ}
+    (v : V → E → ℝ) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) {k : ℕ}
     (hk : 24 * Real.log (Fintype.card V) / ε ^ 2 ≤ k) :
     1 - 1 / (Fintype.card V : ℝ) ≤
       (rademacherJLMeasure k E).real {Q | ∀ u w : V,
@@ -1016,5 +1060,258 @@ theorem lemma7 {V E : Type*} [Fintype V] [Fintype E] (hn : 2 ≤ Fintype.card V)
           nlinarith
   rw [measureReal_compl hmeas_good, probReal_univ] at hbad
   linarith
+
+/-- **Sharp Lemma 7** (`24 log n / ε²` dimensions yield `19 / 20 * ε` distortion).
+Used by Theorem 2 to obtain `(1 ± ε)` resistance estimates with the exact constant `24`. -/
+theorem lemma7_sharp {V E : Type*} [Fintype V] [Fintype E] (hn : 2 ≤ Fintype.card V)
+    (v : V → E → ℝ) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) {k : ℕ}
+    (hk : 24 * Real.log (Fintype.card V) / ε ^ 2 ≤ k) :
+    1 - 1 / (Fintype.card V : ℝ) ≤
+      (rademacherJLMeasure k E).real {Q | ∀ u w : V,
+        (1 - 19 / 20 * ε) * ((v u - v w) ⬝ᵥ (v u - v w)) ≤
+            (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+              (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ∧
+          (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+              (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ≤
+            (1 + 19 / 20 * ε) * ((v u - v w) ⬝ᵥ (v u - v w))} := by
+  have hε'_0 : 0 < 19 / 20 * ε := by positivity
+  have hε'_1 : 19 / 20 * ε ≤ 1 := by linarith
+  have hk_20 : 20 * Real.log (Fintype.card V) / (19 / 20 * ε) ^ 2 ≤ k := by
+    have hlog : 0 ≤ Real.log (Fintype.card V) :=
+      Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ Fintype.card V))
+    have hε2 : 0 < ε ^ 2 := sq_pos_of_pos hε0
+    have hcmp : 20 * Real.log (Fintype.card V) / (19 / 20 * ε) ^ 2 ≤
+        24 * Real.log (Fintype.card V) / ε ^ 2 := by
+      rw [div_le_div_iff₀ (by positivity) hε2]
+      have hconst : (20 : ℝ) * ε ^ 2 ≤ 24 * (19 / 20 * ε) ^ 2 := by nlinarith [sq_nonneg ε]
+      nlinarith
+    exact hcmp.trans hk
+  classical
+  set n : ℝ := (Fintype.card V : ℝ) with hn_def
+  have hn2 : (2 : ℝ) ≤ n := by rw [hn_def]; exact_mod_cast hn
+  have hlog : 0 < Real.log n := Real.log_pos (by linarith)
+  have hk_pos : 1 ≤ k := by
+    have h0 : 0 < 24 * Real.log n / ε ^ 2 := by positivity
+    have h0k : (0 : ℝ) < k := h0.trans_le hk
+    exact_mod_cast h0k
+  let eV : Fin (Fintype.card V) ≃ V := (Fintype.equivFin V).symm
+  let pairs : Finset (Fin (Fintype.card V) × Fin (Fintype.card V)) :=
+    Finset.univ.filter fun p ↦ p.fst < p.snd
+  have hcard_pairs : 2 * (pairs.card : ℝ) = n * (n - 1) := by
+    have hreal : (2 * pairs.card + Fintype.card V : ℝ) = n * n := by
+      have hnat := card_lt_pairs (Fintype.card V)
+      have hcast : ((2 * pairs.card + Fintype.card V : ℕ) : ℝ) =
+          ((Fintype.card V * Fintype.card V : ℕ) : ℝ) := by exact_mod_cast hnat
+      simpa [hn_def] using hcast
+    linarith
+  let ε' : ℝ := 19 / 20 * ε
+  let good : Set (Fin k → E → ℝ) := {Q | ∀ u w : V,
+    (1 - ε') * ((v u - v w) ⬝ᵥ (v u - v w)) ≤
+        (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+          (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ∧
+      (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+          (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ≤
+        (1 + ε') * ((v u - v w) ⬝ᵥ (v u - v w))}
+  let badPair (p : Fin (Fintype.card V) × Fin (Fintype.card V)) : Set (Fin k → E → ℝ) :=
+    {Q | (Matrix.of Q *ᵥ (v (eV p.fst) - v (eV p.snd))) ⬝ᵥ
+          (Matrix.of Q *ᵥ (v (eV p.fst) - v (eV p.snd))) <
+        (1 - ε') * ((v (eV p.fst) - v (eV p.snd)) ⬝ᵥ (v (eV p.fst) - v (eV p.snd))) ∨
+      (1 + ε') * ((v (eV p.fst) - v (eV p.snd)) ⬝ᵥ (v (eV p.fst) - v (eV p.snd))) <
+        (Matrix.of Q *ᵥ (v (eV p.fst) - v (eV p.snd))) ⬝ᵥ
+          (Matrix.of Q *ᵥ (v (eV p.fst) - v (eV p.snd)))}
+  have hmeas_good : MeasurableSet good := by
+    have hpair_meas : ∀ u w : V, MeasurableSet {Q : Fin k → E → ℝ |
+        (1 - ε') * ((v u - v w) ⬝ᵥ (v u - v w)) ≤
+            (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+              (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ∧
+          (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+              (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ≤
+            (1 + ε') * ((v u - v w) ⬝ᵥ (v u - v w))} := fun u w ↦ by
+      have hc : Continuous (fun Q : Fin k → E → ℝ ↦
+          (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+            (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w)) := by
+        unfold dotProduct mulVec; simp only [Matrix.of_apply]; fun_prop
+      exact (isClosed_le continuous_const hc).measurableSet.inter
+        (isClosed_le hc continuous_const).measurableSet
+    have heq : good = ⋂ u : V, ⋂ w : V, {Q : Fin k → E → ℝ |
+        (1 - ε') * ((v u - v w) ⬝ᵥ (v u - v w)) ≤
+            (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+              (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ∧
+          (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+              (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ≤
+            (1 + ε') * ((v u - v w) ⬝ᵥ (v u - v w))} := by
+      ext Q; simp [good]
+    rw [heq]
+    exact MeasurableSet.iInter fun u ↦ MeasurableSet.iInter fun w ↦ hpair_meas u w
+  have hcompl_sub : goodᶜ ⊆ ⋃ p ∈ pairs, badPair p := by
+    intro Q hQ
+    simp only [good, Set.mem_compl_iff, Set.mem_ofPred_eq, not_forall, not_and_or, not_le] at hQ
+    obtain ⟨u, w, huw⟩ := hQ
+    set i := eV.symm u
+    set j := eV.symm w
+    have huv : u ≠ w := by
+      rintro rfl
+      simp at huw
+    have hij : i ≠ j := fun h ↦ huv (by simpa [i, j] using congrArg eV h)
+    have hsymm : ∀ a b : V,
+        ((v a - v b) ⬝ᵥ (v a - v b) = (v b - v a) ⬝ᵥ (v b - v a)) ∧
+        ((Matrix.of Q *ᵥ (v a - v b)) ⬝ᵥ (Matrix.of Q *ᵥ (v a - v b)) =
+          (Matrix.of Q *ᵥ (v b - v a)) ⬝ᵥ (Matrix.of Q *ᵥ (v b - v a))) := fun a b ↦ by
+      have h1 : v a - v b = -(v b - v a) := (neg_sub _ _).symm
+      rw [h1, mulVec_neg, neg_dotProduct, dotProduct_neg, neg_neg, neg_dotProduct, dotProduct_neg,
+        neg_neg]
+      exact ⟨rfl, rfl⟩
+    rw [← mulVec_sub] at huw
+    rcases lt_or_gt_of_ne hij with hlt | hgt
+    · refine Set.mem_biUnion (x := (i, j))
+        (Finset.mem_filter.mpr ⟨Finset.mem_univ (i, j), hlt⟩) ?_
+      simpa [badPair, i, j] using huw
+    · refine Set.mem_biUnion (x := (j, i))
+        (Finset.mem_filter.mpr ⟨Finset.mem_univ (j, i), hgt⟩) ?_
+      have hs := hsymm u w
+      simpa [badPair, i, j, hs.left, hs.right] using huw
+  have hbad : (rademacherJLMeasure k E).real goodᶜ ≤ 1 / n := by
+    refine (measureReal_mono hcompl_sub (measure_ne_top _ _)).trans ?_
+    refine (measureReal_biUnion_finset_le pairs badPair).trans ?_
+    have htail_each : ∀ p ∈ pairs,
+        (rademacherJLMeasure k E).real (badPair p) ≤
+          2 * Real.exp (-(k : ℝ) * ε' ^ 2 * 3 / 20) :=
+      fun p _ ↦ rademacherJL_tail_bound_sharp hk_pos (v (eV p.fst) - v (eV p.snd)) hε'_0 hε'_1
+    have hexp : Real.exp (-(k : ℝ) * ε' ^ 2 * 3 / 20) ≤ (n ^ 3)⁻¹ := by
+      have h3 : 3 * Real.log n ≤ (k : ℝ) * ε' ^ 2 * 3 / 20 := by
+        rw [div_le_iff₀ (by positivity)] at hk_20
+        simp only [ε']
+        linarith
+      have hlog3 : Real.exp (-(3 * Real.log n)) = (n ^ 3)⁻¹ := by
+        rw [Real.exp_neg, show 3 * Real.log n = Real.log (n ^ 3) by rw [Real.log_pow]; norm_num,
+          Real.exp_log (by positivity)]
+      rw [← hlog3]
+      exact Real.exp_le_exp.mpr (by linarith)
+    calc ∑ p ∈ pairs, (rademacherJLMeasure k E).real (badPair p)
+        ≤ ∑ _p ∈ pairs, (2 * Real.exp (-(k : ℝ) * ε' ^ 2 * 3 / 20)) :=
+          Finset.sum_le_sum htail_each
+      _ = (2 * (pairs.card : ℝ)) * Real.exp (-(k : ℝ) * ε' ^ 2 * 3 / 20) := by
+          rw [Finset.sum_const, nsmul_eq_mul]; ring
+      _ = n * (n - 1) * Real.exp (-(k : ℝ) * ε' ^ 2 * 3 / 20) := by rw [hcard_pairs]
+      _ ≤ n * (n - 1) * (n ^ 3)⁻¹ := by
+          have hn1 : 0 ≤ n - 1 := by linarith
+          gcongr
+      _ = (n - 1) / n ^ 2 := by field_simp
+      _ ≤ 1 / n := by
+          rw [div_le_div_iff₀ (by positivity) (by positivity)]
+          nlinarith
+  rw [measureReal_compl hmeas_good, probReal_univ] at hbad
+  linarith
+
+/-- **Counterexample to Lemma 7 (`main.tex:516–522`) for large `ε > 1`.**
+With `v : (Fin 25 → Bool) → Fin 25 → ℝ` having `±1/5` entries (`n = 2^25`), `ε = 22`, and `k = 1`,
+the dimension bound `k ≥ 24 log n / ε²` holds, yet every `1 × 25` `±1` matrix stretches at least
+one difference vector `v u - v w` (`‖v u - v w‖² = 4`) to `100 > (1 + 22) * 4 = 92`, so the
+good event has measure `0 < 1 - 1 / n`. -/
+theorem lemma7_large_eps_counterexample :
+    let V := Fin 25 → Bool
+    let E := Fin 25
+    let v : V → E → ℝ := fun u i ↦ if u i then (1 / 5 : ℝ) else -(1 / 5 : ℝ)
+    let ε : ℝ := 22
+    let k : ℕ := 1
+    2 ≤ Fintype.card V ∧
+      24 * Real.log (Fintype.card V) / ε ^ 2 ≤ k ∧
+      (rademacherJLMeasure k E).real {Q | ∀ u w : V,
+        (1 - ε) * ((v u - v w) ⬝ᵥ (v u - v w)) ≤
+            (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+              (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ∧
+          (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+              (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ≤
+            (1 + ε) * ((v u - v w) ⬝ᵥ (v u - v w))} <
+        1 - 1 / (Fintype.card V : ℝ) := by
+  intro V E v ε k
+  have hcard : Fintype.card V = 2 ^ 25 := by simp [V]
+  refine ⟨by rw [hcard]; norm_num, ?_, ?_⟩
+  · rw [hcard]
+    have hlog2 := log_two_lt_seven_tenths
+    have hpow : Real.log ((2 ^ 25 : ℕ) : ℝ) = 25 * Real.log 2 := by
+      rw [Nat.cast_pow, Nat.cast_ofNat, Real.log_pow]
+      norm_num
+    rw [hpow]
+    simp only [ε, k]
+    norm_num at *
+    linarith
+  · have hsupp : (rademacherJLMeasure k E).real
+        {Q : Fin k → E → ℝ | ∀ j : E, Q 0 j = 1 ∨ Q 0 j = -1}ᶜ = 0 := by
+      let S : Set (Fin k → E → ℝ) :=
+        Set.pi Set.univ fun _ : Fin k ↦ Set.pi Set.univ fun _ : E ↦ ({1, -1} : Set ℝ)
+      have hS_eq : {Q : Fin k → E → ℝ | ∀ j : E, Q 0 j = 1 ∨ Q 0 j = -1} = S := by
+        ext Q
+        simp [S, k, Fin.forall_fin_one]
+      rw [hS_eq, measureReal_eq_zero_iff]
+      have hrow : rademacherRowMeasure (1 / Real.sqrt k) E
+          (Set.pi Set.univ fun _ : E ↦ ({1, -1} : Set ℝ)) = 1 := by
+        rw [rademacherRowMeasure, Measure.pi_pi]
+        have h1 : (1 / Real.sqrt k : ℝ) = 1 := by simp [k]
+        rw [h1]
+        have hsym : symTwoPointMeasure 1 ({1, -1} : Set ℝ) = 1 := by
+          have hcompl : symTwoPointMeasure 1 ({1, -1} : Set ℝ)ᶜ = 0 := by
+            simp [symTwoPointMeasure]
+          have hprob : symTwoPointMeasure 1 ({1, -1} : Set ℝ) +
+              symTwoPointMeasure 1 ({1, -1} : Set ℝ)ᶜ = 1 := by
+            rw [← measure_union disjoint_compl_right (by simp), Set.union_compl_self, measure_univ]
+          rw [hcompl, add_zero] at hprob
+          exact hprob
+        simp [hsym]
+      have hjl : rademacherJLMeasure k E S = 1 := by
+        rw [rademacherJLMeasure, Measure.pi_pi]
+        simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin, k, pow_one]
+        exact hrow
+      have hS_meas : MeasurableSet S :=
+        MeasurableSet.univ_pi fun _ ↦ MeasurableSet.univ_pi fun _ ↦
+          (measurableSet_singleton 1).union (measurableSet_singleton (-1))
+      rw [measure_compl hS_meas (measure_ne_top _ _), hjl, measure_univ, tsub_self]
+    have hdisj : {Q : Fin k → E → ℝ | ∀ u w : V,
+        (1 - ε) * ((v u - v w) ⬝ᵥ (v u - v w)) ≤
+            (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+              (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ∧
+          (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+              (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ≤
+            (1 + ε) * ((v u - v w) ⬝ᵥ (v u - v w))} ⊆
+        {Q : Fin k → E → ℝ | ∀ j : E, Q 0 j = 1 ∨ Q 0 j = -1}ᶜ := by
+      intro Q hQ hmem
+      let u : V := fun j ↦ decide (Q 0 j = 1)
+      let w : V := fun j ↦ !u j
+      have hbound := (hQ u w).2
+      have hvw : ∀ j : E, v u j - v w j = (2 / 5 : ℝ) * Q 0 j := fun j ↦ by
+        rcases hmem j with hj | hj
+        · simp [v, u, w, hj]; ring
+        · have hne : (-1 : ℝ) ≠ 1 := by norm_num
+          simp [v, u, w, hj, hne]; ring
+      have hnorm : (v u - v w) ⬝ᵥ (v u - v w) = 4 := by
+        simp only [dotProduct, Pi.sub_apply, hvw]
+        have hterm : ∀ j : E, ((2 / 5 : ℝ) * Q 0 j) * ((2 / 5 : ℝ) * Q 0 j) = 4 / 25 := fun j ↦ by
+          rcases hmem j with hj | hj <;> simp [hj] <;> norm_num
+        simp [hterm, E]
+        norm_num
+      have hproj : (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+          (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) = 100 := by
+        rw [← mulVec_sub]
+        have h0 : (Matrix.of Q *ᵥ (v u - v w)) 0 = 10 := by
+          simp only [mulVec, dotProduct, Matrix.of_apply, Pi.sub_apply, hvw]
+          have hterm : ∀ j : E, Q 0 j * ((2 / 5 : ℝ) * Q 0 j) = 2 / 5 := fun j ↦ by
+            rcases hmem j with hj | hj <;> simp [hj]
+          simp [hterm, E]
+          norm_num
+        simp [dotProduct, k, h0]
+        norm_num
+      rw [hnorm, hproj] at hbound
+      simp only [ε] at hbound
+      norm_num at hbound
+    have hzero : (rademacherJLMeasure k E).real {Q | ∀ u w : V,
+        (1 - ε) * ((v u - v w) ⬝ᵥ (v u - v w)) ≤
+            (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+              (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ∧
+          (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ⬝ᵥ
+              (Matrix.of Q *ᵥ v u - Matrix.of Q *ᵥ v w) ≤
+            (1 + ε) * ((v u - v w) ⬝ᵥ (v u - v w))} = 0 :=
+      le_antisymm ((measureReal_mono hdisj (measure_ne_top _ _)).trans hsupp.le) measureReal_nonneg
+    rw [hzero, hcard]
+    norm_num
 
 end Papers.arxiv_0803_0929

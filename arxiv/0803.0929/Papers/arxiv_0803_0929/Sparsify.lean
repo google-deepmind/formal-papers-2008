@@ -89,12 +89,22 @@ theorem EdgeDist.toMeasure_real_singleton (p : EdgeDist N) (e : Edge N) :
 def sampleMeasure (p : EdgeDist N) (q : ℕ) : Measure (Fin q → Edge N) :=
   Measure.pi fun _ ↦ p.toPMF.toMeasure
 
+omit [DecidableEq V] in
+theorem sampleMeasure_def (p : EdgeDist N) (q : ℕ) :
+    sampleMeasure p q = Measure.pi fun _ ↦ p.toPMF.toMeasure := by
+  rw [sampleMeasure]
+
 instance (p : EdgeDist N) (q : ℕ) : IsProbabilityMeasure (sampleMeasure p q) := by
   rw [sampleMeasure]; infer_instance
 
 /-- The number of times edge `e` is drawn in the sample `ω`. -/
 def sampleCount {q : ℕ} (ω : Fin q → Edge N) (e : Edge N) : ℕ :=
   (Finset.univ.filter fun i ↦ ω i = e).card
+
+omit [Fintype V] in
+theorem sampleCount_def {q : ℕ} (ω : Fin q → Edge N) (e : Edge N) :
+    sampleCount ω e = (Finset.univ.filter fun i ↦ ω i = e).card := by
+  rw [sampleCount]
 
 /-- The diagonal reweighting `S(e, e) = (# times e is sampled) / (q p_e)` (Eq. (3),
 `main.tex:381–382`). -/

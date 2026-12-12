@@ -52,6 +52,10 @@ def wIncidence (N : ResistorNetwork V) : Matrix (Edge N) V ℝ :=
 theorem transpose_wIncidence : (wIncidence N)ᵀ = (incidence N)ᵀ * sqrtWeightDiag N := by
   rw [wIncidence, transpose_mul, transpose_sqrtWeightDiag]
 
+theorem wIncidence_mulVec_apply (x : V → ℝ) (e : Edge N) :
+    (wIncidence N *ᵥ x) e = Real.sqrt e.weight * (x e.head - x e.tail) := by
+  rw [wIncidence, ← mulVec_mulVec, sqrtWeightDiag_def, mulVec_diagonal, incidence_mulVec_apply]
+
 theorem transpose_wIncidence_mul_wIncidence :
     (wIncidence N)ᵀ * wIncidence N = N.laplacianMatrix := by
   rw [transpose_wIncidence, wIncidence, Matrix.mul_assoc, ← Matrix.mul_assoc (sqrtWeightDiag N),

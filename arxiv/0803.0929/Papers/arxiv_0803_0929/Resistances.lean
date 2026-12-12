@@ -190,6 +190,12 @@ columns `u` and `v` of `Z`. -/
 def colDistSq {ι : Type*} [Fintype ι] (Z : Matrix ι V ℝ) (u v : V) : ℝ :=
   ∑ i, (Z i u - Z i v) ^ 2
 
+omit [Fintype V] [DecidableEq V] in
+/-- Definitional unfolding of `colDistSq`. -/
+theorem colDistSq_def {ι : Type*} [Fintype ι] (Z : Matrix ι V ℝ) (u v : V) :
+    colDistSq Z u v = ∑ i, (Z i u - Z i v) ^ 2 := by
+  rw [colDistSq]
+
 omit [DecidableEq V] in
 theorem colDistSq_eq_dotProduct {ι : Type*} [Fintype ι] (Z : Matrix ι V ℝ) (u v : V) :
     colDistSq Z u v = (Z *ᵥ unitDemand u v) ⬝ᵥ (Z *ᵥ unitDemand u v) := by
@@ -272,40 +278,37 @@ theorem abs_sqrt_colDistSq_sub_le {ι : Type*} [Fintype ι] (Z Zt : Matrix ι V 
   rw [← ha, ← hb, ← hab]
   exact abs_norm_sub_norm_le a b
 
+/-- Precision bookkeeping for Lemma 9: for `0 < wmin ≤ wmax` and
+`0 ≤ δ ≤ γ √(2 (1 - ε) wmin / ((1 + ε) n³ wmax))`, `δ² (1 + ε)(n - 1) ≤ γ² (1 - ε)`. -/
+private lemma lemma9_precision_aux {n ε δ wmin wmax γ : ℝ} (hn : 1 ≤ n) (hε0 : 0 < ε) (hε1 : ε < 1)
+    (hwmin : 0 < wmin) (hw : wmin ≤ wmax) (hwmax : 0 < wmax) (hδ0 : 0 ≤ δ)
+    (hδ : δ ≤ γ * Real.sqrt (2 * (1 - ε) * wmin / ((1 + ε) * n ^ 3 * wmax))) :
+    δ ^ 2 * ((1 + ε) * (n - 1)) ≤ γ ^ 2 * (1 - ε) := by
+  set X := 2 * (1 - ε) * wmin / ((1 + ε) * n ^ 3 * wmax)
+  have hpos : 0 < (1 + ε) * n ^ 3 * wmax := by positivity
+  have hX : 0 < X := div_pos (mul_pos (mul_pos two_pos (sub_pos.mpr hε1)) hwmin) hpos
+  have hδ2 : δ ^ 2 ≤ γ ^ 2 * Real.sqrt X ^ 2 := by
+    rw [← mul_pow]; exact pow_le_pow_left₀ hδ0 hδ 2
+  rw [Real.sq_sqrt hX.le] at hδ2
+  have hkey : X * ((1 + ε) * (n - 1)) ≤ 1 - ε := by
+    rw [div_mul_eq_mul_div, div_le_iff₀ hpos]
+    have h0 : 0 ≤ (n - 1) * (n ^ 2 + n - 1) := mul_nonneg (by linarith) (by nlinarith)
+    have h1 : 2 * (n - 1) ≤ n ^ 3 := by nlinarith
+    have h2 : 2 * (n - 1) * wmin ≤ n ^ 3 * wmax := by nlinarith
+    have h3 : 0 ≤ (1 - ε) * (1 + ε) := by nlinarith
+    nlinarith
+  calc δ ^ 2 * ((1 + ε) * (n - 1)) ≤ γ ^ 2 * X * ((1 + ε) * (n - 1)) := by
+        gcongr
+    _ ≤ γ ^ 2 * (1 - ε) := by
+        rw [mul_assoc]; gcongr
+
 /-- Precision bookkeeping for Lemma 9: the paper's `δ` makes
 `δ² (1 + ε)(n - 1) ≤ (ε/3)² (1 - ε)`. -/
 theorem lemma9_precision {n ε δ wmin wmax : ℝ} (hn : 1 ≤ n) (hε0 : 0 < ε) (hε1 : ε < 1)
-    (hw : wmin ≤ wmax) (hwmax : 0 < wmax) (hδ0 : 0 ≤ δ)
+    (hwmin : 0 < wmin) (hw : wmin ≤ wmax) (hwmax : 0 < wmax) (hδ0 : 0 ≤ δ)
     (hδ : δ ≤ ε / 3 * Real.sqrt (2 * (1 - ε) * wmin / ((1 + ε) * n ^ 3 * wmax))) :
-    δ ^ 2 * ((1 + ε) * (n - 1)) ≤ (ε / 3) ^ 2 * (1 - ε) := by
-  set X := 2 * (1 - ε) * wmin / ((1 + ε) * n ^ 3 * wmax)
-  have hpos : 0 < (1 + ε) * n ^ 3 * wmax := by positivity
-  have hδ2 : δ ^ 2 ≤ (ε / 3) ^ 2 * Real.sqrt X ^ 2 := by
-    rw [← mul_pow]; exact pow_le_pow_left₀ hδ0 hδ 2
-  rcases le_or_gt X 0 with hX | hX
-  · rw [Real.sqrt_eq_zero'.mpr hX] at hδ2
-    have : δ ^ 2 ≤ 0 := by simpa using hδ2
-    have h0 : δ ^ 2 = 0 := le_antisymm this (sq_nonneg δ)
-    rw [h0, zero_mul]
-    have : 0 ≤ 1 - ε := by linarith
-    positivity
-  · rw [Real.sq_sqrt hX.le] at hδ2
-    have hwmin : 0 < wmin := by
-      by_contra h
-      have : X ≤ 0 := div_nonpos_of_nonpos_of_nonneg
-        (mul_nonpos_of_nonneg_of_nonpos (by linarith) (not_lt.mp h)) hpos.le
-      linarith
-    have hkey : X * ((1 + ε) * (n - 1)) ≤ 1 - ε := by
-      rw [div_mul_eq_mul_div, div_le_iff₀ hpos]
-      have h0 : 0 ≤ (n - 1) * (n ^ 2 + n - 1) := mul_nonneg (by linarith) (by nlinarith)
-      have h1 : 2 * (n - 1) ≤ n ^ 3 := by nlinarith
-      have h2 : 2 * (n - 1) * wmin ≤ n ^ 3 * wmax := by nlinarith
-      have h3 : 0 ≤ (1 - ε) * (1 + ε) := by nlinarith
-      nlinarith
-    calc δ ^ 2 * ((1 + ε) * (n - 1)) ≤ (ε / 3) ^ 2 * X * ((1 + ε) * (n - 1)) := by
-          gcongr
-      _ ≤ (ε / 3) ^ 2 * (1 - ε) := by
-          rw [mul_assoc]; gcongr
+    δ ^ 2 * ((1 + ε) * (n - 1)) ≤ (ε / 3) ^ 2 * (1 - ε) :=
+  lemma9_precision_aux hn hε0 hε1 hwmin hw hwmax hδ0 hδ
 
 /-- `∑_i ‖z_i‖_L² = ∑_{ab ∈ E} w_{ab} ‖Z (χ_a - χ_b)‖²`. -/
 theorem sum_rows_laplacian_eq {ι : Type*} [Fintype ι] (Z : Matrix ι V ℝ) :
@@ -383,6 +386,7 @@ private lemma colDistSq_sub_le_of_row_approx (hconn : N.Connected) {ι : Type*} 
 `(1 - ε)² R_uv ≤ ‖Z̃ (χ_u - χ_v)‖² ≤ (1 + ε)² R_uv` for all `u, v`. -/
 theorem lemma9 (hconn : N.Connected) {ι : Type*} [Fintype ι] (Z Zt : Matrix ι V ℝ)
     {ε δ wmin wmax : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
+    (hwmin_pos : 0 < wmin) (hwmax_pos : 0 < wmax)
     (hwmin : ∀ e : Edge N, wmin ≤ e.weight) (hwmax : ∀ e : Edge N, e.weight ≤ wmax)
     (hZ : ∀ u v, (1 - ε) * N.mpEffectiveResistance u v ≤ colDistSq Z u v ∧
       colDistSq Z u v ≤ (1 + ε) * N.mpEffectiveResistance u v)
@@ -397,13 +401,13 @@ theorem lemma9 (hconn : N.Connected) {ι : Type*} [Fintype ι] (Z Zt : Matrix ι
   rcases eq_or_ne u v with rfl | huv
   · simp [colDistSq, mpEffectiveResistance_self]
   obtain ⟨e₀⟩ := exists_edge_of_ne hconn huv
-  have hwmax0 : 0 < wmax := e₀.weight_pos.trans_le (hwmax e₀)
   have hn : (1 : ℝ) ≤ Fintype.card V := by
     exact_mod_cast Fintype.card_pos_iff.mpr ⟨u⟩
   set R := N.mpEffectiveResistance u v
   have hR := N.mpEffectiveResistance_nonneg u v
   have hD := colDistSq_sub_le_of_row_approx hconn Z Zt (fun a b ↦ (hZ a b).right) hrow u v
-  have hprec := lemma9_precision hn hε0 hε1 ((hwmin e₀).trans (hwmax e₀)) hwmax0 hδ0 hδ
+  have hprec := lemma9_precision hn hε0 hε1 hwmin_pos ((hwmin e₀).trans (hwmax e₀))
+    hwmax_pos hδ0 hδ
   set a := Real.sqrt (colDistSq Z u v)
   have hS : 0 ≤ colDistSq Z u v := Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
   have ha2 : a ^ 2 = colDistSq Z u v := Real.sq_sqrt hS
@@ -428,7 +432,7 @@ precision `δ` as in Lemma 9, then `(1 - ε)² R_uv ≤ ‖Z̃ (χ_u - χ_v)‖�
 pair `u, v` (`main.tex:210–217`, `main.tex:546–565`). -/
 theorem theorem2_correctness (hconn : N.Connected) {ι : Type*} [Fintype ι]
     (Q : Matrix ι (Edge N) ℝ) (Zt : Matrix ι V ℝ) {ε δ wmin wmax : ℝ} (hε0 : 0 < ε)
-    (hε1 : ε < 1)
+    (hε1 : ε < 1) (hwmin_pos : 0 < wmin) (hwmax_pos : 0 < wmax)
     (hwmin : ∀ e : Edge N, wmin ≤ e.weight) (hwmax : ∀ e : Edge N, e.weight ≤ wmax)
     (hJL : ∀ u v, (1 - ε) * distSq (resistanceEmbedding N u) (resistanceEmbedding N v) ≤
         distSq (Q *ᵥ resistanceEmbedding N u) (Q *ᵥ resistanceEmbedding N v) ∧
@@ -443,22 +447,24 @@ theorem theorem2_correctness (hconn : N.Connected) {ι : Type*} [Fintype ι]
     (u v : V) :
     (1 - ε) ^ 2 * N.mpEffectiveResistance u v ≤ colDistSq Zt u v ∧
       colDistSq Zt u v ≤ (1 + ε) ^ 2 * N.mpEffectiveResistance u v :=
-  lemma9 hconn (jlMatrix N Q) Zt hε0 hε1 hwmin hwmax (theorem2_jl hconn Q hJL) hrow hδ0 hδ u v
+  lemma9 hconn (jlMatrix N Q) Zt hε0 hε1 hwmin_pos hwmax_pos hwmin hwmax (theorem2_jl hconn Q hJL)
+    hrow hδ0 hδ u v
 
 /-- **Theorem 2 (probabilistic, explicit dimension bound)** (`main.tex:210–217`).
-For connected `G` on `n ≥ 2` vertices with edge weights in `[w_min, w_max]`, `0 < ε < 1`,
-`k ≥ 216 log n / ε²`, and solver precision `δ` for `ε / 3`, a random `±1/√k` matrix
+For connected `G` on `n ≥ 2` vertices with edge weights in `[w_min, w_max]` (`0 < w_min`),
+`0 < ε < 1`, `k ≥ 24 log n / ε²`, and solver precision
+`0 ≤ δ ≤ (ε / 100) √(2 (1 - ε) w_min / ((1 + ε) n³ w_max))`, a random `±1/√k` matrix
 `Q ~ rademacherJLMeasure k (Edge N)` satisfies with probability at least `1 - 1/n`:
 both `Z = Q W^{1/2} B L⁺` and every `k × n` row-approximation `Z̃` satisfying the `L`-norm
 solver accuracy `‖z_i - z̃_i‖_L ≤ δ ‖z_i‖_L` achieve the sharp `(1 ± ε)` effective-resistance
 estimates `(1 - ε) R_uv ≤ ‖Z̃ (χ_u - χ_v)‖² ≤ (1 + ε) R_uv` for all `u, v : V`. -/
 theorem theorem2_explicit (hconn : N.Connected) (hn : 2 ≤ Fintype.card V)
-    {ε δ wmin wmax : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
+    {ε δ wmin wmax : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (hwmin_pos : 0 < wmin)
     (hwmin : ∀ e : Edge N, wmin ≤ e.weight) (hwmax : ∀ e : Edge N, e.weight ≤ wmax)
     (hδ0 : 0 ≤ δ)
-    (hδ : δ ≤ (ε / 3) / 3 * Real.sqrt (2 * (1 - ε / 3) * wmin /
-      ((1 + ε / 3) * (Fintype.card V : ℝ) ^ 3 * wmax)))
-    {k : ℕ} (hk : 216 * Real.log (Fintype.card V) / ε ^ 2 ≤ k) :
+    (hδ : δ ≤ ε / 100 * Real.sqrt (2 * (1 - ε) * wmin /
+      ((1 + ε) * (Fintype.card V : ℝ) ^ 3 * wmax)))
+    {k : ℕ} (hk : 24 * Real.log (Fintype.card V) / ε ^ 2 ≤ k) :
     1 - 1 / (Fintype.card V : ℝ) ≤ (rademacherJLMeasure k (Edge N)).real {Q |
       (∀ u v, (1 - ε) * N.mpEffectiveResistance u v ≤ colDistSq (jlMatrix N (Matrix.of Q)) u v ∧
         colDistSq (jlMatrix N (Matrix.of Q)) u v ≤ (1 + ε) * N.mpEffectiveResistance u v) ∧
@@ -469,58 +475,130 @@ theorem theorem2_explicit (hconn : N.Connected) (hn : 2 ≤ Fintype.card V)
             jlMatrix N (Matrix.of Q) i)) →
         ∀ u v, (1 - ε) * N.mpEffectiveResistance u v ≤ colDistSq Zt u v ∧
           colDistSq Zt u v ≤ (1 + ε) * N.mpEffectiveResistance u v} := by
-  have hk' : 24 * Real.log (Fintype.card V) / (ε / 3) ^ 2 ≤ k := by
-    refine le_trans (le_of_eq ?_) hk
-    field_simp
-    ring
-  have hL7 := lemma7 hn (resistanceEmbedding N) (by linarith : 0 < ε / 3)
-    (by linarith : ε / 3 ≤ 3 / 4) hk'
+  have hL7 := lemma7_sharp hn (resistanceEmbedding N) hε0 hε1.le hk
   refine hL7.trans (measureReal_mono (fun Q hQ ↦ ?_) (measure_ne_top _ _))
-  have hJL : ∀ u v, (1 - ε / 3) * distSq (resistanceEmbedding N u) (resistanceEmbedding N v) ≤
+  set ε₁ : ℝ := 19 / 20 * ε
+  have hε₁_0 : 0 < ε₁ := by positivity
+  have hε₁_1 : ε₁ < 1 := by simp only [ε₁]; linarith
+  have hJL : ∀ u v, (1 - ε₁) * distSq (resistanceEmbedding N u) (resistanceEmbedding N v) ≤
       distSq (Matrix.of Q *ᵥ resistanceEmbedding N u) (Matrix.of Q *ᵥ resistanceEmbedding N v) ∧
     distSq (Matrix.of Q *ᵥ resistanceEmbedding N u) (Matrix.of Q *ᵥ resistanceEmbedding N v) ≤
-      (1 + ε / 3) * distSq (resistanceEmbedding N u) (resistanceEmbedding N v) := hQ
+      (1 + ε₁) * distSq (resistanceEmbedding N u) (resistanceEmbedding N v) := hQ
   have hZ := theorem2_jl hconn (Matrix.of Q) hJL
-  have hlo : 1 - ε ≤ (1 - ε / 3) ^ 2 := by nlinarith
-  have hhi : (1 + ε / 3) ^ 2 ≤ 1 + ε := by nlinarith
   refine ⟨fun u v ↦ ?_, fun Zt hrow u v ↦ ?_⟩
   · have hR := N.mpEffectiveResistance_nonneg u v
     obtain ⟨h1, h2⟩ := hZ u v
+    have hlo : 1 - ε ≤ 1 - ε₁ := by simp only [ε₁]; linarith
+    have hhi : 1 + ε₁ ≤ 1 + ε := by simp only [ε₁]; linarith
     exact ⟨by nlinarith, by nlinarith⟩
-  · have hR := N.mpEffectiveResistance_nonneg u v
-    obtain ⟨h1, h2⟩ := lemma9 hconn (jlMatrix N (Matrix.of Q)) Zt (by linarith) (by linarith)
-      hwmin hwmax hZ hrow hδ0 hδ u v
-    exact ⟨by nlinarith, by nlinarith⟩
+  · rcases eq_or_ne u v with rfl | huv
+    · simp [colDistSq, mpEffectiveResistance_self]
+    obtain ⟨e₀⟩ := exists_edge_of_ne hconn huv
+    have hwmax0 : 0 < wmax := e₀.weight_pos.trans_le (hwmax e₀)
+    have hn1 : (1 : ℝ) ≤ Fintype.card V := by exact_mod_cast (by omega : 1 ≤ Fintype.card V)
+    have hδ₁ : δ ≤ ε / 100 * Real.sqrt (2 * (1 - ε₁) * wmin /
+        ((1 + ε₁) * (Fintype.card V : ℝ) ^ 3 * wmax)) := by
+      refine hδ.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt ?_) (by positivity))
+      have hnum : 2 * (1 - ε) * wmin ≤ 2 * (1 - ε₁) * wmin := by
+        have : 1 - ε ≤ 1 - ε₁ := by simp only [ε₁]; linarith
+        nlinarith
+      have hden_pos : 0 < (1 + ε₁) * (Fintype.card V : ℝ) ^ 3 * wmax := by positivity
+      have hden_le : (1 + ε₁) * (Fintype.card V : ℝ) ^ 3 * wmax ≤
+          (1 + ε) * (Fintype.card V : ℝ) ^ 3 * wmax := by
+        have : 1 + ε₁ ≤ 1 + ε := by simp only [ε₁]; linarith
+        nlinarith [pow_pos (by linarith : (0 : ℝ) < Fintype.card V) 3]
+      exact div_le_div₀ (by positivity) hnum hden_pos hden_le
+    have hprec := lemma9_precision_aux hn1 hε₁_0 hε₁_1 hwmin_pos ((hwmin e₀).trans (hwmax e₀))
+      hwmax0 hδ0 hδ₁
+    set R := N.mpEffectiveResistance u v
+    have hR := N.mpEffectiveResistance_nonneg u v
+    have hD := colDistSq_sub_le_of_row_approx hconn (jlMatrix N (Matrix.of Q)) Zt
+      (fun a b ↦ (hZ a b).right) hrow u v
+    set a := Real.sqrt (colDistSq (jlMatrix N (Matrix.of Q)) u v)
+    have hS : 0 ≤ colDistSq (jlMatrix N (Matrix.of Q)) u v :=
+      Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
+    have ha2 : a ^ 2 = colDistSq (jlMatrix N (Matrix.of Q)) u v := Real.sq_sqrt hS
+    have hSt : 0 ≤ colDistSq Zt u v := Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
+    have ht : Real.sqrt (colDistSq (jlMatrix N (Matrix.of Q) - Zt) u v) ≤ ε / 100 * a := by
+      rw [show ε / 100 * a = Real.sqrt ((ε / 100) ^ 2 * colDistSq (jlMatrix N (Matrix.of Q)) u v) by
+        rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity)]]
+      refine Real.sqrt_le_sqrt ?_
+      calc colDistSq (jlMatrix N (Matrix.of Q) - Zt) u v
+          ≤ R * (δ ^ 2 * ((1 + ε₁) * ((Fintype.card V : ℝ) - 1))) := hD
+        _ ≤ R * ((ε / 100) ^ 2 * (1 - ε₁)) := mul_le_mul_of_nonneg_left hprec hR
+        _ = (ε / 100) ^ 2 * ((1 - ε₁) * R) := by ring
+        _ ≤ (ε / 100) ^ 2 * colDistSq (jlMatrix N (Matrix.of Q)) u v := by
+            gcongr; exact (hZ u v).left
+    have hab := (abs_sqrt_colDistSq_sub_le (jlMatrix N (Matrix.of Q)) Zt u v).trans ht
+    rw [abs_le] at hab
+    set b := Real.sqrt (colDistSq Zt u v)
+    have hb1 : (1 - ε / 100) * a ≤ b := by linarith
+    have hb2 : b ≤ (1 + ε / 100) * a := by linarith
+    have ha0 : 0 ≤ a := Real.sqrt_nonneg _
+    have hb0_lo : 0 ≤ (1 - ε / 100) * a := mul_nonneg (by linarith) ha0
+    have hlo_sq : ((1 - ε / 100) * a) ^ 2 ≤ b ^ 2 := pow_le_pow_left₀ hb0_lo hb1 2
+    have hhi_sq : b ^ 2 ≤ ((1 + ε / 100) * a) ^ 2 := pow_le_pow_left₀ (hb0_lo.trans hb1) hb2 2
+    have hc_lo : 1 - ε ≤ (1 - ε / 100) ^ 2 * (1 - ε₁) := by
+      have hid : (1 - ε / 100) ^ 2 * (1 - 19 / 20 * ε) - (1 - ε) =
+          ε * (3 / 100 + 191 / 10000 * ε - 19 / 200000 * ε ^ 2) := by ring
+      have hε2 : ε ^ 2 ≤ ε := by nlinarith
+      have hpos : 0 ≤ 3 / 100 + 191 / 10000 * ε - 19 / 200000 * ε ^ 2 := by linarith
+      have hdiff : 0 ≤ (1 - ε / 100) ^ 2 * (1 - 19 / 20 * ε) - (1 - ε) := by
+        rw [hid]; exact mul_nonneg hε0.le hpos
+      simp only [ε₁]
+      linarith
+    have hc_hi : (1 + ε / 100) ^ 2 * (1 + ε₁) ≤ 1 + ε := by
+      have hid : (1 + ε) - (1 + ε / 100) ^ 2 * (1 + 19 / 20 * ε) =
+          ε * (3 / 100 - 191 / 10000 * ε - 19 / 200000 * ε ^ 2) := by ring
+      have hε2 : ε ^ 2 ≤ 1 := by nlinarith
+      have hpos1 : 0 ≤ 3 / 100 - 191 / 10000 * ε - 19 / 200000 * ε ^ 2 := by linarith
+      have hdiff : 0 ≤ (1 + ε) - (1 + ε / 100) ^ 2 * (1 + 19 / 20 * ε) := by
+        rw [hid]; exact mul_nonneg hε0.le hpos1
+      simp only [ε₁]
+      linarith
+    rw [Real.sq_sqrt hSt] at hlo_sq hhi_sq
+    obtain ⟨hZ1, hZ2⟩ := hZ u v
+    rw [← ha2] at hZ1 hZ2
+    constructor
+    · calc (1 - ε) * R ≤ (1 - ε / 100) ^ 2 * (1 - ε₁) * R := mul_le_mul_of_nonneg_right hc_lo hR
+        _ = (1 - ε / 100) ^ 2 * ((1 - ε₁) * R) := by ring
+        _ ≤ (1 - ε / 100) ^ 2 * a ^ 2 := mul_le_mul_of_nonneg_left hZ1 (sq_nonneg _)
+        _ = ((1 - ε / 100) * a) ^ 2 := by ring
+        _ ≤ colDistSq Zt u v := hlo_sq
+    · calc colDistSq Zt u v ≤ ((1 + ε / 100) * a) ^ 2 := hhi_sq
+        _ = (1 + ε / 100) ^ 2 * a ^ 2 := by ring
+        _ ≤ (1 + ε / 100) ^ 2 * ((1 + ε₁) * R) := mul_le_mul_of_nonneg_left hZ2 (sq_nonneg _)
+        _ = (1 + ε / 100) ^ 2 * (1 + ε₁) * R := by ring
+        _ ≤ (1 + ε) * R := mul_le_mul_of_nonneg_right hc_hi hR
 
 /-- **Theorem 2** (`main.tex:210–217`, probabilistic dimension-reduction statement).
-There is an absolute constant `C > 0` such that for every connected weighted graph `G` on `n ≥ 2`
-vertices with edge weights in `[w_min, w_max]`, every `0 < ε < 1`, `k = ⌈C log n / ε²⌉`, and
-solver precision `δ` for `ε / 3`, a random `±1/√k` matrix `Q ~ rademacherJLMeasure k (Edge N)`
-satisfies with probability at least `1 - 1/n` that `Z = Q W^{1/2} B L⁺` and every `k × n`
-row-approximation `Z̃` satisfying `‖z_i - z̃_i‖_L ≤ δ ‖z_i‖_L` achieve
-`(1 - ε) R_uv ≤ ‖Z̃ (χ_u - χ_v)‖² ≤ (1 + ε) R_uv` for all `u, v : V`. -/
-theorem theorem2 : ∃ C : ℝ, 0 < C ∧
-    ∀ {V : Type u} [Fintype V] [DecidableEq V] (N : ResistorNetwork V),
-      N.Connected → 2 ≤ Fintype.card V →
-      ∀ {ε δ wmin wmax : ℝ}, 0 < ε → ε < 1 →
-      (∀ e : Edge N, wmin ≤ e.weight) → (∀ e : Edge N, e.weight ≤ wmax) →
-      0 ≤ δ →
-      δ ≤ (ε / 3) / 3 * Real.sqrt (2 * (1 - ε / 3) * wmin /
-        ((1 + ε / 3) * (Fintype.card V : ℝ) ^ 3 * wmax)) →
-      ∀ k : ℕ, k = ⌈C * Real.log (Fintype.card V) / ε ^ 2⌉₊ →
-        1 - 1 / (Fintype.card V : ℝ) ≤ (rademacherJLMeasure k (Edge N)).real {Q |
-          (∀ u v, (1 - ε) * N.mpEffectiveResistance u v ≤
-              colDistSq (jlMatrix N (Matrix.of Q)) u v ∧
-            colDistSq (jlMatrix N (Matrix.of Q)) u v ≤
-              (1 + ε) * N.mpEffectiveResistance u v) ∧
-          ∀ Zt : Matrix (Fin k) V ℝ,
-            (∀ i, Real.sqrt ((jlMatrix N (Matrix.of Q) i - Zt i) ⬝ᵥ N.laplacianMatrix *ᵥ
-                (jlMatrix N (Matrix.of Q) i - Zt i)) ≤
-              δ * Real.sqrt (jlMatrix N (Matrix.of Q) i ⬝ᵥ N.laplacianMatrix *ᵥ
-                jlMatrix N (Matrix.of Q) i)) →
-            ∀ u v, (1 - ε) * N.mpEffectiveResistance u v ≤ colDistSq Zt u v ∧
-              colDistSq Zt u v ≤ (1 + ε) * N.mpEffectiveResistance u v} :=
-  ⟨216, by norm_num, fun {V} _ _ N hconn hn {_ _ _ _} hε0 hε1 hwmin hwmax hδ0 hδ _ hk ↦
-    theorem2_explicit hconn hn hε0 hε1 hwmin hwmax hδ0 hδ (hk ▸ Nat.le_ceil _)⟩
+For every connected weighted graph `G` on `n ≥ 2` vertices with edge weights in `[w_min, w_max]`
+(`0 < w_min`), every `0 < ε < 1`, `k = ⌈24 log n / ε²⌉`, and solver precision
+`0 ≤ δ ≤ (ε / 100) √(2 (1 - ε) w_min / ((1 + ε) n³ w_max))`, a random `±1/√k` matrix
+`Q ~ rademacherJLMeasure k (Edge N)` satisfies with probability at least `1 - 1/n` that
+`Z = Q W^{1/2} B L⁺` and every `k × n` row-approximation `Z̃` satisfying
+`‖z_i - z̃_i‖_L ≤ δ ‖z_i‖_L` achieve `(1 - ε) R_uv ≤ ‖Z̃ (χ_u - χ_v)‖² ≤ (1 + ε) R_uv` for all
+`u, v : V`. -/
+theorem theorem2 {V : Type u} [Fintype V] [DecidableEq V] (N : ResistorNetwork V)
+    (hconn : N.Connected) (hn : 2 ≤ Fintype.card V)
+    {ε δ wmin wmax : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (hwmin_pos : 0 < wmin)
+    (hwmin : ∀ e : Edge N, wmin ≤ e.weight) (hwmax : ∀ e : Edge N, e.weight ≤ wmax)
+    (hδ0 : 0 ≤ δ)
+    (hδ : δ ≤ ε / 100 * Real.sqrt (2 * (1 - ε) * wmin /
+      ((1 + ε) * (Fintype.card V : ℝ) ^ 3 * wmax)))
+    {k : ℕ} (hk : k = ⌈24 * Real.log (Fintype.card V) / ε ^ 2⌉₊) :
+    1 - 1 / (Fintype.card V : ℝ) ≤ (rademacherJLMeasure k (Edge N)).real {Q |
+      (∀ u v, (1 - ε) * N.mpEffectiveResistance u v ≤
+          colDistSq (jlMatrix N (Matrix.of Q)) u v ∧
+        colDistSq (jlMatrix N (Matrix.of Q)) u v ≤
+          (1 + ε) * N.mpEffectiveResistance u v) ∧
+      ∀ Zt : Matrix (Fin k) V ℝ,
+        (∀ i, Real.sqrt ((jlMatrix N (Matrix.of Q) i - Zt i) ⬝ᵥ N.laplacianMatrix *ᵥ
+            (jlMatrix N (Matrix.of Q) i - Zt i)) ≤
+          δ * Real.sqrt (jlMatrix N (Matrix.of Q) i ⬝ᵥ N.laplacianMatrix *ᵥ
+            jlMatrix N (Matrix.of Q) i)) →
+        ∀ u v, (1 - ε) * N.mpEffectiveResistance u v ≤ colDistSq Zt u v ∧
+          colDistSq Zt u v ≤ (1 + ε) * N.mpEffectiveResistance u v} :=
+  theorem2_explicit hconn hn hε0 hε1 hwmin_pos hwmin hwmax hδ0 hδ (hk ▸ Nat.le_ceil _)
 
 end Papers.arxiv_0803_0929

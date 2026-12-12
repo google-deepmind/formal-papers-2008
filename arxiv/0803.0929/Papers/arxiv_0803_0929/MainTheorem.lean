@@ -364,4 +364,254 @@ theorem corollary6 : ∃ C : ℝ, 0 < C ∧
     rw [hη] at h1 h2
     exact swap_approx (dotProduct_laplacian_nonneg x) (by positivity) hεα h1 h2
 
+/-- A 3-vertex path network `0 — 1 — 2` with unit conductances. -/
+@[expose] def path3Network : ResistorNetwork (Fin 3) where
+  conductance i j := if (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 0) ∨
+      (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 1) then 1 else 0
+  conductance_nonneg i j := by split_ifs <;> norm_num
+  conductance_symm i j := by fin_cases i <;> fin_cases j <;> rfl
+  conductance_self i := by fin_cases i <;> rfl
+
+/-- `path3Network` is connected. -/
+theorem path3Network_connected : path3Network.Connected := by
+  rw [ResistorNetwork.connected_iff]
+  refine ⟨fun u v ↦ ?_⟩
+  have h01 : path3Network.supportGraph.Adj 0 1 := by simp [path3Network]
+  have h12 : path3Network.supportGraph.Adj 1 2 := by simp [path3Network]
+  fin_cases u <;> fin_cases v
+  · exact SimpleGraph.Reachable.refl 0
+  · exact h01.reachable
+  · exact h01.reachable.trans h12.reachable
+  · exact h01.symm.reachable
+  · exact SimpleGraph.Reachable.refl 1
+  · exact h12.reachable
+  · exact (h01.reachable.trans h12.reachable).symm
+  · exact h12.symm.reachable
+  · exact SimpleGraph.Reachable.refl 2
+
+private lemma one_sub_mul_le_pow_of_le_one {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
+    ∀ q : ℕ, 1 - (q : ℝ) * r ≤ (1 - r) ^ q
+  | 0 => by simp
+  | q + 1 => by
+    have ih := one_sub_mul_le_pow_of_le_one hr0 hr1 q
+    have h1 : 0 ≤ 1 - r := sub_nonneg.mpr hr1
+    have hmul := mul_le_mul_of_nonneg_right ih h1
+    have hq : 0 ≤ (q : ℝ) * r ^ 2 := by positivity
+    have hid : (1 - (q : ℝ) * r) * (1 - r) = 1 - ((q : ℝ) + 1) * r + (q : ℝ) * r ^ 2 := by ring
+    rw [pow_succ]
+    push_cast
+    linarith
+
+/-- **Counterexample to Corollary 6 (`main.tex:476–484`) without `ε * α ≤ 1`.**
+On `path3Network` (`P_3`), for any `C > 0`, taking `ε = 1`, `q = ⌈9 C² n log n / ε²⌉`, and
+`α = q + 2` (so `ε * α > 1`), with `Z(e₁) = R_{e₁} / α` on `e₁ = {0, 1}` and
+`Z(e₂) = 2 α - R_{e₁} / α` on `e₂ = {1, 2}`, all hypotheses of `corollary6` except `ε * α ≤ 1`
+hold, yet the paper's bound fails with probability `> 1 / 2` because `e₁` is unsampled with
+probability `(1 - p'(e₁))^q ≥ 1 - q / α² > 1 / 2`. -/
+theorem corollary6_unbounded_counterexample :
+    ∀ C : ℝ, 0 < C →
+      ∃ (α : ℝ) (Z : Edge path3Network → ℝ) (ε : ℝ) (p : EdgeDist path3Network) (q : ℕ),
+        1 ≤ α ∧
+        (∀ e, e.resistance / α ≤ Z e) ∧
+        ∑ e : Edge path3Network, e.weight * Z e ≤
+          α * ∑ e : Edge path3Network, e.weight * e.resistance ∧
+        1 / Real.sqrt (Fintype.card (Fin 3)) < ε ∧ ε ≤ 1 ∧
+        (∀ e, p.prob e = e.weight * Z e / ∑ f, f.weight * Z f) ∧
+        q = ⌈9 * C ^ 2 * Fintype.card (Fin 3) * Real.log (Fintype.card (Fin 3)) / ε ^ 2⌉₊ ∧
+        (sampleMeasure p q).real {ω | ∀ x : Fin 3 → ℝ,
+          (1 - ε * α) * (x ⬝ᵥ sampleLaplacian p ω *ᵥ x) ≤
+              x ⬝ᵥ path3Network.laplacianMatrix *ᵥ x ∧
+            x ⬝ᵥ path3Network.laplacianMatrix *ᵥ x ≤
+              (1 + ε * α) * (x ⬝ᵥ sampleLaplacian p ω *ᵥ x)} < 1 / 2 := by
+  intro C _
+  let q : ℕ := ⌈9 * C ^ 2 * Fintype.card (Fin 3) * Real.log (Fintype.card (Fin 3)) / (1 : ℝ) ^ 2⌉₊
+  let α : ℝ := (q : ℝ) + 2
+  have hα1 : 1 ≤ α := by simp only [α]; linarith [Nat.cast_nonneg (α := ℝ) q]
+  have hα_pos : 0 < α := by linarith
+  let e₁ : Edge path3Network := ⟨s(0, 1), by simp [path3Network]⟩
+  let e₂ : Edge path3Network := ⟨s(1, 2), by simp [path3Network]⟩
+  have he_ne : e₁ ≠ e₂ := by
+    intro h
+    have hv := congrArg Subtype.val h
+    simp [e₁, e₂] at hv
+  have he_univ : (Finset.univ : Finset (Edge path3Network)) = {e₁, e₂} := by
+    ext ⟨e, he⟩
+    induction e using Sym2.ind with
+    | _ a b =>
+      fin_cases a <;> fin_cases b
+      · simp [path3Network] at he
+      · exact ⟨fun _ ↦ Finset.mem_insert.mpr (Or.inl (Subtype.ext rfl)), fun _ ↦ Finset.mem_univ _⟩
+      · simp [path3Network] at he
+      · exact ⟨fun _ ↦ Finset.mem_insert.mpr (Or.inl (Subtype.ext Sym2.eq_swap)),
+          fun _ ↦ Finset.mem_univ _⟩
+      · simp [path3Network] at he
+      · exact ⟨fun _ ↦ Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr (Subtype.ext rfl))),
+          fun _ ↦ Finset.mem_univ _⟩
+      · simp [path3Network] at he
+      · exact ⟨fun _ ↦ Finset.mem_insert.mpr
+            (Or.inr (Finset.mem_singleton.mpr (Subtype.ext Sym2.eq_swap))),
+          fun _ ↦ Finset.mem_univ _⟩
+      · simp [path3Network] at he
+  have hw1 : e₁.weight = 1 := by rw [Edge.weight_def]; simp [e₁, path3Network]
+  have hw2 : e₂.weight = 1 := by rw [Edge.weight_def]; simp [e₂, path3Network]
+  have hfost : e₁.resistance + e₂.resistance = 2 := by
+    have h := sum_weight_mul_resistance path3Network_connected
+    rw [he_univ, Finset.sum_pair he_ne, hw1, hw2, one_mul, one_mul, Fintype.card_fin] at h
+    norm_num at h
+    exact h
+  have hr1_pos : 0 < e₁.resistance := e₁.resistance_pos
+  have hr2_pos : 0 < e₂.resistance := e₂.resistance_pos
+  let Z : Edge path3Network → ℝ := fun e ↦
+    if e = e₁ then e₁.resistance / α else 2 * α - e₁.resistance / α
+  have hZ1 : Z e₁ = e₁.resistance / α := by simp [Z]
+  have hZ2 : Z e₂ = 2 * α - e₁.resistance / α := by simp [Z, he_ne.symm]
+  have hZ_ge : ∀ e, e.resistance / α ≤ Z e := by
+    intro e
+    have hmem : e ∈ ({e₁, e₂} : Finset (Edge path3Network)) := by
+      rw [← he_univ]; exact Finset.mem_univ e
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
+    rcases hmem with rfl | rfl
+    · rw [hZ1]
+    · rw [hZ2]
+      have hα2_ge : 2 ≤ α := by simp only [α]; linarith [Nat.cast_nonneg (α := ℝ) q]
+      have hsum_div : e₁.resistance / α + e₂.resistance / α = 2 / α := by
+        rw [← add_div, hfost]
+      have hα2 : 2 / α ≤ 2 * α := by
+        rw [div_le_iff₀ hα_pos]
+        nlinarith [hα2_ge]
+      linarith
+  have hsumZ : ∑ e : Edge path3Network, e.weight * Z e = 2 * α := by
+    rw [he_univ, Finset.sum_pair he_ne, hw1, hw2, one_mul, one_mul, hZ1, hZ2]
+    ring
+  have hsum_le : ∑ e : Edge path3Network, e.weight * Z e ≤
+      α * ∑ e : Edge path3Network, e.weight * e.resistance := by
+    rw [sum_weight_mul_resistance path3Network_connected, Fintype.card_fin, hsumZ]
+    norm_num
+    linarith
+  have hZ_nn : ∀ e, 0 ≤ Z e := fun e ↦ le_trans (div_nonneg e.resistance_pos.le hα_pos.le) (hZ_ge e)
+  have hsumZ_pos : 0 < ∑ e : Edge path3Network, e.weight * Z e := by rw [hsumZ]; linarith
+  let p : EdgeDist path3Network :=
+    { prob := fun e ↦ e.weight * Z e / ∑ f, f.weight * Z f
+      prob_nonneg := fun e ↦ div_nonneg (mul_nonneg e.weight_pos.le (hZ_nn e)) hsumZ_pos.le
+      sum_prob := by
+        rw [← Finset.sum_div, div_self hsumZ_pos.ne'] }
+  have hp_prob : ∀ e, p.prob e = e.weight * Z e / ∑ f, f.weight * Z f := fun _ ↦ rfl
+  have hp1 : p.prob e₁ ≤ 1 / α ^ 2 := by
+    rw [hp_prob, hw1, one_mul, hsumZ, hZ1]
+    have hdiv : e₁.resistance / α / (2 * α) = e₁.resistance / (2 * α ^ 2) := by
+      field_simp
+    rw [hdiv, div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith
+  have hε_gt : 1 / Real.sqrt (Fintype.card (Fin 3)) < (1 : ℝ) := by
+    rw [div_lt_one (Real.sqrt_pos.mpr (by simp)), Real.lt_sqrt (by norm_num)]
+    simp
+  refine ⟨α, Z, 1, p, q, hα1, hZ_ge, hsum_le, hε_gt, le_rfl, hp_prob, rfl, ?_⟩
+  let bad : Set (Fin q → Edge path3Network) := {ω | ∀ i : Fin q, ω i ≠ e₁}
+  have hbad_sub : bad ⊆ {ω | ∀ x : Fin 3 → ℝ,
+      (1 - 1 * α) * (x ⬝ᵥ sampleLaplacian p ω *ᵥ x) ≤
+          x ⬝ᵥ path3Network.laplacianMatrix *ᵥ x ∧
+        x ⬝ᵥ path3Network.laplacianMatrix *ᵥ x ≤
+          (1 + 1 * α) * (x ⬝ᵥ sampleLaplacian p ω *ᵥ x)}ᶜ := by
+    intro ω hω hgood
+    let x : Fin 3 → ℝ := ![1, 0, 0]
+    have hquad := (hgood x).2
+    have hL : x ⬝ᵥ path3Network.laplacianMatrix *ᵥ x = 1 := by
+      rw [dotProduct_laplacian_eq_sum_edge, he_univ, Finset.sum_pair he_ne]
+      have h1 : (x e₁.head - x e₁.tail) ^ 2 = 1 := by
+        have ht := e₁.mk_tail_head
+        have hpair : (e₁.tail = 0 ∧ e₁.head = 1) ∨ (e₁.tail = 1 ∧ e₁.head = 0) := by
+          have hs : s(e₁.tail, e₁.head) = s(0, 1) := ht
+          rw [Sym2.eq_iff] at hs
+          exact hs
+        rcases hpair with ⟨ht0, hh1⟩ | ⟨ht1, hh0⟩
+        · simp [x, ht0, hh1]
+        · simp [x, ht1, hh0]
+      have h2 : (x e₂.head - x e₂.tail) ^ 2 = 0 := by
+        have ht := e₂.mk_tail_head
+        have hpair : (e₂.tail = 1 ∧ e₂.head = 2) ∨ (e₂.tail = 2 ∧ e₂.head = 1) := by
+          have hs : s(e₂.tail, e₂.head) = s(1, 2) := ht
+          rw [Sym2.eq_iff] at hs
+          exact hs
+        rcases hpair with ⟨ht1, hh2⟩ | ⟨ht2, hh1⟩
+        · simp [x, ht1, hh2]
+        · simp [x, ht2, hh1]
+      rw [hw1, hw2, h1, h2]
+      norm_num
+    have hS : x ⬝ᵥ sampleLaplacian p ω *ᵥ x = 0 := by
+      rw [sampleLaplacian_def, dotProduct_reweightedLaplacian]
+      simp only [dotProduct, mulVec_diagonal, he_univ, Finset.sum_pair he_ne]
+      have hsc1 : sampleScale p ω e₁ = 0 := by
+        rw [sampleScale_def, sampleCount_def]
+        have hfilt : (Finset.univ.filter fun i : Fin q ↦ ω i = e₁) = ∅ := by
+          ext i; simp [hω i]
+        rw [hfilt, Finset.card_empty, Nat.cast_zero, zero_div]
+      have hw2_inc : (wIncidence path3Network *ᵥ x) e₂ = 0 := by
+        rw [wIncidence_mulVec_apply]
+        have ht := e₂.mk_tail_head
+        have hpair : (e₂.tail = 1 ∧ e₂.head = 2) ∨ (e₂.tail = 2 ∧ e₂.head = 1) := by
+          have hs : s(e₂.tail, e₂.head) = s(1, 2) := ht
+          rw [Sym2.eq_iff] at hs
+          exact hs
+        rcases hpair with ⟨ht1, hh2⟩ | ⟨ht2, hh1⟩
+        · simp [x, ht1, hh2]
+        · simp [x, ht2, hh1]
+      rw [hsc1, hw2_inc]
+      simp
+    rw [hL, hS, mul_zero] at hquad
+    linarith
+  have hbad_meas : (sampleMeasure p q).real bad = (1 - p.prob e₁) ^ q := by
+    have hpi : bad = Set.pi Set.univ fun _ : Fin q ↦ ({e₁}ᶜ : Set (Edge path3Network)) := by
+      ext ω; simp [bad]
+    rw [Measure.real, hpi, sampleMeasure_def, Measure.pi_pi]
+    have hcompl : p.toPMF.toMeasure ({e₁}ᶜ : Set (Edge path3Network)) =
+        ENNReal.ofReal (1 - p.prob e₁) := by
+      have hmeas : MeasurableSet ({e₁} : Set (Edge path3Network)) := measurableSet_singleton e₁
+      rw [measure_compl hmeas (measure_ne_top _ _), measure_univ]
+      have hsing : (p.toPMF.toMeasure ({e₁} : Set (Edge path3Network))).toReal = p.prob e₁ :=
+        p.toMeasure_real_singleton e₁
+      have hprob_nn : 0 ≤ p.prob e₁ := p.prob_nonneg e₁
+      have hne_top : p.toPMF.toMeasure ({e₁} : Set (Edge path3Network)) ≠ ⊤ := measure_ne_top _ _
+      rw [← ENNReal.ofReal_toReal hne_top, hsing, ← ENNReal.ofReal_one,
+        ← ENNReal.ofReal_sub _ hprob_nn]
+    have hle1 : p.prob e₁ ≤ 1 := by
+      rw [hp_prob, div_le_one hsumZ_pos]
+      exact Finset.single_le_sum (fun f _ ↦ mul_nonneg f.weight_pos.le (hZ_nn f))
+        (Finset.mem_univ e₁)
+    simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin, hcompl,
+      ← ENNReal.ofReal_pow (sub_nonneg.mpr hle1)]
+    exact ENNReal.toReal_ofReal (pow_nonneg (sub_nonneg.mpr hle1) q)
+  have hbad_gt : 1 / 2 < (sampleMeasure p q).real bad := by
+    rw [hbad_meas]
+    have hp1_nn : 0 ≤ p.prob e₁ := p.prob_nonneg e₁
+    have hp1_le1 : p.prob e₁ ≤ 1 := by
+      rw [hp_prob, div_le_one hsumZ_pos]
+      exact Finset.single_le_sum (fun f _ ↦ mul_nonneg f.weight_pos.le (hZ_nn f))
+        (Finset.mem_univ e₁)
+    have hbern := one_sub_mul_le_pow_of_le_one hp1_nn hp1_le1 q
+    have hq_lt : (q : ℝ) * p.prob e₁ < 1 / 2 := by
+      have h1 : (q : ℝ) * p.prob e₁ ≤ (q : ℝ) * (1 / α ^ 2) :=
+        mul_le_mul_of_nonneg_left hp1 (Nat.cast_nonneg q)
+      have h2 : (q : ℝ) * (1 / α ^ 2) < 1 / 2 := by
+        rw [mul_one_div, div_lt_iff₀ (sq_pos_of_pos hα_pos)]
+        simp only [α]
+        nlinarith [Nat.cast_nonneg (α := ℝ) q]
+      linarith
+    linarith
+  have hcompl_le : (sampleMeasure p q).real {ω | ∀ x : Fin 3 → ℝ,
+      (1 - 1 * α) * (x ⬝ᵥ sampleLaplacian p ω *ᵥ x) ≤
+          x ⬝ᵥ path3Network.laplacianMatrix *ᵥ x ∧
+        x ⬝ᵥ path3Network.laplacianMatrix *ᵥ x ≤
+          (1 + 1 * α) * (x ⬝ᵥ sampleLaplacian p ω *ᵥ x)} ≤
+      1 - (sampleMeasure p q).real bad := by
+    have hmeas : MeasurableSet {ω : Fin q → Edge path3Network | ∀ x : Fin 3 → ℝ,
+        (1 - 1 * α) * (x ⬝ᵥ sampleLaplacian p ω *ᵥ x) ≤
+            x ⬝ᵥ path3Network.laplacianMatrix *ᵥ x ∧
+          x ⬝ᵥ path3Network.laplacianMatrix *ᵥ x ≤
+            (1 + 1 * α) * (x ⬝ᵥ sampleLaplacian p ω *ᵥ x)} :=
+      (Set.to_countable _).measurableSet
+    have h1 := measureReal_mono hbad_sub (measure_ne_top (sampleMeasure p q) _)
+    rw [measureReal_compl hmeas, probReal_univ] at h1
+    linarith
+  linarith
+
 end Papers.arxiv_0803_0929
