@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-0808.0764"
+  description: "Lean 4 formalization of \"Skein theory for the D_{2n} planar algebras\" (arXiv:0808.0764v4)."
+  authors:
+    - "Kim Morrison"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Skein theory for the D_{2n} planar algebras"
+    authors:
+      - "Scott Morrison"
+      - "Emily Peters"
+      - "Noah Snyder"
+    id: "arxiv:0808.0764"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2008
+    url: "https://arxiv.org/abs/0808.0764v4"
+    source_category: "arxiv"
+    arxiv: "0808.0764"
+    arxiv_version: "v4"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+        - "Claude Opus 5.5"
+
+status:
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.arxiv_0808_0764.d2nPA_main_theorem"
+      file: "Papers/arxiv_0808_0764/TreeBasis.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_0808_0764.d2nPA_pullover"
+      file: "Papers/arxiv_0808_0764/SkeinTheory.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_0808_0764.d2nPA_pullunder"
+      file: "Papers/arxiv_0808_0764/SkeinTheory.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_0808_0764.d2nPA_id_zero_ne_zero"
+      file: "Papers/arxiv_0808_0764/Consistency.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_0808_0764.evalAlgorithm_existsUnique"
+      file: "Papers/arxiv_0808_0764/EvalAlgorithm.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_0808_0764.evalAlgorithm_d2n_existsUnique"
+      file: "Papers/arxiv_0808_0764/EvalAlgorithm.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_0808_0764.d2nPA_isSemisimple"
+      file: "Papers/arxiv_0808_0764/D2nCategory.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_0808_0764.d2nPA_principalGraphMult"
+      file: "Papers/arxiv_0808_0764/D2nCategory.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_0808_0764.matIso_tensor_comm"
+      file: "Papers/arxiv_0808_0764/D2nFusion.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_0808_0764.matIso_jw_tensor_jw_large"
+      file: "Papers/arxiv_0808_0764/D2nFusion.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_0808_0764.d2nTreeBasis"
+      file: "Papers/arxiv_0808_0764/TreeBasis.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_0808_0764.d2nPA_pos_def"
+      file: "Papers/arxiv_0808_0764/TreeBasis.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_0808_0764.tnPA_isSemisimple"
+      file: "Papers/arxiv_0808_0764/TadpoleCategory.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_0808_0764.tnPA_principalGraphMult"
+      file: "Papers/arxiv_0808_0764/TadpoleCategory.lean"
+      sorry_count: 0
+
+review:
+  status: "agent-reviewed"
